@@ -13,9 +13,6 @@
 			<attribute name="module" value="true"/>
 		</attributes>
 	</classpathentry>
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
 >>>>>>> Stashed changes
 	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/MyJavaFX">
 		<attributes>
