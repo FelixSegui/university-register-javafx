@@ -26,3 +26,8 @@ public class Main extends Application {
 	}
 }
 //Hej blir detta uppdaterat?
+
+//ja typ
+
+
+//ja
