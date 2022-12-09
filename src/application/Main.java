@@ -25,9 +25,4 @@ public class Main extends Application {
 		launch(args);
 	}
 }
-//Hej blir detta uppdaterat?
-
-//ja typ
-
-
-//ja
+//Hej
