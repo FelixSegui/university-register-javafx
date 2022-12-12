@@ -2,9 +2,9 @@ package application;
 
 import java.io.IOException;
 
-import classes.Courses;
+import classes.Course;
 import classes.Department;
-import classes.Teachers;
+import classes.Teacher;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
