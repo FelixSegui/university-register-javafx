@@ -6,8 +6,7 @@ import javafx.collections.ObservableList;
 public class Courses {
 	
 	//Funkar courses?
-	
-	//Blir det problem nu?
+	//typ tror jag
 
 	private ObservableList<Teachers> listOfTeacherAtCourse = FXCollections.observableArrayList();
 	private ObservableList<Courses> listOfCourses = FXCollections.observableArrayList();
@@ -77,3 +76,4 @@ public class Courses {
 
 
 }
+//MArkus221212
