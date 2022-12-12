@@ -1,8 +1,8 @@
 package application;
 
-import classes.Courses;
+import classes.Course;
 import classes.Department;
-import classes.Teachers; 
+import classes.Teacher; 
 
 
 
