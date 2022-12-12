@@ -2,9 +2,9 @@ package application;
 
 import java.io.IOException;
 
-import classes.Courses;
+import classes.Course;
 import classes.Department;
-import classes.Teachers;
+import classes.Teacher;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,6 +26,7 @@ public class ApplicationController {
 		
 		primaryStage.setTitle("Courses");
 		primaryStage.setScene(scene);
+		
 		//Specify the modality
 		primaryStage.initModality(Modality.APPLICATION_MODAL);
 		primaryStage.show();
@@ -41,6 +42,7 @@ public class ApplicationController {
 		
 		primaryStage.setTitle("Teachers");
 		primaryStage.setScene(scene);
+		
 		//Specify the modality
 		primaryStage.initModality(Modality.APPLICATION_MODAL);
 		primaryStage.show();
@@ -49,13 +51,14 @@ public class ApplicationController {
 	
 	@FXML
 	public void btnOpenDepartments_Click(ActionEvent actionEvent) throws IOException {
-		Parent root = FXMLLoader.load(getClass().getResource("OpenDepartment.fxml"));
+		Parent root = FXMLLoader.load(getClass().getResource("OpenDepartments.fxml"));
 		
 		Scene scene = new Scene(root);
 		Stage primaryStage = new Stage(); 
 		
 		primaryStage.setTitle("Departments");
 		primaryStage.setScene(scene);
+		
 		//Specify the modality
 		primaryStage.initModality(Modality.APPLICATION_MODAL);
 		primaryStage.show();
