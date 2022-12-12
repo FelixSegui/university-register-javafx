@@ -12,6 +12,13 @@ public class Department {
 	private String address;
 	private double budget;
 
+	public Department(String name, String address, double budget) {
+		this.name=name;
+		this.address=address;
+		this.budget=budget;
+		
+	}
+	
 	// Getters and setters
 
 	public String getName() {

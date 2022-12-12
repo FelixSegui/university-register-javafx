@@ -5,11 +5,10 @@ import javafx.collections.ObservableList;
 
 public class CourseRegister {
 
-	private ObservableList<Course> listOfCourses;
+	private ObservableList<Course> listOfCourses = FXCollections.observableArrayList();
 
 	public CourseRegister() {
 
-		listOfCourses = FXCollections.observableArrayList();
 		listOfCourses.add(new Course("1", "SYSA21", 30, "first cycle"));
 		listOfCourses.add(new Course("2", "SYSA22", 15, "second cycle"));
 		listOfCourses.add(new Course("3", "SYSA23", 7.5, "third cycle"));

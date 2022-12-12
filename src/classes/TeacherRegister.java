@@ -13,9 +13,6 @@ public class TeacherRegister {
 		listOfTeachers.add(new Teacher("Marcus", "3", "Lyckligagatan 32", "Professor", 200));
 
 
-		//hej
-		
-		
 	}
 	
 	
