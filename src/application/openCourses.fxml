@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.OpenCourses_Controller">
+   <children>
+      <AnchorPane layoutX="-281.0" layoutY="-339.0" prefHeight="592.0" prefWidth="637.0">
+         <children>
+            <Label layoutX="432.0" layoutY="463.0" text="Welcome to courses!" />
+         </children></AnchorPane>
+   </children>
+</AnchorPane>
