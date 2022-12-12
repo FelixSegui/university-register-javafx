@@ -61,6 +61,10 @@ public class Department {
 
 	}
 
-	//Hej
+	public void addCourseToDepartment() {
+		
+		
+		
+	}
 
 }
