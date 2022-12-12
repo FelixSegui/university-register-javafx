@@ -25,6 +25,3 @@ public class Main extends Application {
 		launch(args);
 	}
 }
-//Markus 221209
-
-//hej rosa
