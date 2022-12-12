@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<<<<<<< Updated upstream
+	
+<?import javafx.scene.layout.AnchorPane?>
+	
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.SampleController">
+	<!-- TODO Add Nodes -->
+=======
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ButtonBar?>
 <?import javafx.scene.layout.AnchorPane?>
 
-
-<AnchorPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/19" fx:controller="application.ApplicationController">
+<AnchorPane prefHeight="389.0" prefWidth="401.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.ApplicationController">
    <children>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0">
-         <children>
-            <ButtonBar layoutX="-79.0" layoutY="100.0" prefHeight="40.0" prefWidth="200.0">
-              <buttons>
-                <Button mnemonicParsing="false" text="Button" />
-              </buttons>
-            </ButtonBar>
-         </children>
-      </AnchorPane>
+      <AnchorPane layoutX="-124.0" layoutY="-107.0" prefHeight="200.0" prefWidth="200.0" />
+      <Button layoutX="76.0" layoutY="152.0" mnemonicParsing="false" onAction="#btnOpenCourses_Click" text="Courses" />
    </children>
+>>>>>>> Stashed changes
 </AnchorPane>
