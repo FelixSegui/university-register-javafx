@@ -12,20 +12,12 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button; 
 
 
-
 public class ApplicationController {
 	
-<<<<<<< Updated upstream
-	
-	
-	
-	
-	
-=======
 	@FXML
 	public void btnOpenCourses_Click(ActionEvent actionEvent) throws IOException {
 		Parent root = FXMLLoader.load(getClass().getResource(name:"openCourses.fxml"));
 		Stage primary
 	}
->>>>>>> Stashed changes
+
 }

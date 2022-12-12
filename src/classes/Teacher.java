@@ -3,9 +3,7 @@ package classes;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-public class Teachers {
-
-	private ObservableList<Teachers> listOfTeachers = FXCollections.observableArrayList();
+public class Teacher {
 
 	private String name;
 	private String employeeID;
@@ -13,6 +11,12 @@ public class Teachers {
 	private String titel;
 	private double hourlySalery;
 
+	public Teacher(String name, String employeeID, String address, String titel, double hourlySalery) {
+		
+		
+	}
+	
+	
 	// Getters and setters
 
 	public String getName() {
@@ -55,22 +59,8 @@ public class Teachers {
 		this.hourlySalery = hourlySalery;
 	}
 
-	// Methods
-
-	public void creatTeacher(Teachers teacher) {
-		this.listOfTeachers.add(teacher);
-	}
-
-	public void readTeacher() {
-
-	}
-
-	public void updateTeacher() {
-
-	}
-
-	public void deleteTeacher(Teachers teacher) {
-		this.listOfTeachers.remove(teacher);
-	}
+	//Methods
+	
+	
 
 }
