@@ -4,6 +4,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class Courses {
+	
+	//Funkar courses?
 
 	private ObservableList<Teachers> listOfTeacherAtCourse = FXCollections.observableArrayList();
 	private ObservableList<Courses> listOfCourses = FXCollections.observableArrayList();
