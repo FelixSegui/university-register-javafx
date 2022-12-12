@@ -8,15 +8,20 @@ public class Teacher {
 	private String name;
 	private String employeeID;
 	private String address;
-	private String titel;
+	private String title;
 	private double hourlySalery;
 
-	public Teacher(String name, String employeeID, String address, String titel, double hourlySalery) {
-		
-		
+	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
+
+//constructors
+	public Teacher(String name, String employeeID, String address, String title, double hourlySalery) {
+		this.name = name;
+		this.employeeID = employeeID;
+		this.address = address;
+		this.title = title;
+		this.hourlySalery = hourlySalery;
 	}
-	
-	
+
 	// Getters and setters
 
 	public String getName() {
@@ -44,11 +49,11 @@ public class Teacher {
 	}
 
 	public String getTitel() {
-		return titel;
+		return title;
 	}
 
 	public void setTitel(String titel) {
-		this.titel = titel;
+		this.title = titel;
 	}
 
 	public double getHourlySalery() {
@@ -59,8 +64,19 @@ public class Teacher {
 		this.hourlySalery = hourlySalery;
 	}
 
-	//Methods
-	
-	
+	// Methods
+
+	public void addResponsibleTeacher(Course responsibleTeacher) {
+		this.responsibleTeacher.add(responsibleTeacher);
+	}
+
+	public Course findResponsibleTeacher(String employeeID) {
+		for(Teacher responsibleTeacher : responsibleTeacher) {
+			if(responsibleTeacher.getEmployeeID().equals(employeeID));
+			
+			
+			
+		}
+	}
 
 }

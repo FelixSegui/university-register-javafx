@@ -13,6 +13,8 @@ public class Course {
 	private String name;
 	private double credits;
 	private String level;
+	private Teacher responsible;
+	private Teacher teaching;
 
 	public Course(String courseCode, String name, double credits, String level) {
 		this.courseCode = courseCode;
@@ -54,6 +56,15 @@ public class Course {
 
 	public void setLevel(String level) {
 		this.level = level;
+	}
+
+	public Teacher getResponsible() {
+		return responsible;
+	}
+
+	public void setResponsible(Teacher responsible) {
+		this.responsible = responsible;
+
 	}
 
 	// Methods
