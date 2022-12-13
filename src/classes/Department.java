@@ -74,4 +74,9 @@ public class Department {
 
 	}
 
+	public static void remove(Department departmentRemove) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

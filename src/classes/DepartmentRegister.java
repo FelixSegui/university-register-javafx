@@ -1,12 +1,10 @@
 package classes;
 
 
-import classes.Person;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
+
 
 public class DepartmentRegister {
 
@@ -14,19 +12,31 @@ public class DepartmentRegister {
 
 	public void departments() {
 
-		Department economicDepartment = new Department("Economics ", "finagatan2 ", 200000);
-		listOfDepartments.add(economicDepartment);
-
-		Department technicalDepartment = new Department("Technical ", "finagatan2 ", 200000);
-		listOfDepartments.add(technicalDepartment);
-
+		listOfDepartments.add(new Department("dep1", "add1", 200000));
+		listOfDepartments.add(new Department("dep2", "add2", 200000));
+		listOfDepartments.add(new Department("dep3", "add3", 200000));
+		
+	
 
 	}
 
 
+	// Getters and setters
+	public ObservableList<Department> getListOfDepartments() {
+		return listOfDepartments;
+	}
+
+	public void setListOfDepartments(ObservableList<Department> listOfDepartments) {
+		this.listOfDepartments = listOfDepartments;
+	}
+
 	// Methods
-	public void creatDepartment(Department department) {
+	public void createDepartment(Department department) {
 		this.listOfDepartments.add(department);
+	}
+
+	public void deleteDepartment(Department department) {
+		this.listOfDepartments.remove(department);
 	}
 
 	public void readDepartment() {
@@ -36,10 +46,6 @@ public class DepartmentRegister {
 	public void updateDepartment() {
 
 	}
+}
 
-	public void deleteDepartment(Department department) {
-		this.listOfDepartments.remove(department);
-	}
-	
-	
 		
