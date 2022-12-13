@@ -14,8 +14,8 @@ public class Course {
 	private String name;
 	private double credits;
 	private String level;
-	private Teacher responsible;
 	private Teacher teaching;
+	private Teacher responsible;
 
 	public Course(String courseCode, String name, double credits, String level) {
 		this.courseCode = courseCode;
@@ -59,6 +59,14 @@ public class Course {
 		this.level = level;
 	}
 
+	public Teacher getTeaching() {
+		return teaching;
+	}
+
+	public void setTeaching(Teacher teaching) {
+		this.teaching = teaching;
+	}
+	
 	public Teacher getResponsible() {
 		return responsible;
 	}
@@ -87,5 +95,6 @@ public class Course {
 		}
 		return null;
 	}
+
 
 }

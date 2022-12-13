@@ -8,8 +8,8 @@ public class TeacherRegister {
 
 	public void listOfTeachers() {
 		
-		listOfTeachers.add(new Teacher("Felix", "1", "Ulrikedalsvägen 12a", "Lecturer", 100));
-		listOfTeachers.add(new Teacher("Rosa", "2", "Ulrikedalsgatan 18a", "Associate Professor", 150));
+		listOfTeachers.add(new Teacher("Felix", "1", "Ulrikedalsvägen 12a", "Lecturer", 100, economicDepartment));
+		listOfTeachers.add(new Teacher("Rosa", "2", "Ulrikedalsgatan 18a", "Associate Professor", 150, "Second cycle"));
 		listOfTeachers.add(new Teacher("Marcus", "3", "Lyckligagatan 32", "Professor", 200));
 
 
