@@ -10,7 +10,8 @@ public class Teacher {
 	private String address;
 	private String title;
 	private double hourlySalery;
-
+	private ObservableList<Course> teaching = FXCollections.observableArrayList();
+	
 
 //constructors
 	public Teacher(String name, String employeeID, String address, String title, double hourlySalery) {
@@ -62,16 +63,9 @@ public class Teacher {
 	public void setHourlySalery(double hourlySalery) {
 		this.hourlySalery = hourlySalery;
 	}
+	
+	public 
 
 	// Methods
 
-
-	}
-
-
-			
-			
-		
-	
-
-
+}
