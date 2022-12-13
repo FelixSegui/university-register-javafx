@@ -19,7 +19,8 @@ public class ApplicationController {
 	
 	@FXML
 	public void btnOpenCourses_Click(ActionEvent actionEvent) throws IOException {
-		Parent root = FXMLLoader.load(getClass().getResource("openCourses.fxml"));
+
+		Parent root = FXMLLoader.load(getClass().getResource("OpenCourses.fxml"));
 		
 		Scene scene = new Scene(root);
 		Stage primaryStage = new Stage(); 
