@@ -80,11 +80,12 @@ public class OpenTeachersController implements Initializable {
 				String teacherSalaryAsString = String.valueOf(teacherSalaryAsDouble);
 				textFieldTeacherHourlySalary.setText(teacherSalaryAsString);
 
+				
 				// comboBoxTeacherTitle.setItems(selectedTeacher.getTitle());
 
 			}
-	});
-	
+		});
+
 	@FXML
 	private void buttonAddTeacher_Click(ActionEvent actionEvent) {
 		String TeacherName = textFieldTeacherName.getText();
@@ -97,7 +98,6 @@ public class OpenTeachersController implements Initializable {
 
 		tableViewTeachers.refresh();
 
-	
 		// ComboBox Title
 
 		comboBoxTeacherTitle.getItems().addAll("Lecturer", "Assistant Professor", "Associate Professor", "Professor");
@@ -109,6 +109,5 @@ public class OpenTeachersController implements Initializable {
 
 		comboBoxTeacherDepartment.setItems(departments.getListOfDepartments());
 
-	
 	}
 }
