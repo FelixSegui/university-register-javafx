@@ -14,7 +14,8 @@ public class Teacher {
 	private ObservableList<Course> teaching = FXCollections.observableArrayList();
 
 //constructors
-	public Teacher(String name, String employeeID, String address, String title, double hourlySalery, Department department) {
+	public Teacher(String name, String employeeID, String address, String title, double hourlySalery,
+			Department department) {
 		this.name = name;
 		this.employeeID = employeeID;
 		this.address = address;
@@ -76,11 +77,4 @@ public class Teacher {
 	public ObservableList<Course> getTeaching() {
 		return teaching;
 	}
-
-	public void setTeaching(ObservableList<Course> teaching) {
-		this.teaching = teaching;
-	}
-
-	// Methods
-
 }

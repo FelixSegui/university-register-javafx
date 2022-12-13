@@ -8,6 +8,7 @@ public class CourseRegister {
 	private ObservableList<Course> listOfCourses = FXCollections.observableArrayList();
 
 	public CourseRegister() {
+
 		
 		Course economics = new Course("001", "Economics", 15, "First Cycle");
 		Course systemanalysis = new Course("002", "System analysis", 7.5, "First Cycle");
@@ -19,6 +20,13 @@ public class CourseRegister {
 		
 		//set responsible teachers & set teaching teachers
 		
+
+		listOfCourses.add(new Course("2", "SYSA22", 15, "second cycle"));
+		listOfCourses.add(new Course("3", "SYSA23", 7.5, "third cycle"));
+
+		Course ekonomi = new Course("1", "SYSA21", 30, "first cycle");
+		listOfCourses.add(ekonomi);
+
 	}
 
 	// Getters and setters
@@ -47,6 +55,5 @@ public class CourseRegister {
 	public void updateCourse() {
 
 	}
-	
 
 }

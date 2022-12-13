@@ -1,6 +1,5 @@
 package classes;
 
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -17,13 +16,12 @@ public class Course {
 	private Teacher teaching;
 	private Teacher responsible;
 
-
 	public Course(String courseCode, String name, double credits, String level) {
 		this.courseCode = courseCode;
 		this.name = name;
 		this.credits = credits;
 		this.level = level;
-		
+
 	}
 
 	// getters and setters
@@ -68,7 +66,7 @@ public class Course {
 	public void setTeaching(Teacher teaching) {
 		this.teaching = teaching;
 	}
-	
+
 	public Teacher getResponsible() {
 		return responsible;
 	}
@@ -80,23 +78,22 @@ public class Course {
 
 	// Methods
 
-	public void addTeacherToCourse(Teacher teacher) {
-		this.listOfTeacherAtCourse.add(teacher);
-
-	}
-
-	public void addResponsibleTeacher(Teacher responsibleTeacher) {
-		this.responsibleTeacher.add(responsibleTeacher);
-	}
-
-	public Teacher findResponsibleTeacher(String employeeID) {
-		for (Teacher responsibleTeacher : responsibleTeacher) {
-			if (responsibleTeacher.getEmployeeID().equals(employeeID));
-			return responsibleTeacher;
-
-		}
-		return null;
-	}
-
+	/*
+	 * Dessa funktioner ska vara direkt kopplade till knapparna
+	 *
+	 * public void addTeacherToCourse(Teacher teacher) {
+	 * this.listOfTeacherAtCourse.add(teacher);
+	 * }
+	 * 
+	 * public void addResponsibleTeacher(Teacher responsibleTeacher) {
+	 * this.responsibleTeacher.add(responsibleTeacher); }
+	 * 
+	 * public Teacher findResponsibleTeacher(String employeeID) { for (Teacher
+	 * responsibleTeacher : responsibleTeacher) { if
+	 * (responsibleTeacher.getEmployeeID().equals(employeeID)); return
+	 * responsibleTeacher;
+	 * 
+	 * } return null; }
+	 */
 
 }
