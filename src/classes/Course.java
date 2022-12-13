@@ -17,11 +17,13 @@ public class Course {
 	private Teacher teaching;
 	private Teacher responsible;
 
+
 	public Course(String courseCode, String name, double credits, String level) {
 		this.courseCode = courseCode;
 		this.name = name;
 		this.credits = credits;
 		this.level = level;
+		
 	}
 
 	// getters and setters
