@@ -1,19 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<<<<<<< Updated upstream
-	
-<?import javafx.scene.layout.AnchorPane?>
-	
-<AnchorPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.SampleController">
-	<!-- TODO Add Nodes -->
-=======
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="389.0" prefWidth="401.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.ApplicationController">
+<AnchorPane prefHeight="355.0" prefWidth="265.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.ApplicationController">
    <children>
-      <AnchorPane layoutX="-124.0" layoutY="-107.0" prefHeight="200.0" prefWidth="200.0" />
-      <Button layoutX="76.0" layoutY="152.0" mnemonicParsing="false" onAction="#btnOpenCourses_Click" text="Courses" />
+      <AnchorPane layoutX="-46.0" layoutY="-73.0" prefHeight="273.0" prefWidth="246.0">
+         <children>
+            <ButtonBar layoutX="-79.0" layoutY="100.0" prefHeight="40.0" prefWidth="200.0" />
+            <Button layoutX="77.0" layoutY="177.0" mnemonicParsing="false" onAction="#btnOpenDepartments_Click" text="Departments" />
+            <Button layoutX="151.0" layoutY="137.0" mnemonicParsing="false" onAction="#btnOpenTeachers_Click" text="Teachers" />
+            <Button layoutX="77.0" layoutY="137.0" mnemonicParsing="false" onAction="#btnOpenCourses_Click" text="Courses" />
+            <Label layoutX="82.0" layoutY="90.0" minWidth="41.0" prefHeight="17.0" text="Options">
+               <font>
+                  <Font size="25.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
    </children>
->>>>>>> Stashed changes
 </AnchorPane>
