@@ -9,29 +9,22 @@ public class Teacher {
 	private String employeeID;
 	private String address;
 	private String title;
-	private double hourlySalery;
+	private double hourlySalary;
 	private ObservableList<Course> teaching = FXCollections.observableArrayList();
-	
-
-//constructors
-	public Teacher(String name, String employeeID, String address, String title, double hourlySalery) {
-
 	private Department department;
-	private ObservableList<Course> teaching = FXCollections.observableArrayList();
 
 //constructors
-	public Teacher(String name, String employeeID, String address, String title, double hourlySalery,
-			Department department) {
+	public Teacher(String name, String employeeID, String address, String title, double hourlySalery, Department department) {
 		this.name = name;
 		this.employeeID = employeeID;
 		this.address = address;
 		this.title = title;
-		this.hourlySalery = hourlySalery;
-
-
+		this.hourlySalary = hourlySalery;
 		this.department = department;
-
 	}
+	
+		
+	
 
 	// Getters and setters
 
@@ -59,12 +52,6 @@ public class Teacher {
 		this.address = address;
 	}
 
-	public String getTitel() {
-		return title;
-	}
-
-	public void setTitel(String titel) {
-
 	public String getTitle() {
 		return title;
 	}
@@ -74,15 +61,12 @@ public class Teacher {
 	}
 
 	public double getHourlySalery() {
-		return hourlySalery;
+		return hourlySalary;
 	}
 
 	public void setHourlySalery(double hourlySalery) {
-		this.hourlySalery = hourlySalery;
+		this.hourlySalary = hourlySalery;
 	}
-	
-	public 
-
 
 	public Department getDepartment() {
 		return department;

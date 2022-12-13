@@ -18,7 +18,15 @@ public class Department {
 		this.address = address;
 		this.budget = budget;
 	}
+	
+	
 
+	
+	@Override
+	public String toString() {
+		return this.name;
+	}
+	
 	// Getters and setters
 
 	public String getName() {

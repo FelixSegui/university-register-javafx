@@ -1,7 +1,6 @@
 package classes;
 
 
-import classes.Person;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -14,13 +13,23 @@ public class DepartmentRegister {
 
 	public void departments() {
 
-		Department economicDepartment = new Department("Economics ", "finagatan2 ", 200000);
-		listOfDepartments.add(economicDepartment);
-
-		Department technologicalDepartment = new Department("Technical ", "finagatan2 ", 200000);
+		Department economicDepartment = new Department("Economic Department", "Finavägen 2", 150000);
+		Department technologicalDepartment = new Department("Technological Department", "Coolavägen 23", 200000);
+		Department MathematicalDepartment = new Department("Mathematical Department", "Supervägen 21", 80000);
+		
+		
 		listOfDepartments.add(technologicalDepartment);
-
+		listOfDepartments.add(economicDepartment);
+		listOfDepartments.add(MathematicalDepartment);
+		
+		
 	}
+
+	
+	public ObservableList<Department> getListOfDepartments() {
+		return listOfDepartments;
+	}
+
 
 
 	// Methods
@@ -39,6 +48,7 @@ public class DepartmentRegister {
 	public void deleteDepartment(Department department) {
 		this.listOfDepartments.remove(department);
 	}
+}
 	
 	
 		

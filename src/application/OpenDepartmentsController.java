@@ -3,7 +3,7 @@ package application;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import Klasser.Person;
+import classes.Course;
 import classes.Department;
 import classes.DepartmentRegister;
 import javafx.collections.FXCollections;
@@ -20,7 +20,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.fxml.Initializable;
 
 
-public class OpenDepartmentController implements Initializable {
+public class OpenDepartmentsController implements Initializable {
 
 
 	//Departments tableview
@@ -76,3 +76,8 @@ public class OpenDepartmentController implements Initializable {
 		
 	}
 }
+		
+	
+		
+		
+		

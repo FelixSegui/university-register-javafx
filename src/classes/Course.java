@@ -13,8 +13,6 @@ public class Course {
 	private String name;
 	private double credits;
 	private String level;
-	private Teacher responsible;
-	private Teacher teaching;
 	private Teacher teaching;
 	private Teacher responsible;
 
