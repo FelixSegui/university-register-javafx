@@ -1,6 +1,5 @@
 package classes;
 
-//Hej ser nån detta?
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -9,10 +8,14 @@ public class Course {
 
 	private ObservableList<Teacher> listOfTeacherAtCourse = FXCollections.observableArrayList();
 
+	private ObservableList<Teacher> responsibleTeacher = FXCollections.observableArrayList();
+
 	private String courseCode;
 	private String name;
 	private double credits;
 	private String level;
+	private Teacher responsible;
+	private Teacher teaching;
 
 	public Course(String courseCode, String name, double credits, String level) {
 		this.courseCode = courseCode;
@@ -56,11 +59,33 @@ public class Course {
 		this.level = level;
 	}
 
+	public Teacher getResponsible() {
+		return responsible;
+	}
+
+	public void setResponsible(Teacher responsible) {
+		this.responsible = responsible;
+
+	}
+
 	// Methods
 
 	public void addTeacherToCourse(Teacher teacher) {
 		this.listOfTeacherAtCourse.add(teacher);
 
+	}
+
+	public void addResponsibleTeacher(Teacher responsibleTeacher) {
+		this.responsibleTeacher.add(responsibleTeacher);
+	}
+
+	public Teacher findResponsibleTeacher(String employeeID) {
+		for (Teacher responsibleTeacher : responsibleTeacher) {
+			if (responsibleTeacher.getEmployeeID().equals(employeeID));
+			return responsibleTeacher;
+
+		}
+		return null;
 	}
 
 }
