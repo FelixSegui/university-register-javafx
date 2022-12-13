@@ -13,6 +13,8 @@ public class Course {
 	private String name;
 	private double credits;
 	private String level;
+	private Teacher responsible;
+	private Teacher teaching;
 	private Teacher teaching;
 	private Teacher responsible;
 
@@ -59,6 +61,7 @@ public class Course {
 		this.level = level;
 	}
 
+
 	public Teacher getTeaching() {
 		return teaching;
 	}
@@ -78,6 +81,7 @@ public class Course {
 
 	// Methods
 
+
 	/*
 	 * Dessa funktioner ska vara direkt kopplade till knapparna
 	 *
@@ -95,5 +99,6 @@ public class Course {
 	 * 
 	 * } return null; }
 	 */
+
 
 }

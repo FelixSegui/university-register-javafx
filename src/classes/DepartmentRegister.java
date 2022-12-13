@@ -1,7 +1,12 @@
 package classes;
 
+
+import classes.Person;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 
 public class DepartmentRegister {
 
@@ -16,6 +21,7 @@ public class DepartmentRegister {
 		listOfDepartments.add(technologicalDepartment);
 
 	}
+
 
 	// Methods
 	public void creatDepartment(Department department) {
@@ -33,5 +39,6 @@ public class DepartmentRegister {
 	public void deleteDepartment(Department department) {
 		this.listOfDepartments.remove(department);
 	}
-
-}
+	
+	
+		
