@@ -9,12 +9,13 @@ public class CourseRegister {
 
 	public CourseRegister() {
 
-		listOfCourses.add(new Course("1", "SYSA21", 30, "first cycle"));
 		listOfCourses.add(new Course("2", "SYSA22", 15, "second cycle"));
 		listOfCourses.add(new Course("3", "SYSA23", 7.5, "third cycle"));
-		
-		
-		//tableViewCourses.getSelection
+
+		Course ekonomi = new Course("1", "SYSA21", 30, "first cycle");
+		listOfCourses.add(ekonomi);
+
+		// tableViewCourses.getSelection
 	}
 
 	// Getters and setters
@@ -42,6 +43,5 @@ public class CourseRegister {
 	public void updateCourse() {
 
 	}
-	
 
 }

@@ -6,18 +6,17 @@ import javafx.collections.FXCollections;
 
 public class Department {
 
-	private ObservableList<Course> listOfCoursesAtDepartment = FXCollections.observableArrayList();
-
 	private String name;
 	private String address;
 	private double budget;
 	private ObservableList<Teacher> listOfTeachersAtDepartment = FXCollections.observableArrayList();
+	private ObservableList<Course> listOfCoursesAtDepartment = FXCollections.observableArrayList();
 
+	// Constructor
 	public Department(String name, String address, double budget) {
 		this.name = name;
 		this.address = address;
 		this.budget = budget;
-
 	}
 
 	// Getters and setters
@@ -45,7 +44,7 @@ public class Department {
 	public void setBudget(double budget) {
 		this.budget = budget;
 	}
-	
+
 	public ObservableList<Course> getListOfCoursesAtDepartment() {
 		return listOfCoursesAtDepartment;
 	}
@@ -56,22 +55,6 @@ public class Department {
 
 	public ObservableList<Teacher> getListOfTeachersAtDepartment() {
 		return listOfTeachersAtDepartment;
-	}
-
-	public void setListOfTeachersAtDepartment(ObservableList<Teacher> listOfTeachersAtDepartment) {
-		this.listOfTeachersAtDepartment = listOfTeachersAtDepartment;
-	}
-
-	// Methods
-
-
-
-	public void staffCourses() {
-
-	}
-
-	public void addCourseToDepartment() {
-
 	}
 
 }

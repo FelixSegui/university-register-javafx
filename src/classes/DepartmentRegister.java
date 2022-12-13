@@ -12,9 +12,8 @@ public class DepartmentRegister {
 		Department economicDepartment = new Department("Economics ", "finagatan2 ", 200000);
 		listOfDepartments.add(economicDepartment);
 
-		Department technicalDepartment = new Department("Technical ", "finagatan2 ", 200000);
-		listOfDepartments.add(technicalDepartment);
-
+		Department technologicalDepartment = new Department("Technical ", "finagatan2 ", 200000);
+		listOfDepartments.add(technologicalDepartment);
 
 	}
 
