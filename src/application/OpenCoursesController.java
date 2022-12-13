@@ -15,6 +15,7 @@ import classes.Teacher;
 import classes.CourseRegister;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 
 public class OpenCoursesController implements Initializable {
 	
@@ -56,24 +57,32 @@ public class OpenCoursesController implements Initializable {
 	
 	
 		//TableView Courses
-		
-		
 	
-		CourseRegister c21 = new CourseRegister();
-		
-		
+		CourseRegister courses = new CourseRegister();
 		
 		columnCourseName.setCellValueFactory(new PropertyValueFactory<Course, String> ("name"));
 		columnCourseCode.setCellValueFactory(new PropertyValueFactory<Course, String> ("courseCode"));
 		columnCourseCredits.setCellValueFactory(new PropertyValueFactory<Course, Integer> ("credits"));
+		columnLevel.setCellValueFactory(new PropertyValueFactory<Course, String> ("level"));
 		
-		
-		tableViewCourses.setItems(c21.getListOfCourses());
+		tableViewCourses.setItems(courses.getListOfCourses());
 	
 	//ComboBox Teacher
 		
 		comboBoxLevel.getItems().addAll("First Cycle", "Second Cycle", "Third Cycle");
+	}
+	//Add course button
+		@FXML
+		private void buttonAddCourse_Click(ActionEvent actionEvent) {
+			String courseName = textFieldCourseName.getText();
+			String creditsAsString = textFieldCourseCredits.getText();
+			String level = comboBoxLevel.getSelectionModel().getSelectedItem();
+			
+			double credits = Double.parseDouble(creditsAsString);
+			
+			tableViewCourses.refresh();
+			
+		}
 		
 	}
 		
-}

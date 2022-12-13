@@ -28,7 +28,7 @@
                </columns>
             </TableView>
          </children></AnchorPane>
-      <Button layoutX="39.0" layoutY="487.0" mnemonicParsing="false" text="Create" />
+      <Button layoutX="39.0" layoutY="487.0" mnemonicParsing="false" onAction="#buttonAddCourse_Click" text="Add" />
       <TextField fx:id="textFieldCourseName" layoutX="159.0" layoutY="319.0" />
       <TextField fx:id="textFieldCourseCredits" layoutX="157.0" layoutY="359.0" />
       <Label layoutX="36.0" layoutY="324.0" text="Name" />
