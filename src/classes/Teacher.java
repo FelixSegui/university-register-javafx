@@ -11,7 +11,6 @@ public class Teacher {
 	private String title;
 	private double hourlySalery;
 
-	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
 
 //constructors
 	public Teacher(String name, String employeeID, String address, String title, double hourlySalery) {
@@ -70,13 +69,10 @@ public class Teacher {
 		this.responsibleTeacher.add(responsibleTeacher);
 	}
 
-	public Course findResponsibleTeacher(String employeeID) {
-		for(Teacher responsibleTeacher : responsibleTeacher) {
-			if(responsibleTeacher.getEmployeeID().equals(employeeID));
+
 			
 			
-			
-		}
+		
 	}
 
-}
+

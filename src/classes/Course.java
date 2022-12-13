@@ -9,6 +9,8 @@ public class Course {
 
 	private ObservableList<Teacher> listOfTeacherAtCourse = FXCollections.observableArrayList();
 
+	private ObservableList<Teacher> responsibleTeacher = FXCollections.observableArrayList();
+
 	private String courseCode;
 	private String name;
 	private double credits;
@@ -73,5 +75,19 @@ public class Course {
 		this.listOfTeacherAtCourse.add(teacher);
 
 	}
+	
+public Teacher findResponsibleTeacher(String employeeID) {
+	
+	for(Teacher responsibleTeacher : responsibleTeachers) {
+		if(responsibleTeacher. {
+			return responsibleTeacher;
+		}
+	
+}}
+		
+
+	
+
+			
 
 }
