@@ -10,24 +10,23 @@ import javafx.scene.control.Alert;
 
 public class DepartmentRegister {
 
-	private ObservableList<Department> departments = FXCollections.observableArrayList();
+	private ObservableList<Department> listOfDepartments = FXCollections.observableArrayList();
 
 	public void departments() {
-		departments.add(new Department("Department ofEconomics ", "finagatan 1 ", 200000));
-		departments.add(new Department("Department of Mathamatics ", "finagatan 2 ", 200000));
-		departments.add(new Department("Department of Physics", "finagatan3 3", 200000);
-	
-		
-		departments.add(Department);
-		departments.add(Department);
-		departments.add(Department);
+
+		Department economicDepartment = new Department("Economics ", "finagatan2 ", 200000);
+		listOfDepartments.add(economicDepartment);
+
+		Department technicalDepartment = new Department("Technical ", "finagatan2 ", 200000);
+		listOfDepartments.add(technicalDepartment);
+
 
 	}
 
 
 	// Methods
 	public void creatDepartment(Department department) {
-		this.departments.add(department);
+		this.listOfDepartments.add(department);
 	}
 
 	public void readDepartment() {
@@ -39,7 +38,7 @@ public class DepartmentRegister {
 	}
 
 	public void deleteDepartment(Department department) {
-		this.departments.remove(department);
+		this.listOfDepartments.remove(department);
 	}
 	
 	
