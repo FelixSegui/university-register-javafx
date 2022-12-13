@@ -75,19 +75,18 @@ public class Course {
 		this.listOfTeacherAtCourse.add(teacher);
 
 	}
-	
-public Teacher findResponsibleTeacher(String employeeID) {
-	
-	for(Teacher responsibleTeacher : responsibleTeachers) {
-		if(responsibleTeacher. {
+
+	public void addResponsibleTeacher(Teacher responsibleTeacher) {
+		this.responsibleTeacher.add(responsibleTeacher);
+	}
+
+	public Teacher findResponsibleTeacher(String employeeID) {
+		for (Teacher responsibleTeacher : responsibleTeacher) {
+			if (responsibleTeacher.getEmployeeID().equals(employeeID));
 			return responsibleTeacher;
+
 		}
-	
-}}
-		
-
-	
-
-			
+		return null;
+	}
 
 }

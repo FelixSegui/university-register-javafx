@@ -65,14 +65,13 @@ public class Teacher {
 
 	// Methods
 
-	public void addResponsibleTeacher(Course responsibleTeacher) {
-		this.responsibleTeacher.add(responsibleTeacher);
+
 	}
 
 
 			
 			
 		
-	}
+	
 
 
