@@ -48,11 +48,11 @@ public class Teacher {
 		this.address = address;
 	}
 
-	public String getTitel() {
+	public String getTitle() {
 		return title;
 	}
 
-	public void setTitel(String titel) {
+	public void setTitle(String titel) {
 		this.title = titel;
 	}
 
@@ -63,8 +63,16 @@ public class Teacher {
 	public void setHourlySalery(double hourlySalery) {
 		this.hourlySalery = hourlySalery;
 	}
+
+	public ObservableList<Course> getTeaching() {
+		return teaching;
+	}
+
+	public void setTeaching(ObservableList<Course> teaching) {
+		this.teaching = teaching;
+	}
 	
-	public 
+	 
 
 	// Methods
 
