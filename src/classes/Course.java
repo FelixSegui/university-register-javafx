@@ -15,13 +15,14 @@ public class Course {
 	private double credits;
 	private String level;
 	private Teacher responsible;
-	private Teacher teaching;
+	//private Teacher teaching;
 
 	public Course(String courseCode, String name, double credits, String level) {
 		this.courseCode = courseCode;
 		this.name = name;
 		this.credits = credits;
 		this.level = level;
+		
 	}
 
 	// getters and setters

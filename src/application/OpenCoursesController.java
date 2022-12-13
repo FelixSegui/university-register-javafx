@@ -12,9 +12,14 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import classes.Course;
 import classes.Teacher;
+import classes.CourseRegister;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class OpenCoursesController implements Initializable {
-
+	
+	
+	
 	//Courses tableview
 	@FXML
 	private TableView<Course> tableViewCourses;
@@ -41,18 +46,34 @@ public class OpenCoursesController implements Initializable {
 	private TextField textFieldCourseCredits;
 	
 	@FXML
-	private ComboBox<Course> comboBoxLevel;
+	private ComboBox<String> comboBoxLevel;
 	
 	@FXML
 	private ComboBox<Teacher> comboBoxTeacher;
 	
-	
-	
 	@Override
-	public void initialize(URL url, ResourceBundle resouceBundle) {
+	public void initialize(URL url, ResourceBundle resourceBundle) {
 	
-		columnCourseName.setCellValueFactory(new PropertyValueFactory<Course, String> ("name"));
+	
+		//TableView Courses
 		
-		tableViewCourses.setItems(courseData);
+		
+	
+		CourseRegister c21 = new CourseRegister();
+		
+		
+		
+		columnCourseName.setCellValueFactory(new PropertyValueFactory<Course, String> ("name"));
+		columnCourseCode.setCellValueFactory(new PropertyValueFactory<Course, String> ("courseCode"));
+		columnCourseCredits.setCellValueFactory(new PropertyValueFactory<Course, Integer> ("credits"));
+		
+		
+		tableViewCourses.setItems(c21.getListOfCourses());
+	
+	//ComboBox Teacher
+		
+		comboBoxLevel.getItems().addAll("First Cycle", "Second Cycle", "Third Cycle");
+		
 	}
+		
 }

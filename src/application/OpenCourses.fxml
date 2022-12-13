@@ -37,7 +37,7 @@
       <Button layoutX="174.0" layoutY="487.0" mnemonicParsing="false" text="Delete" />
       <Button layoutX="104.0" layoutY="487.0" mnemonicParsing="false" text="Update" />
       <Label layoutX="38.0" layoutY="441.0" text="Responsible teacher" />
-      <ComboBox layoutX="164.0" layoutY="437.0" prefWidth="150.0" />
+      <ComboBox fx:id="comboBoxTeacher" layoutX="164.0" layoutY="437.0" prefWidth="150.0" />
       <TextArea layoutX="374.0" layoutY="361.0" prefHeight="200.0" prefWidth="226.0" />
       <ComboBox layoutX="374.0" layoutY="319.0" prefWidth="150.0" />
       <Label layoutX="374.0" layoutY="287.0" text="Display teacher course information:">
@@ -50,6 +50,6 @@
             <Font size="15.0" />
          </font>
       </Label>
-      <ComboBox layoutX="163.0" layoutY="400.0" prefWidth="150.0" />
+      <ComboBox fx:id="comboBoxLevel" layoutX="163.0" layoutY="400.0" prefWidth="150.0" />
    </children>
 </AnchorPane>
