@@ -1,25 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="355.0" prefWidth="265.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.ApplicationController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="448.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <AnchorPane layoutX="-46.0" layoutY="-73.0" prefHeight="273.0" prefWidth="246.0">
-         <children>
-            <ButtonBar layoutX="-79.0" layoutY="100.0" prefHeight="40.0" prefWidth="200.0" />
-            <Button layoutX="77.0" layoutY="177.0" mnemonicParsing="false" onAction="#btnOpenDepartments_Click" text="Departments" />
-            <Button layoutX="151.0" layoutY="137.0" mnemonicParsing="false" onAction="#btnOpenTeachers_Click" text="Teachers" />
-            <Button layoutX="77.0" layoutY="137.0" mnemonicParsing="false" onAction="#btnOpenCourses_Click" text="Courses" />
-            <Label layoutX="82.0" layoutY="90.0" minWidth="41.0" prefHeight="17.0" text="Options">
-               <font>
-                  <Font size="25.0" />
-               </font>
-            </Label>
-         </children>
-      </AnchorPane>
+      <TabPane layoutY="-4.0" prefHeight="472.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+          <Tab text="Manage courses">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="441.0" prefWidth="562.0">
+                     <children>
+                        <TableView layoutX="22.0" layoutY="61.0" prefHeight="164.0" prefWidth="324.0">
+                           <columns>
+                              <TableColumn prefWidth="84.0" text="Name" />
+                              <TableColumn prefWidth="86.0" text="Course code" />
+                              <TableColumn prefWidth="75.0" text="Level" />
+                              <TableColumn prefWidth="75.0" text="Credits" />
+                           </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                        </TableView>
+                        <Label layoutX="22.0" layoutY="23.0" text="Courses">
+                           <font>
+                              <Font size="21.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="24.0" layoutY="243.0" text="Name" />
+                        <Label layoutX="22.0" layoutY="279.0" text="Course code" />
+                        <Label layoutX="29.0" layoutY="300.0" />
+                        <Label layoutX="23.0" layoutY="315.0" text="Credits" />
+                        <Label layoutX="24.0" layoutY="350.0" text="Level" />
+                        <Label layoutX="23.0" layoutY="387.0" text="Responsible teacher" />
+                        <TextField layoutX="173.0" layoutY="238.0" />
+                        <TextField layoutX="173.0" layoutY="310.0" />
+                        <TextField layoutX="173.0" layoutY="274.0" />
+                        <ComboBox layoutX="178.0" layoutY="345.0" prefWidth="150.0" />
+                        <ComboBox layoutX="178.0" layoutY="383.0" prefWidth="150.0" />
+                        <Button layoutX="366.0" layoutY="333.0" mnemonicParsing="false" text="Add" />
+                        <Button layoutX="420.0" layoutY="334.0" mnemonicParsing="false" text="Remove" />
+                        <Button layoutX="366.0" layoutY="371.0" mnemonicParsing="false" text="Update" />
+                        <TextArea layoutX="365.0" layoutY="98.0" prefHeight="215.0" prefWidth="222.0" />
+                        <Label layoutX="367.0" layoutY="25.0" text="Find information about course">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                        <ComboBox layoutX="369.0" layoutY="58.0" prefWidth="150.0" />
+                     </children></AnchorPane>
+            </content>
+          </Tab>
+          <Tab text="Manage teachers">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+            </content>
+          </Tab>
+            <Tab text="Manage departments">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+              </content>
+            </Tab>
+        </tabs>
+      </TabPane>
    </children>
 </AnchorPane>

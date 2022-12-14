@@ -1,6 +1,7 @@
 package classes;
 
 import java.lang.reflect.Array;
+import java.util.HashMap;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -14,10 +15,16 @@ public class Teacher {
 	private double hourlySalary;
 	private Department department;
 
+	
 	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
+	
+	private HashMap<Course, Integer> teachingCourse;
+	
 
-	private ObservableList<Course> teachingCourse = FXCollections.observableArrayList();
+//constructors
+	public Teacher(String name, String employeeID, String address, String title, double hourlySalary) 									 {
 
+	
 //constructors
 	public Teacher(String name, String employeeID, String address, String title, double hourlySalary, Department department) {
 		this.name = name;
@@ -26,8 +33,19 @@ public class Teacher {
 		this.title = title;
 		this.hourlySalary = hourlySalary;
 		this.department = department;
+
+		this.teachingCourse = new HashMap<Course, Integer>();
 	}
 
+
+	public void addTeachingCourse(Course teachingCourse) {
+		this.teachingCourse.put(teachingCourse, 0);
+	}
+	public void addHours(Course course, int hours) {
+		int pastHours = teachingCourse.get(course);
+		this.teachingCourse.put(course, pastHours + hours);
+	}
+	
 	// Getters and setters
 
 	public String getName() {
@@ -76,10 +94,6 @@ public class Teacher {
 
 	public void setDepartment(Department department) {
 		this.department = department;
-	}
-
-	public ObservableList<Course> getTeachingCourse() {
-		return teachingCourse;
 	}
 
 	public ObservableList<Course> getResponsibleTeacher() {
