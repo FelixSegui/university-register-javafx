@@ -13,13 +13,11 @@ public class Teacher {
 	private String title;
 	private double hourlySalary;
 	private Department department;
-//Kanske overrida nånting
 	
 	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
 	
 	
 	
-	//Hashmap (namnet på hashmap . get key)
 	private ObservableList<Course> teachingCourse = FXCollections.observableArrayList();
 
 //constructors
