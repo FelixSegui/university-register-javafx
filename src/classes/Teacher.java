@@ -13,11 +13,9 @@ public class Teacher {
 	private String title;
 	private double hourlySalary;
 	private Department department;
-	
+
 	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
-	
-	
-	
+
 	private ObservableList<Course> teachingCourse = FXCollections.observableArrayList();
 
 //constructors
@@ -30,8 +28,6 @@ public class Teacher {
 		this.department = department;
 	}
 
-	
-	
 	// Getters and setters
 
 	public String getName() {
@@ -63,8 +59,8 @@ public class Teacher {
 	}
 
 	public void setTitle(String title) {
-	 this.title = title;
-		}
+		this.title = title;
+	}
 
 	public double getHourlySalary() {
 		return hourlySalary;
