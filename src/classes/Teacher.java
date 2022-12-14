@@ -20,11 +20,6 @@ public class Teacher {
 	
 	private HashMap<Course, Integer> teachingCourse;
 	
-
-//constructors
-	public Teacher(String name, String employeeID, String address, String title, double hourlySalary) 									 {
-
-	
 //constructors
 	public Teacher(String name, String employeeID, String address, String title, double hourlySalary, Department department) {
 		this.name = name;
