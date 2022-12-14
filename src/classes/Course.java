@@ -5,16 +5,16 @@ import javafx.collections.ObservableList;
 
 public class Course {
 
-	private ObservableList<Teacher> listOfTeacherAtCourse = FXCollections.observableArrayList();
-
-	private ObservableList<Teacher> responsibleTeacher = FXCollections.observableArrayList();
-
 	private String courseCode;
 	private String name;
 	private double credits;
 	private String level;
-	private Teacher teaching;
 	private Teacher responsible;
+	
+
+	private ObservableList<Teacher> teachersAtCourse = FXCollections.observableArrayList();
+
+
 
 	public Course(String courseCode, String name, double credits, String level) {
 		this.courseCode = courseCode;
@@ -59,15 +59,6 @@ public class Course {
 		this.level = level;
 	}
 
-
-	public Teacher getTeaching() {
-		return teaching;
-	}
-
-	public void setTeaching(Teacher teaching) {
-		this.teaching = teaching;
-	}
-
 	public Teacher getResponsible() {
 		return responsible;
 	}
@@ -77,26 +68,9 @@ public class Course {
 
 	}
 
-	// Methods
+	public ObservableList<Teacher> getTeachersAtCourse() {
+		return teachersAtCourse;
+	}
 
-
-	/*
-	 * Dessa funktioner ska vara direkt kopplade till knapparna
-	 *
-	 * public void addTeacherToCourse(Teacher teacher) {
-	 * this.listOfTeacherAtCourse.add(teacher);
-	 * }
-	 * 
-	 * public void addResponsibleTeacher(Teacher responsibleTeacher) {
-	 * this.responsibleTeacher.add(responsibleTeacher); }
-	 * 
-	 * public Teacher findResponsibleTeacher(String employeeID) { for (Teacher
-	 * responsibleTeacher : responsibleTeacher) { if
-	 * (responsibleTeacher.getEmployeeID().equals(employeeID)); return
-	 * responsibleTeacher;
-	 * 
-	 * } return null; }
-	 */
-
-
+	
 }

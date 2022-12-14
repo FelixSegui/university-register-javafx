@@ -48,6 +48,6 @@
       <ComboBox fx:id="comboBoxTeacherTitle" layoutX="420.0" layoutY="350.0" prefWidth="150.0" />
       <Label layoutX="338.0" layoutY="399.0" text="Department" />
       <ComboBox fx:id="comboBoxTeacherDepartment" layoutX="420.0" layoutY="395.0" prefWidth="150.0" />
-      <TextArea layoutX="691.0" layoutY="327.0" prefHeight="236.0" prefWidth="325.0" />
+      <TextArea fx:id="textAreaTeacherInformation" layoutX="691.0" layoutY="327.0" prefHeight="236.0" prefWidth="325.0" />
    </children>
 </AnchorPane>

@@ -1,5 +1,7 @@
 package classes;
 
+import java.lang.reflect.Array;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -10,22 +12,28 @@ public class Teacher {
 	private String address;
 	private String title;
 	private double hourlySalary;
-	private ObservableList<Course> teaching = FXCollections.observableArrayList();
 	private Department department;
+//Kanske overrida nånting
+	
+	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
+	
+	
+	
+	//Hashmap (namnet på hashmap . get key)
+	private ObservableList<Course> teachingCourse = FXCollections.observableArrayList();
 
 //constructors
-	public Teacher(String name, String employeeID, String address, String title, double hourlySalery, Department department) {
+	public Teacher(String name, String employeeID, String address, String title, double hourlySalary, Department department) {
 		this.name = name;
 		this.employeeID = employeeID;
 		this.address = address;
 		this.title = title;
-		this.hourlySalary = hourlySalery;
+		this.hourlySalary = hourlySalary;
 		this.department = department;
 	}
-	
-		
-	
 
+	
+	
 	// Getters and setters
 
 	public String getName() {
@@ -56,16 +64,16 @@ public class Teacher {
 		return title;
 	}
 
-	public void setTitle(String titel) {
-		this.title = titel;
-	}
+	public void setTitle(String title) {
+	 this.title = title;
+		}
 
-	public double getHourlySalery() {
+	public double getHourlySalary() {
 		return hourlySalary;
 	}
 
-	public void setHourlySalery(double hourlySalery) {
-		this.hourlySalary = hourlySalery;
+	public void setHourlySalary(double hourlySalary) {
+		this.hourlySalary = hourlySalary;
 	}
 
 	public Department getDepartment() {
@@ -76,7 +84,11 @@ public class Teacher {
 		this.department = department;
 	}
 
-	public ObservableList<Course> getTeaching() {
-		return teaching;
+	public ObservableList<Course> getTeachingCourse() {
+		return teachingCourse;
+	}
+
+	public ObservableList<Course> getResponsibleTeacher() {
+		return responsibleTeacher;
 	}
 }

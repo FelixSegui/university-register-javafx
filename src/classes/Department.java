@@ -9,8 +9,8 @@ public class Department {
 	private String name;
 	private String address;
 	private double budget;
-	private ObservableList<Teacher> listOfTeachersAtDepartment = FXCollections.observableArrayList();
-	private ObservableList<Course> listOfCoursesAtDepartment = FXCollections.observableArrayList();
+
+	private ObservableList<Teacher> employedTeachers = FXCollections.observableArrayList();
 
 	// Constructor
 	public Department(String name, String address, double budget) {
@@ -18,9 +18,6 @@ public class Department {
 		this.address = address;
 		this.budget = budget;
 	}
-	
-	
-
 	
 	@Override
 	public String toString() {
@@ -53,16 +50,8 @@ public class Department {
 		this.budget = budget;
 	}
 
-	public ObservableList<Course> getListOfCoursesAtDepartment() {
-		return listOfCoursesAtDepartment;
-	}
-
-	public void setListOfCoursesAtDepartment(ObservableList<Course> listOfCoursesAtDepartment) {
-		this.listOfCoursesAtDepartment = listOfCoursesAtDepartment;
-	}
-
-	public ObservableList<Teacher> getListOfTeachersAtDepartment() {
-		return listOfTeachersAtDepartment;
+	public ObservableList<Teacher> getEmployedTeachers() {
+		return employedTeachers;
 	}
 
 }
