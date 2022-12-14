@@ -7,7 +7,7 @@ public class Course {
 
 	private String courseCode;
 	private String name;
-	private double credits;
+	private double courseCredits;
 	private String level;
 	private Teacher responsible;
 	
@@ -19,7 +19,7 @@ public class Course {
 	public Course(String courseCode, String name, double credits, String level) {
 		this.courseCode = courseCode;
 		this.name = name;
-		this.credits = credits;
+		this.courseCredits = credits;
 		this.level = level;
 
 	}
@@ -43,12 +43,12 @@ public class Course {
 		this.name = name;
 	}
 
-	public double getCredits() {
-		return credits;
+	public double getCourseCredits() {
+		return courseCredits;
 	}
 
 	public void setCredits(double credits) {
-		this.credits = credits;
+		this.courseCredits = credits;
 	}
 
 	public String getLevel() {
