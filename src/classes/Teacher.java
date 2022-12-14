@@ -1,5 +1,11 @@
 package classes;
 
+<<<<<<< Updated upstream
+=======
+import java.lang.reflect.Array;
+import java.util.HashMap;
+
+>>>>>>> Stashed changes
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -9,9 +15,21 @@ public class Teacher {
 	private String employeeID;
 	private String address;
 	private String title;
+<<<<<<< Updated upstream
 	private double hourlySalery;
 	private ObservableList<Course> teaching = FXCollections.observableArrayList();
 	
+=======
+	private double hourlySalary;
+	private Department department;
+//Kanske overrida nånting
+	
+	
+	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
+	
+	private HashMap<Course, Integer> teachingCourse;
+	
+>>>>>>> Stashed changes
 
 //constructors
 	public Teacher(String name, String employeeID, String address, String title, double hourlySalery) {
@@ -30,9 +48,23 @@ public class Teacher {
 
 
 		this.department = department;
+<<<<<<< Updated upstream
 
 	}
 
+=======
+		this.teachingCourse = new HashMap<Course, Integer>();
+	}
+
+	public void addTeachingCourse(Course teachingCourse) {
+		this.teachingCourse.put(teachingCourse, 0);
+	}
+	public void addHours(Course course, int hours) {
+		int pastHours = teachingCourse.get(course);
+		this.teachingCourse.put(course, pastHours + hours);
+	}
+	
+>>>>>>> Stashed changes
 	// Getters and setters
 
 	public String getName() {
@@ -90,9 +122,15 @@ public class Teacher {
 
 	public void setDepartment(Department department) {
 		this.department = department;
-	}
 
+<<<<<<< Updated upstream
 	public ObservableList<Course> getTeaching() {
 		return teaching;
+=======
+	}
+
+	public ObservableList<Course> getResponsibleTeacher() {
+		return responsibleTeacher;
+>>>>>>> Stashed changes
 	}
 }
