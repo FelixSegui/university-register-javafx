@@ -3,8 +3,16 @@ package application;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+<<<<<<< Updated upstream
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+=======
+import Klasser.BankAccount;
+import Klasser.Person;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+>>>>>>> Stashed changes
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -81,7 +89,36 @@ public class OpenDepartmentsController implements Initializable {
 	
 	}
 	//Add Department button
+<<<<<<< Updated upstream
 	//@FXML
+=======
+	//Add account button
+		@FXML
+		private void buttonDepartmentAdd_Click(ActionEvent event) {
+			String Departmentname = textFieldDepartmentName.getText();
+			String Departmentaddress = textFieldDepartmentAddress.getText(;
+			double Departmentbudget = textFieldDepartmentBudget.getText();
+			Dep selectedPerson = comboBoxTest.getSelectionModel().getSelectedItem();
+			
+			
+			double balance = Double.parseDouble(budgetAsString);
+			
+			if (selectedPerson != null) {
+				if(selectedPerson.getAge() < 18) {
+					Alert alert = new Alert (Alert.AlertType.INFORMATION);
+					alert.setContentText("You need to be 18 to create a bank account");
+					alert.showAndWait();
+					return;
+				}
+				
+			} else {
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText("No account selected");
+				alert.showAndWait();
+			}
+			tableViewDepartment.refresh();
+		}
+>>>>>>> Stashed changes
 	
 		
 
