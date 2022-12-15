@@ -23,7 +23,7 @@ import javafx.event.ActionEvent;
 
 public class OpenController implements Initializable {
 
-
+	//Hur ska vi göra för att hitta listorna med vår dummyData i vår controller utan att deklarera den datan här
 	
 	TeacherRegister teacherRegister = new TeacherRegister();
 	CourseRegister courses = new CourseRegister();
@@ -68,7 +68,7 @@ public class OpenController implements Initializable {
 	private ComboBox<Course> comboBoxGetInformationAboutCourse;
 
 	
-	/*						varför fungerar det inte att ha med denna?
+	/*			varför fungerar det inte att ha med denna?
 	@FXML
 	private TextArea textAreaInformationAboutCourse;
 	
