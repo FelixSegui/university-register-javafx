@@ -1,5 +1,6 @@
 package application;
 
+import java.awt.TextArea;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -56,6 +57,17 @@ public class OpenCoursesController implements Initializable {
 
 	@FXML
 	private ComboBox<Teacher> comboBoxResponsibleTeacher;
+	
+
+	//Är det ett bra namn??
+	@FXML
+	private ComboBox<Course> comboBoxGetInformationAboutCourse;
+	
+	@FXML
+	private TextArea textAreaInformationAboutCourse;
+	
+	
+
 
 	// -------------"Manage Teachers Tab" in Scene Builder-------------------
 	@FXML
@@ -149,6 +161,23 @@ public class OpenCoursesController implements Initializable {
 
 		// Create list of teachers in ComboBox in tab Course
 		comboBoxResponsibleTeacher.setItems(teachers.getListOfTeachers());
+		
+		//Create list of courses in comboBox in tab Course
+		
+		comboBoxGetInformationAboutCourse.setItems(courses.getListOfCourses());
+		
+			//Add information about course in textArea when a course is chosen
+		
+		comboBoxGetInformationAboutCourse.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) ->{
+			if(newSelection != null) {
+				textAreaInformationAboutCourse.setText(newSelection.getTeachersAtCourse().toString());
+				
+			}
+		}
+				
+				
+				
+				);
 
 		// Select teacher in Table view and get information in text fields
 		tableViewCourses.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
