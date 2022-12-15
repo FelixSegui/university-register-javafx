@@ -23,10 +23,15 @@ import javafx.event.ActionEvent;
 
 public class OpenController implements Initializable {
 
-	TeacherRegister teachers = new TeacherRegister();
+
+	
+	TeacherRegister teacherRegister = new TeacherRegister();
 	CourseRegister courses = new CourseRegister();
 	DepartmentRegister departments = new DepartmentRegister();
 
+
+	
+	
 	// ---------------"Manage Courses tab" in Scene Builder------------------
 	@FXML
 	private TableView<Course> tableViewCourses;
@@ -62,10 +67,12 @@ public class OpenController implements Initializable {
 	@FXML
 	private ComboBox<Course> comboBoxGetInformationAboutCourse;
 
+	
+	/*						varför fungerar det inte att ha med denna?
 	@FXML
 	private TextArea textAreaInformationAboutCourse;
 	
-	
+	*/
 
 	// -------------"Manage Teachers Tab" in Scene Builder-------------------
 	@FXML
@@ -128,11 +135,117 @@ public class OpenController implements Initializable {
 
 	@FXML
 	private TextField textFieldDepartmentBudget;
+	
+	// Add course button
+		@FXML
+		private void buttonAddCourse_Click(ActionEvent actionEvent) {
+			String courseName = textFieldCourseName.getText();
+			String courseCode = textFieldCourseCode.getText();
+			String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
+			String creditsAsString = textFieldCourseCredits.getText();
+			double creditsAsDouble = Double.parseDouble(creditsAsString);
 
-	// -------------------------------controllers-------------------------------
+			Course newCourse = new Course(courseCode, courseName, creditsAsDouble, courseLevel);
+			courses.getListOfCourses().add(newCourse);
+			tableViewCourses.refresh();
+
+		}
+
+		@FXML
+		private void buttonUpdateCourse_Click(ActionEvent actionEvent) {
+			String courseCode = textFieldCourseCode.getText();
+			String courseName = textFieldCourseName.getText();
+			String creditsAsString = textFieldCourseCredits.getText();
+			double creditsAsDouble = Double.parseDouble(creditsAsString);
+			String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
+		//	Teacher responsibleTeacher = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
+
+			// Vet ej hur man gör för att kunna välja en Teacher i Combo Box
+
+		//	courses.updateCourse(courseCode, courseName, creditsAsDouble, courseLevel, responsibleTeacher);
+			// comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
+
+		}
+
+		// -----------------------------Tab Teacher-----------------------------
+
+		// get information about list of teachers in text area after choosing department
+		// in combo box
+		/*
+		 * comboBoxTeacherBelongsToDepartment.getSelectionModel().selectedItemProperty().
+		 * addListener((obs, oldSelection, newSelection) -> { if(newSelection != null) {
+		 * Department selectedDepartment =
+		 * comboBoxTeacherBelongsToDepartment.getSelectionModel().selectedItemProperty();
+		 * textAreaTeacherInformation.setText(selectedDepartment.
+		 * getListOfTeachersAtDepartment());
+		 * 
+		 * } });
+		 * 
+		 */
+
+		@FXML
+		private void buttonAddTeacher_Click(ActionEvent actionEvent) {
+			String teacherName = textFieldTeacherName.getText();
+			String teacherEmployeeID = textFieldTeacherEmployeeID.getText();
+			String teacherAddress = textFieldTeacherAddress.getText();
+			String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
+			String hourlySalaryAsString = textFieldTeacherHourlySalary.getText();
+			double hourlySalary = Double.parseDouble(hourlySalaryAsString);
+			Department departments = comboBoxTeacherBelongsToDepartment.getSelectionModel().getSelectedItem();
+
+			Teacher newTeacher = new Teacher(teacherName, teacherEmployeeID, teacherAddress, teacherTitle, hourlySalary,
+					departments);
+			teacherRegister.getListOfTeachers().add(newTeacher);
+			tableViewTeachers.refresh();
+
+		}
+
+		// Update Teacher button
+		@FXML
+		private void buttonUpdateTeacher_Click(ActionEvent actionEvent) {
+			String teacherName = textFieldTeacherName.getText();
+			String teacherEmployeeID = textFieldTeacherEmployeeID.getText();
+			String teacherAddress = textFieldTeacherAddress.getText();
+			String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
+
+			String teacherHourlySalaryAsString = textFieldTeacherHourlySalary.getText();
+			double teacherHourlySalaryAsDouble = Double.parseDouble(teacherHourlySalaryAsString);
+			// comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
+
+			teacherRegister.updateTeacher(teacherName, teacherEmployeeID, teacherAddress, teacherTitle,
+					teacherHourlySalaryAsDouble);
+
+		}
+
+		// -----------------------------Tab Department-----------------------------
+		private void buttonAddDepartment_Click(ActionEvent event) {
+			String departmentName = textFieldDepartmentName.getText();
+			String departmentAddress = textFieldDepartmentAddress.getText();
+			String deparmentBudgetAsString = textFieldDepartmentBudget.getText();
+			int departmentBudgetAsInt = Integer.parseInt(deparmentBudgetAsString);
+
+			Department newDepartment = new Department(departmentName, departmentAddress, departmentBudgetAsInt);
+			departments.getListOfDepartments().add(newDepartment);
+			tableViewDepartments.refresh();
+
+		}
+
+	
+	
+	
+	
+	
+	public void setTeacherRegister(TeacherRegister teacherRegister) {
+		this.teacherRegister = teacherRegister;
+	}
+
+	
+	// -----------------------------controllers-------------------------------
 
 	@Override
 	public void initialize(URL url, ResourceBundle resourceBundle) {
+		
+		
 
 		// Courses table view   
 		columnCourseName.setCellValueFactory(new PropertyValueFactory<Course, String>("name"));
@@ -148,7 +261,7 @@ public class OpenController implements Initializable {
 		columnTeacherAddress.setCellValueFactory(new PropertyValueFactory<Teacher, String>("address"));
 		columnTeacherHourlySalary.setCellValueFactory(new PropertyValueFactory<Teacher, Double>("hourlySalary"));
 		columnTeacherDepartment.setCellValueFactory(new PropertyValueFactory<Teacher, Department>("department"));
-		tableViewTeachers.setItems(teachers.getListOfTeachers());
+		tableViewTeachers.setItems(teacherRegister.getListOfTeachers());
 
 		// Department table view
 		columnDepartmentName.setCellValueFactory(new PropertyValueFactory<Department, String>("name"));
@@ -162,7 +275,7 @@ public class OpenController implements Initializable {
 		comboBoxCourseLevel.getItems().addAll("First Cycle", "Second Cycle", "Third Cycle");
 
 		// Create list of teachers in ComboBox in tab Course
-		comboBoxResponsibleTeacher.setItems(teachers.getListOfTeachers());
+		comboBoxResponsibleTeacher.setItems(teacherRegister.getListOfTeachers());
 
 		// Create list of courses in comboBox in tab Course
 
@@ -227,98 +340,5 @@ public class OpenController implements Initializable {
 
 	}
 
-	// Add course button
-	@FXML
-	private void buttonAddCourse_Click(ActionEvent actionEvent) {
-		String courseName = textFieldCourseName.getText();
-		String courseCode = textFieldCourseCode.getText();
-		String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
-		String creditsAsString = textFieldCourseCredits.getText();
-		double creditsAsDouble = Double.parseDouble(creditsAsString);
-
-		Course newCourse = new Course(courseCode, courseName, creditsAsDouble, courseLevel);
-		courses.getListOfCourses().add(newCourse);
-		tableViewCourses.refresh();
-
-	}
-
-	@FXML
-	private void buttonUpdateCourse_Click(ActionEvent actionEvent) {
-		String courseCode = textFieldCourseCode.getText();
-		String courseName = textFieldCourseName.getText();
-		String creditsAsString = textFieldCourseCredits.getText();
-		double creditsAsDouble = Double.parseDouble(creditsAsString);
-		String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
-	//	Teacher responsibleTeacher = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
-
-		// Vet ej hur man gör för att kunna välja en Teacher i Combo Box
-
-	//	courses.updateCourse(courseCode, courseName, creditsAsDouble, courseLevel, responsibleTeacher);
-		// comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
-
-	}
-
-	// -----------------------------Tab Teacher-----------------------------
-
-	// get information about list of teachers in text area after choosing department
-	// in combo box
-	/*
-	 * comboBoxTeacherBelongsToDepartment.getSelectionModel().selectedItemProperty().
-	 * addListener((obs, oldSelection, newSelection) -> { if(newSelection != null) {
-	 * Department selectedDepartment =
-	 * comboBoxTeacherBelongsToDepartment.getSelectionModel().selectedItemProperty();
-	 * textAreaTeacherInformation.setText(selectedDepartment.
-	 * getListOfTeachersAtDepartment());
-	 * 
-	 * } });
-	 * 
-	 */
-
-	@FXML
-	private void buttonAddTeacher_Click(ActionEvent actionEvent) {
-		String teacherName = textFieldTeacherName.getText();
-		String teacherEmployeeID = textFieldTeacherEmployeeID.getText();
-		String teacherAddress = textFieldTeacherAddress.getText();
-		String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
-		String hourlySalaryAsString = textFieldTeacherHourlySalary.getText();
-		double hourlySalary = Double.parseDouble(hourlySalaryAsString);
-		Department departments = comboBoxTeacherBelongsToDepartment.getSelectionModel().getSelectedItem();
-
-		Teacher newTeacher = new Teacher(teacherName, teacherEmployeeID, teacherAddress, teacherTitle, hourlySalary,
-				departments);
-		teachers.getListOfTeachers().add(newTeacher);
-		tableViewTeachers.refresh();
-
-	}
-
-	// Update Teacher button
-	@FXML
-	private void buttonUpdateTeacher_Click(ActionEvent actionEvent) {
-		String teacherName = textFieldTeacherName.getText();
-		String teacherEmployeeID = textFieldTeacherEmployeeID.getText();
-		String teacherAddress = textFieldTeacherAddress.getText();
-		String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
-
-		String teacherHourlySalaryAsString = textFieldTeacherHourlySalary.getText();
-		double teacherHourlySalaryAsDouble = Double.parseDouble(teacherHourlySalaryAsString);
-		// comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
-
-		teachers.updateTeacher(teacherName, teacherEmployeeID, teacherAddress, teacherTitle,
-				teacherHourlySalaryAsDouble);
-
-	}
-
-	// -----------------------------Tab Department-----------------------------
-	private void buttonAddDepartment_Click(ActionEvent event) {
-		String departmentName = textFieldDepartmentName.getText();
-		String departmentAddress = textFieldDepartmentAddress.getText();
-		String deparmentBudgetAsString = textFieldDepartmentBudget.getText();
-		int departmentBudgetAsInt = Integer.parseInt(deparmentBudgetAsString);
-
-		Department newDepartment = new Department(departmentName, departmentAddress, departmentBudgetAsInt);
-		departments.getListOfDepartments().add(newDepartment);
-		tableViewDepartments.refresh();
-
-	}
-
+	
 }

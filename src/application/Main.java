@@ -18,11 +18,12 @@ public class Main extends Application {
 	public void start(Stage primaryStage) {
 		try {
 			
+			
 			TeacherRegister teacherRegister = new TeacherRegister();
 			CourseRegister courseRegister = new CourseRegister();
 			DepartmentRegister departmentRegister = new DepartmentRegister();
 			
-			
+		
 			
 			//Test Data DepartmentRegister
 			Department d1 = new Department("Economic Department", "Sölvegatan 22", 150000);
