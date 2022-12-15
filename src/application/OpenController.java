@@ -1,6 +1,5 @@
 package application;
 
-import java.awt.TextArea;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -9,6 +8,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import classes.Course;
@@ -21,13 +21,13 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 
-public class OpenController implements Initializable {
+public class OpenController {
 
 	//Hur ska vi göra för att hitta listorna med vår dummyData i vår controller utan att deklarera den datan här
 	
-	TeacherRegister teacherRegister = new TeacherRegister();
-	CourseRegister courses = new CourseRegister();
-	DepartmentRegister departments = new DepartmentRegister();
+	private TeacherRegister teacherRegister;
+	private CourseRegister courseRegister;
+	private DepartmentRegister departmentRegister;
 
 
 	
@@ -63,16 +63,12 @@ public class OpenController implements Initializable {
 	@FXML
 	private ComboBox<Teacher> comboBoxResponsibleTeacher;
 
-	// Är det ett bra namn??
 	@FXML
 	private ComboBox<Course> comboBoxGetInformationAboutCourse;
 
-	
-	/*			varför fungerar det inte att ha med denna?
-	@FXML
+		@FXML
 	private TextArea textAreaInformationAboutCourse;
 	
-	*/
 
 	// -------------"Manage Teachers Tab" in Scene Builder-------------------
 	@FXML
@@ -136,6 +132,9 @@ public class OpenController implements Initializable {
 	@FXML
 	private TextField textFieldDepartmentBudget;
 	
+	// -------------------------------Tab Course (buttons)-------------------------------
+
+	
 	// Add course button
 		@FXML
 		private void buttonAddCourse_Click(ActionEvent actionEvent) {
@@ -146,9 +145,8 @@ public class OpenController implements Initializable {
 			double creditsAsDouble = Double.parseDouble(creditsAsString);
 
 			Course newCourse = new Course(courseCode, courseName, creditsAsDouble, courseLevel);
-			courses.getListOfCourses().add(newCourse);
+			courseRegister.getListOfCourses().add(newCourse);
 			tableViewCourses.refresh();
-
 		}
 
 		@FXML
@@ -167,7 +165,7 @@ public class OpenController implements Initializable {
 
 		}
 
-		// -----------------------------Tab Teacher-----------------------------
+		// -----------------------------Tab Teacher (Buttons)-----------------------------
 
 		// get information about list of teachers in text area after choosing department
 		// in combo box
@@ -217,7 +215,7 @@ public class OpenController implements Initializable {
 
 		}
 
-		// -----------------------------Tab Department-----------------------------
+		// -----------------------------Tab Department (Buttons)-----------------------------
 		private void buttonAddDepartment_Click(ActionEvent event) {
 			String departmentName = textFieldDepartmentName.getText();
 			String departmentAddress = textFieldDepartmentAddress.getText();
@@ -225,7 +223,7 @@ public class OpenController implements Initializable {
 			int departmentBudgetAsInt = Integer.parseInt(deparmentBudgetAsString);
 
 			Department newDepartment = new Department(departmentName, departmentAddress, departmentBudgetAsInt);
-			departments.getListOfDepartments().add(newDepartment);
+			departmentRegister.getListOfDepartments().add(newDepartment);
 			tableViewDepartments.refresh();
 
 		}
@@ -238,12 +236,19 @@ public class OpenController implements Initializable {
 	public void setTeacherRegister(TeacherRegister teacherRegister) {
 		this.teacherRegister = teacherRegister;
 	}
+		public void setCourseRegister(CourseRegister courseRegister) {
+			this.courseRegister = courseRegister;
+	}
+		
+		public void setDepartmentRegister(DepartmentRegister departmentRegister) {
+			this.departmentRegister = departmentRegister;
+		}
 
 	
 	// -----------------------------controllers-------------------------------
 
-	@Override
-	public void initialize(URL url, ResourceBundle resourceBundle) {
+	
+	public void initialize() {
 		
 		
 
@@ -252,7 +257,7 @@ public class OpenController implements Initializable {
 		columnCourseCode.setCellValueFactory(new PropertyValueFactory<Course, String>("courseCode"));
 		columnCourseCredits.setCellValueFactory(new PropertyValueFactory<Course, Double>("credits"));
 		columnCourseLevel.setCellValueFactory(new PropertyValueFactory<Course, String>("level"));
-		tableViewCourses.setItems(courses.getListOfCourses());
+		tableViewCourses.setItems(courseRegister.getListOfCourses());
 
 		// Teacher table view
 		columnTeacherName.setCellValueFactory(new PropertyValueFactory<Teacher, String>("name"));
@@ -267,7 +272,7 @@ public class OpenController implements Initializable {
 		columnDepartmentName.setCellValueFactory(new PropertyValueFactory<Department, String>("name"));
 		columnDepartmentAddress.setCellValueFactory(new PropertyValueFactory<Department, String>("address"));
 		columnDepartmentBudget.setCellValueFactory(new PropertyValueFactory<Department, Integer>("budget"));
-		tableViewDepartments.setItems(departments.getListOfDepartments());
+		tableViewDepartments.setItems(departmentRegister.getListOfDepartments());
 
 		// -------------------------------Tab Course-------------------------------
 
@@ -279,7 +284,7 @@ public class OpenController implements Initializable {
 
 		// Create list of courses in comboBox in tab Course
 
-		 comboBoxGetInformationAboutCourse.setItems(courses.getListOfCourses());
+		 comboBoxGetInformationAboutCourse.setItems(courseRegister.getListOfCourses());
 
 		
 		/*

@@ -1,5 +1,8 @@
 package application;
 	
+import java.net.URL;
+import java.util.ResourceBundle;
+
 import classes.Course;
 import classes.CourseRegister;
 import classes.Department;
@@ -30,19 +33,19 @@ public class Main extends Application {
 			Department d2 = new Department("Technological Department", "Magistratväge 36", 125000);
 			Department d3 = new Department("Mathematical Department", "Skolgatan 54", 80000);
 
-			departmentRegister.addDepartment(d1);
-			departmentRegister.addDepartment(d2);
-			departmentRegister.addDepartment(d3);
+			departmentRegister.getListOfDepartments().add(d1);
+			departmentRegister.getListOfDepartments().add(d2);
+			departmentRegister.getListOfDepartments().add(d3);
+
 
 			//Test Data TeacherRegister
 			Teacher t1 = new Teacher("Felix", "1", "Ullis 12a", "Asssistant professor", 100, d1);
 			Teacher t2 = new Teacher("Rosa", "2", "VGs 12", "Professor", 160, d2);
 			Teacher t3 = new Teacher("Markus", "3", "Finagatan 232", "Professor", 180, d3);
-		
-			teacherRegister.addTeacher(t1);
-			teacherRegister.addTeacher(t2);
-			teacherRegister.addTeacher(t3);
-
+					
+			teacherRegister.getListOfTeachers().add(t1);
+			teacherRegister.getListOfTeachers().add(t2);
+			teacherRegister.getListOfTeachers().add(t3);
 			
 			//Test Data CourseRegister
 			
@@ -50,12 +53,21 @@ public class Main extends Application {
 			Course c2 = new Course("INFJ34", "Meknanik", 30, "Second Cycle");
 			Course c3 = new Course("HDJK09", "Linalgen", 15, "Third Cycle");
 
-			courseRegister.addCourse(c1);
-			courseRegister.addCourse(c2);
-			courseRegister.addCourse(c3);
+			courseRegister.getListOfCourses().add(c1);
+			courseRegister.getListOfCourses().add(c2);
+			courseRegister.getListOfCourses().add(c3);
+			
+
+			FXMLLoader contosoLoader = new FXMLLoader(getClass().getResource("ApplicationCode.fxml"));
+			AnchorPane root = new AnchorPane();
+			root.getChildren().add(contosoLoader.load());
+			OpenController openController = contosoLoader.getController();
+			openController.setTeacherRegister(teacherRegister);
+			openController.setCourseRegister(courseRegister);
+			openController.setDepartmentRegister(departmentRegister);
+			openController.initialize();
 
 			
-			AnchorPane root = (AnchorPane)FXMLLoader.load(getClass().getResource("ApplicationCode.fxml"));
 			Scene scene = new Scene(root,700,700);
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 			primaryStage.setScene(scene);
