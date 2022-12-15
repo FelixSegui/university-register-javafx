@@ -21,7 +21,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 
-public class OpenCoursesController implements Initializable {
+public class OpenController implements Initializable {
 
 	TeacherRegister teachers = new TeacherRegister();
 	CourseRegister courses = new CourseRegister();
@@ -57,17 +57,15 @@ public class OpenCoursesController implements Initializable {
 
 	@FXML
 	private ComboBox<Teacher> comboBoxResponsibleTeacher;
-	
 
-	//Är det ett bra namn??
+	// Är det ett bra namn??
 	@FXML
 	private ComboBox<Course> comboBoxGetInformationAboutCourse;
-	
+
 	@FXML
 	private TextArea textAreaInformationAboutCourse;
 	
 	
-
 
 	// -------------"Manage Teachers Tab" in Scene Builder-------------------
 	@FXML
@@ -87,6 +85,9 @@ public class OpenCoursesController implements Initializable {
 
 	@FXML
 	private TableColumn<Teacher, Double> columnTeacherHourlySalary;
+	
+	@FXML
+	private TableColumn<Teacher, Department> columnTeacherDepartment;
 
 	@FXML
 	private TextField textFieldTeacherName;
@@ -133,7 +134,7 @@ public class OpenCoursesController implements Initializable {
 	@Override
 	public void initialize(URL url, ResourceBundle resourceBundle) {
 
-		// Courses table view
+		// Courses table view   
 		columnCourseName.setCellValueFactory(new PropertyValueFactory<Course, String>("name"));
 		columnCourseCode.setCellValueFactory(new PropertyValueFactory<Course, String>("courseCode"));
 		columnCourseCredits.setCellValueFactory(new PropertyValueFactory<Course, Double>("credits"));
@@ -141,11 +142,12 @@ public class OpenCoursesController implements Initializable {
 		tableViewCourses.setItems(courses.getListOfCourses());
 
 		// Teacher table view
-		columnTeacherName.setCellValueFactory(new PropertyValueFactory<Teacher, String>("Name"));
-		columnTeacherID.setCellValueFactory(new PropertyValueFactory<Teacher, String>("ID"));
-		columnTeacherTitle.setCellValueFactory(new PropertyValueFactory<Teacher, String>("Title"));
-		columnTeacherAddress.setCellValueFactory(new PropertyValueFactory<Teacher, String>("Address"));
-		columnTeacherHourlySalary.setCellValueFactory(new PropertyValueFactory<Teacher, Double>("Hourly salary"));
+		columnTeacherName.setCellValueFactory(new PropertyValueFactory<Teacher, String>("name"));
+		columnTeacherID.setCellValueFactory(new PropertyValueFactory<Teacher, String>("employeeID"));
+		columnTeacherTitle.setCellValueFactory(new PropertyValueFactory<Teacher, String>("title"));
+		columnTeacherAddress.setCellValueFactory(new PropertyValueFactory<Teacher, String>("address"));
+		columnTeacherHourlySalary.setCellValueFactory(new PropertyValueFactory<Teacher, Double>("hourlySalary"));
+		columnTeacherDepartment.setCellValueFactory(new PropertyValueFactory<Teacher, Department>("department"));
 		tableViewTeachers.setItems(teachers.getListOfTeachers());
 
 		// Department table view
@@ -161,24 +163,30 @@ public class OpenCoursesController implements Initializable {
 
 		// Create list of teachers in ComboBox in tab Course
 		comboBoxResponsibleTeacher.setItems(teachers.getListOfTeachers());
+
+		// Create list of courses in comboBox in tab Course
+
+		 comboBoxGetInformationAboutCourse.setItems(courses.getListOfCourses());
+
 		
-		//Create list of courses in comboBox in tab Course
+		/*
 		
-		comboBoxGetInformationAboutCourse.setItems(courses.getListOfCourses());
-		
-			//Add information about course in textArea when a course is chosen
-		
-		comboBoxGetInformationAboutCourse.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) ->{
-			if(newSelection != null) {
-				textAreaInformationAboutCourse.setText(newSelection.getTeachersAtCourse().toString());
-				
-			}
-		}
-				
-				
-				
+		// Add information about course in textArea when a course is chosen
+
+		comboBoxGetInformationAboutCourse.getSelectionModel().selectedItemProperty()
+				.addListener((obs, oldSelection, newSelection) -> {
+					if (newSelection != null) {
+						textAreaInformationAboutCourse.setText(newSelection.getTeachersAtCourse().toString());
+
+					}
+				}
+
 				);
 
+		*/
+		
+		
+		
 		// Select teacher in Table view and get information in text fields
 		tableViewCourses.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
 			if (newSelection != null) {
@@ -241,11 +249,11 @@ public class OpenCoursesController implements Initializable {
 		String creditsAsString = textFieldCourseCredits.getText();
 		double creditsAsDouble = Double.parseDouble(creditsAsString);
 		String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
-		Teacher responsibleTeacher = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
-		
-		//Vet ej hur man gör för att kunna välja en Teacher i Combo Box
+	//	Teacher responsibleTeacher = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
 
-		courses.updateCourse(courseCode, courseName, creditsAsDouble, courseLevel, responsibleTeacher);
+		// Vet ej hur man gör för att kunna välja en Teacher i Combo Box
+
+	//	courses.updateCourse(courseCode, courseName, creditsAsDouble, courseLevel, responsibleTeacher);
 		// comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
 
 	}
@@ -255,10 +263,10 @@ public class OpenCoursesController implements Initializable {
 	// get information about list of teachers in text area after choosing department
 	// in combo box
 	/*
-	 * comboBoxTeacherDepartment.getSelectionModel().selectedItemProperty().
+	 * comboBoxTeacherBelongsToDepartment.getSelectionModel().selectedItemProperty().
 	 * addListener((obs, oldSelection, newSelection) -> { if(newSelection != null) {
 	 * Department selectedDepartment =
-	 * comboBoxTeacherDepartment.getSelectionModel().selectedItemProperty();
+	 * comboBoxTeacherBelongsToDepartment.getSelectionModel().selectedItemProperty();
 	 * textAreaTeacherInformation.setText(selectedDepartment.
 	 * getListOfTeachersAtDepartment());
 	 * 
