@@ -23,20 +23,23 @@ public class DepartmentRegister {
 	public void deleteDepartment(Department department) {
 		this.listOfDepartments.remove(department);
 	}
-	
+
 	public Department findDepartmentByDepartmentName(String name) {
-		for(Department tmpDepartment : listOfDepartments) {
-			if(tmpDepartment.getName().equals(name){
-				
-			
-				
+		for (Department tmpDepartment : listOfDepartments) {
+			if (tmpDepartment.getName().equals(name)) {
+				return tmpDepartment;
+
 			}
+		}
+		return null;
 
 	}
 
-	public void updateDepartment() {
+	public void updateDepartment(String name, String address, int budget) {
+		Department department = findDepartmentByDepartmentName(name);
+		department.setAddress(address);
+		department.setBudget(budget);
 
 	}
 
-	
 }

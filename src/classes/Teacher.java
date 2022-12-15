@@ -14,7 +14,7 @@ public class Teacher {
 	private String title;
 	private double hourlySalary;
 	private Department department;
-	
+
 	
 	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
 	
@@ -31,6 +31,7 @@ public class Teacher {
 
 		this.teachingCourse = new HashMap<Course, Integer>();
 	}
+
 
 	public void addTeachingCourse(Course teachingCourse) {
 		this.teachingCourse.put(teachingCourse, 0);
@@ -71,8 +72,8 @@ public class Teacher {
 	}
 
 	public void setTitle(String title) {
-	 this.title = title;
-		}
+		this.title = title;
+	}
 
 	public double getHourlySalary() {
 		return hourlySalary;
