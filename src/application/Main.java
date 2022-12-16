@@ -65,7 +65,7 @@ public class Main extends Application {
 			openController.setTeacherRegister(teacherRegister);
 			openController.setCourseRegister(courseRegister);
 			openController.setDepartmentRegister(departmentRegister);
-			openController.initialize();
+			openController.initializeApa();
 
 			
 			Scene scene = new Scene(root,700,700);

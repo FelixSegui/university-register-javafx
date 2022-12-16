@@ -248,7 +248,7 @@ public class OpenController {
 	// -----------------------------controllers-------------------------------
 
 	
-	public void initialize() {
+	public void initializeApa() {
 		
 		
 
