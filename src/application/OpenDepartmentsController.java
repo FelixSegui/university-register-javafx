@@ -3,16 +3,15 @@ package application;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-<<<<<<< Updated upstream
+
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-=======
-import Klasser.BankAccount;
-import Klasser.Person;
+
+
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
->>>>>>> Stashed changes
+
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -89,9 +88,9 @@ public class OpenDepartmentsController implements Initializable {
 	
 	}
 	//Add Department button
-<<<<<<< Updated upstream
+
 	//@FXML
-=======
+
 	//Add account button
 		@FXML
 		private void buttonDepartmentAdd_Click(ActionEvent event) {
@@ -118,7 +117,7 @@ public class OpenDepartmentsController implements Initializable {
 			}
 			tableViewDepartment.refresh();
 		}
->>>>>>> Stashed changes
+
 	
 		
 

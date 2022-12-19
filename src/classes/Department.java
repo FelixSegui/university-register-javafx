@@ -7,7 +7,7 @@ import javafx.collections.FXCollections;
 public class Department {
 
 	private ObservableList<Course> listOfCoursesAtDepartment = FXCollections.observableArrayList();
-<<<<<<< Updated upstream
+
 
 	private String name;
 	private String address;
@@ -18,7 +18,7 @@ public class Department {
 		this.name = name;
 		this.address = address;
 		this.budget = budget;
-=======
+
 
 	private String Departmentname;
 	private String Departmentaddress;
@@ -29,7 +29,7 @@ public class Department {
 		this.Departmentname = name;
 		this.Departmentaddress = address;
 		this.Departmentbudget = budget;
->>>>>>> Stashed changes
+
 
 	}
 
@@ -88,16 +88,16 @@ public class Department {
 	}
 
 	public static void remove(Department departmentRemove) {
-<<<<<<< Updated upstream
+
 		// TODO Auto-generated method stub
 		
 	}
 
-=======
-	
-	}
 
 	
+	
 
->>>>>>> Stashed changes
+	
+
+
 }

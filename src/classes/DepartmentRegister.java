@@ -10,7 +10,7 @@ public class DepartmentRegister {
 
 	private ObservableList<Department> listOfDepartments = FXCollections.observableArrayList();
 
-	public void departments() {
+	public void DepartmentRegrister() {
 
 		listOfDepartments.add(new Department("dep1", "add1", 200000));
 		listOfDepartments.add(new Department("dep2", "add2", 200000));
