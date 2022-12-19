@@ -15,13 +15,13 @@ public class Teacher {
 	private double hourlySalary;
 	private Department department;
 
-	
 	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
-	
+
 	private HashMap<Course, Integer> teachingCourse;
-	
+
 //constructors
-	public Teacher(String name, String employeeID, String address, String title, double hourlySalary, Department department) {
+	public Teacher(String name, String employeeID, String address, String title, double hourlySalary,
+			Department department) {
 		this.name = name;
 		this.employeeID = employeeID;
 		this.address = address;
@@ -32,15 +32,20 @@ public class Teacher {
 		this.teachingCourse = new HashMap<Course, Integer>();
 	}
 
+	@Override
+	public String toString() {
+		return this.getName();
+	}
 
 	public void addTeachingCourse(Course teachingCourse) {
 		this.teachingCourse.put(teachingCourse, 0);
 	}
+
 	public void addHours(Course course, int hours) {
 		int pastHours = teachingCourse.get(course);
 		this.teachingCourse.put(course, pastHours + hours);
 	}
-	
+
 	// Getters and setters
 
 	public String getName() {

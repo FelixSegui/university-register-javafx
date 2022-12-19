@@ -9,19 +9,25 @@ public class Course {
 	private String name;
 	private double courseCredits;
 	private String level;
-	private Teacher responsible;
+	private Teacher responsibleTeacher;
 	
 
 	private ObservableList<Teacher> teachersAtCourse = FXCollections.observableArrayList();
 
 
 
-	public Course(String courseCode, String name, double credits, String level) {
+	public Course(String courseCode, String name, double courseCredits, String level, Teacher responsibleTeacher) {
 		this.courseCode = courseCode;
 		this.name = name;
-		this.courseCredits = credits;
+		this.courseCredits = courseCredits;
 		this.level = level;
+		this.responsibleTeacher=responsibleTeacher;
 
+	}
+	
+	@Override
+	public String toString() {
+		return this.getName();
 	}
 
 	// getters and setters
@@ -47,8 +53,8 @@ public class Course {
 		return courseCredits;
 	}
 
-	public void setCredits(double credits) {
-		this.courseCredits = credits;
+	public void setCredits(double courseCredits) {
+		this.courseCredits = courseCredits;
 	}
 
 	public String getLevel() {
@@ -59,12 +65,12 @@ public class Course {
 		this.level = level;
 	}
 
-	public Teacher getResponsible() {
-		return responsible;
+	public Teacher getResponsibleTeacher() {
+		return responsibleTeacher;
 	}
 
-	public void setResponsible(Teacher responsible) {
-		this.responsible = responsible;
+	public void setResponsibleTeacher(Teacher responsibleTeacher) {
+		this.responsibleTeacher = responsibleTeacher;
 
 	}
 

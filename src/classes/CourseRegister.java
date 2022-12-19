@@ -38,7 +38,7 @@ public class CourseRegister {
 		course.setName(name);
 		course.setCredits(credits);
 		course.setLevel(level);
-		course.setResponsible(responsibility);
+		course.setResponsibleTeacher(responsibility);
 		
 
 	}
