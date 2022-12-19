@@ -1,7 +1,11 @@
 package classes;
 
 import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Random;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -20,10 +24,10 @@ public class Teacher {
 	private HashMap<Course, Integer> teachingCourse;
 
 //constructors
-	public Teacher(String name, String employeeID, String address, String title, double hourlySalary,
+	public Teacher(String name, String randomEmployeeID, String address, String title, double hourlySalary,
 			Department department) {
 		this.name = name;
-		this.employeeID = employeeID;
+		this.employeeID = randomEmployeeID.toString();
 		this.address = address;
 		this.title = title;
 		this.hourlySalary = hourlySalary;
@@ -32,10 +36,12 @@ public class Teacher {
 		this.teachingCourse = new HashMap<Course, Integer>();
 	}
 
+
 	@Override
 	public String toString() {
 		return this.getName();
 	}
+
 
 	public void addTeachingCourse(Course teachingCourse) {
 		this.teachingCourse.put(teachingCourse, 0);

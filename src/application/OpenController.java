@@ -59,8 +59,8 @@ public class OpenController {
 	private ComboBox<Teacher> comboBoxResponsibleTeacher;
 
 	@FXML
-	private ComboBox<Course> comboBoxGetInformationAboutCourse;
-
+	private ComboBox<Teacher> comboBoxTeacherTeachingCourse;
+	
 	@FXML
 	private TextArea textAreaInformationAboutCourse;
 
@@ -107,8 +107,7 @@ public class OpenController {
 	@FXML
 	private ComboBox<Department> comboBoxTeacherDepartment;
 
-	@FXML
-	private ComboBox<Teacher> comboBoxGetInformationAboutTeacher;
+	
 
 	// ----------------"Manage Departments tab" in Scene Builder-----------------
 	@FXML
@@ -278,24 +277,6 @@ public class OpenController {
 		// Create list of teachers in ComboBox in tab Course
 		comboBoxResponsibleTeacher.setItems(teacherRegister.getListOfTeachers());
 
-		// Create list of courses in comboBox in tab Course
-
-		comboBoxGetInformationAboutCourse.setItems(courseRegister.getListOfCourses());
-
-		/*
-		 * 
-		 * // Add information about course in textArea when a course is chosen
-		 * 
-		 * comboBoxGetInformationAboutCourse.getSelectionModel().selectedItemProperty().
-		 * addListener((obs, oldSelection, newSelection) -> { if (newSelection != null)
-		 * { Course selectedCourse =
-		 * comboBoxGetInformationAboutCourse.getSelectionModel().selectedItemProperty();
-		 * textAreaInformationAboutCourse.setText(newSelection.getTeachersAtCourse().
-		 * toString()); } });
-		 * 
-		 * 
-		 */
-
 		// Select teacher in Table view and get information in text fields (and in
 		// textArea)
 		tableViewCourses.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
@@ -307,8 +288,7 @@ public class OpenController {
 				String courseCreditsAsString = String.valueOf(courseCreditsAsDouble);
 				textFieldCourseCredits.setText(courseCreditsAsString);
 		
-				textAreaInformationAboutCourse.setText("responsible teacher for " + selectedCourse.getName() + " is: /n" + selectedCourse.getResponsibleTeacher());
-				textAreaInformationAboutCourse.setText(selectedCourse.getName());
+				textAreaInformationAboutCourse.setText("responsible teacher for " + selectedCourse.getName() + " is: \n" + selectedCourse.getResponsibleTeacher() + "\n\n Teachers teaching this course:\n" + selectedCourse.getTeachersAtCourse());
 
 				tableViewCourses.refresh();
 
@@ -323,7 +303,7 @@ public class OpenController {
 		// Create list of Titles in ComboBox
 		comboBoxTeacherTitle.getItems().addAll("Lecturer", "Assistant Professor", "Associate Professor", "Professor");
 
-		// Select teacher in Table view and get information in text fields
+		// Select teacher in Table view and get information in text fields (and in textArea)
 		tableViewTeachers.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
 			if (newSelection != null) {
 				Teacher selectedTeacher = tableViewTeachers.getSelectionModel().getSelectedItem();
@@ -333,6 +313,9 @@ public class OpenController {
 				double teacherSalaryAsDouble = selectedTeacher.getHourlySalary();
 				String teacherSalaryAsString = String.valueOf(teacherSalaryAsDouble);
 				textFieldTeacherHourlySalary.setText(teacherSalaryAsString);
+				
+				textAreaInformationAboutTeacher.setText(newSelection.getName() + ": \nworks in: "+newSelection.getDepartment() + "\n responsible for:"+newSelection.getResponsibleTeacher() + "\nTeaches:");
+				
 
 				// comboBoxTeacherTitle.setItems(selectedTeacher.getTitle());
 

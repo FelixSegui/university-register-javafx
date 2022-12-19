@@ -14,11 +14,11 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="448.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.OpenController">
    <children>
-      <TabPane layoutY="-4.0" prefHeight="472.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE">
+      <TabPane layoutY="-4.0" prefHeight="548.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE">
         <tabs>
           <Tab text="Manage courses">
             <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="441.0" prefWidth="562.0">
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="342.0" prefWidth="600.0">
                      <children>
                         <TableView fx:id="tableViewCourses" layoutX="22.0" layoutY="61.0" prefHeight="164.0" prefWidth="324.0">
                            <columns>
@@ -36,27 +36,27 @@
                               <Font size="21.0" />
                            </font>
                         </Label>
-                        <Label layoutX="24.0" layoutY="243.0" text="Name" />
-                        <Label layoutX="22.0" layoutY="279.0" text="Course code" />
+                        <Label layoutX="24.0" layoutY="253.0" text="Name" />
+                        <Label layoutX="22.0" layoutY="289.0" text="Course code" />
                         <Label layoutX="29.0" layoutY="300.0" />
-                        <Label layoutX="23.0" layoutY="315.0" text="Credits" />
-                        <Label layoutX="24.0" layoutY="350.0" text="Level" />
-                        <Label layoutX="23.0" layoutY="387.0" text="Responsible teacher" />
-                        <TextField fx:id="textFieldCourseName" layoutX="173.0" layoutY="238.0" />
-                        <TextField fx:id="textFieldCourseCredits" layoutX="173.0" layoutY="310.0" />
-                        <TextField fx:id="textFieldCourseCode" layoutX="173.0" layoutY="274.0" />
-                        <ComboBox fx:id="comboBoxCourseLevel" layoutX="178.0" layoutY="345.0" prefWidth="150.0" />
-                        <ComboBox fx:id="comboBoxResponsibleTeacher" layoutX="178.0" layoutY="383.0" prefWidth="150.0" />
-                        <Button layoutX="366.0" layoutY="333.0" mnemonicParsing="false" onAction="#buttonAddCourse_Click" text="Add" />
-                        <Button layoutX="420.0" layoutY="334.0" mnemonicParsing="false" text="Remove" />
-                        <Button layoutX="366.0" layoutY="371.0" mnemonicParsing="false" onAction="#buttonUpdateCourse_Click" text="Update" />
-                        <TextArea fx:id="textAreaInformationAboutCourse" layoutX="365.0" layoutY="98.0" prefHeight="215.0" prefWidth="222.0" />
-                        <Label layoutX="367.0" layoutY="25.0" text="Find information about course">
+                        <Label layoutX="23.0" layoutY="325.0" text="Credits" />
+                        <Label layoutX="300.0" layoutY="252.0" text="Level" />
+                        <Label layoutX="300.0" layoutY="290.0" text="Responsible teacher" />
+                        <TextField fx:id="textFieldCourseName" layoutX="112.0" layoutY="249.0" />
+                        <TextField fx:id="textFieldCourseCredits" layoutX="112.0" layoutY="321.0" />
+                        <TextField fx:id="textFieldCourseCode" layoutX="112.0" layoutY="285.0" />
+                        <ComboBox fx:id="comboBoxCourseLevel" layoutX="423.0" layoutY="248.0" prefWidth="150.0" />
+                        <ComboBox fx:id="comboBoxResponsibleTeacher" layoutX="423.0" layoutY="286.0" prefWidth="150.0" />
+                        <Button layoutX="184.0" layoutY="370.0" mnemonicParsing="false" onAction="#buttonAddCourse_Click" text="Add" />
+                        <Button layoutX="346.0" layoutY="370.0" mnemonicParsing="false" text="Remove" />
+                        <Button layoutX="257.0" layoutY="370.0" mnemonicParsing="false" onAction="#buttonUpdateCourse_Click" text="Update" />
+                        <TextArea fx:id="textAreaInformationAboutCourse" layoutX="368.0" layoutY="61.0" prefHeight="165.0" prefWidth="222.0" />
+                        <Label layoutX="367.0" layoutY="25.0" text="Information about course">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <ComboBox fx:id="comboBoxGetInformationAboutCourse" layoutX="369.0" layoutY="58.0" prefWidth="150.0" />
+                        <Label layoutX="300.0" layoutY="327.0" text="Teachers" />
                      </children></AnchorPane>
             </content>
           </Tab>
@@ -64,7 +64,7 @@
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <TableView fx:id="tableViewTeachers" layoutX="17.0" layoutY="26.0" prefHeight="185.0" prefWidth="345.0">
+                        <TableView fx:id="tableViewTeachers" layoutX="16.0" layoutY="45.0" prefHeight="150.0" prefWidth="568.0">
                           <columns>
                             <TableColumn fx:id="columnTeacherName" prefWidth="57.0" text="Name" />
                             <TableColumn fx:id="columnTeacherID" prefWidth="51.0" text="ID" />
@@ -77,29 +77,33 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                         </TableView>
-                        <ComboBox fx:id="comboBoxTeacherTitle" layoutX="96.0" layoutY="319.0" prefHeight="25.0" prefWidth="100.0" />
-                        <TextField fx:id="textFieldTeacherAddress" layoutX="263.0" layoutY="237.0" prefHeight="25.0" prefWidth="92.0" />
-                        <TextField fx:id="textFieldTeacherEmployeeID" layoutX="61.0" layoutY="269.0" prefHeight="25.0" prefWidth="104.0" />
-                        <TextField fx:id="textFieldTeacherName" layoutX="60.0" layoutY="238.0" prefHeight="25.0" prefWidth="105.0" />
-                        <Label layoutX="21.0" layoutY="241.0" text="Name" />
-                        <Label layoutX="21.0" layoutY="276.0" text=" ID" />
-                        <Label layoutX="201.0" layoutY="245.0" text="Address" />
-                        <Label layoutX="181.0" layoutY="276.0" text="Hourly salary" />
-                        <TextField fx:id="textFieldTeacherHourlySalary" layoutX="264.0" layoutY="272.0" prefHeight="25.0" prefWidth="91.0" />
-                        <Label layoutX="21.0" layoutY="322.0" text="Title" />
-                        <Button layoutX="233.0" layoutY="319.0" mnemonicParsing="false" onAction="#buttonAddTeacher_Click" text="Add" />
-                        <Button layoutX="293.0" layoutY="319.0" mnemonicParsing="false" onAction="#buttonUpdateTeacher_Click" text="Update" />
-                        <Button layoutX="232.0" layoutY="357.0" mnemonicParsing="false" text="Find" />
-                        <Button layoutX="291.0" layoutY="357.0" mnemonicParsing="false" text="Remove" />
-                        <ComboBox fx:id="comboBoxTeacherDepartment" layoutX="96.0" layoutY="357.0" prefHeight="25.0" prefWidth="99.0" />
-                        <Label layoutX="21.0" layoutY="361.0" text="Department" />
-                        <TextArea fx:id="textAreaInformationAboutTeacher" layoutX="380.0" layoutY="110.0" prefHeight="276.0" prefWidth="200.0" />
-                        <Label layoutX="376.0" layoutY="36.0" text="Find information about Teacher">
+                        <ComboBox fx:id="comboBoxTeacherTitle" layoutX="100.0" layoutY="345.0" prefHeight="26.0" prefWidth="85.0" />
+                        <TextField fx:id="textFieldTeacherAddress" layoutX="100.0" layoutY="274.0" prefHeight="26.0" prefWidth="85.0" />
+                        <TextField fx:id="textFieldTeacherEmployeeID" layoutX="100.0" layoutY="239.0" prefHeight="26.0" prefWidth="85.0" />
+                        <TextField fx:id="textFieldTeacherName" layoutX="100.0" layoutY="205.0" prefHeight="26.0" prefWidth="86.0" />
+                        <Label layoutX="21.0" layoutY="208.0" text="Name" />
+                        <Label layoutX="21.0" layoutY="243.0" text=" ID" />
+                        <Label layoutX="20.0" layoutY="278.0" text="Address" />
+                        <Label layoutX="19.0" layoutY="313.0" text="Hourly salary" />
+                        <TextField fx:id="textFieldTeacherHourlySalary" layoutX="100.0" layoutY="308.0" prefHeight="26.0" prefWidth="84.0" />
+                        <Label layoutX="21.0" layoutY="350.0" text="Title" />
+                        <Button layoutX="292.0" layoutY="382.0" mnemonicParsing="false" onAction="#buttonAddTeacher_Click" text="Add" />
+                        <Button layoutX="216.0" layoutY="345.0" mnemonicParsing="false" onAction="#buttonUpdateTeacher_Click" text="Update" />
+                        <Button layoutX="292.0" layoutY="345.0" mnemonicParsing="false" text="Find" />
+                        <Button layoutX="214.0" layoutY="382.0" mnemonicParsing="false" text="Remove" />
+                        <ComboBox fx:id="comboBoxTeacherDepartment" layoutX="101.0" layoutY="382.0" prefHeight="26.0" prefWidth="84.0" />
+                        <Label layoutX="22.0" layoutY="386.0" text="Department" />
+                        <TextArea fx:id="textAreaInformationAboutTeacher" layoutX="372.0" layoutY="242.0" prefHeight="164.0" prefWidth="214.0" />
+                        <Label layoutX="372.0" layoutY="211.0" text="Information about Teacher">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <ComboBox fx:id="comboBoxGetInformationAboutTeacher" layoutX="376.0" layoutY="67.0" prefWidth="150.0" />
+                        <Label layoutX="18.0" layoutY="11.0" text="Teachers">
+                           <font>
+                              <Font size="21.0" />
+                           </font>
+                        </Label>
                      </children></AnchorPane>
             </content>
           </Tab>
