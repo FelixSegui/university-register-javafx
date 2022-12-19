@@ -48,7 +48,7 @@
                         <ComboBox fx:id="comboBoxCourseLevel" layoutX="423.0" layoutY="248.0" prefWidth="150.0" />
                         <ComboBox fx:id="comboBoxResponsibleTeacher" layoutX="423.0" layoutY="286.0" prefWidth="150.0" />
                         <Button layoutX="184.0" layoutY="370.0" mnemonicParsing="false" onAction="#buttonAddCourse_Click" text="Add" />
-                        <Button layoutX="346.0" layoutY="370.0" mnemonicParsing="false" text="Remove" />
+                        <Button layoutX="346.0" layoutY="370.0" mnemonicParsing="false" onAction="#buttonRemoveCourse_Click" text="Remove" />
                         <Button layoutX="257.0" layoutY="370.0" mnemonicParsing="false" onAction="#buttonUpdateCourse_Click" text="Update" />
                         <TextArea fx:id="textAreaInformationAboutCourse" layoutX="368.0" layoutY="61.0" prefHeight="165.0" prefWidth="222.0" />
                         <Label layoutX="367.0" layoutY="25.0" text="Information about course">
@@ -90,7 +90,7 @@
                         <Button layoutX="292.0" layoutY="382.0" mnemonicParsing="false" onAction="#buttonAddTeacher_Click" text="Add" />
                         <Button layoutX="216.0" layoutY="345.0" mnemonicParsing="false" onAction="#buttonUpdateTeacher_Click" text="Update" />
                         <Button layoutX="292.0" layoutY="345.0" mnemonicParsing="false" text="Find" />
-                        <Button layoutX="214.0" layoutY="382.0" mnemonicParsing="false" text="Remove" />
+                        <Button layoutX="214.0" layoutY="382.0" mnemonicParsing="false" onAction="#buttonRemoveTeacher_Click" text="Remove" />
                         <ComboBox fx:id="comboBoxTeacherDepartment" layoutX="101.0" layoutY="382.0" prefHeight="26.0" prefWidth="84.0" />
                         <Label layoutX="22.0" layoutY="386.0" text="Department" />
                         <TextArea fx:id="textAreaInformationAboutTeacher" layoutX="372.0" layoutY="242.0" prefHeight="164.0" prefWidth="214.0" />
@@ -111,7 +111,7 @@
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <TableView fx:id="tableViewDepartments" layoutX="24.0" layoutY="38.0" prefHeight="178.0" prefWidth="268.0">
+                        <TableView fx:id="tableViewDepartments" layoutX="23.0" layoutY="51.0" prefHeight="178.0" prefWidth="268.0">
                           <columns>
                             <TableColumn fx:id="columnDepartmentName" prefWidth="75.0" text="Name" />
                             <TableColumn fx:id="columnDepartmentAddress" prefWidth="75.0" text="Address" />
@@ -129,10 +129,19 @@
                         <TextField fx:id="textFieldDepartmentBudget" layoutX="131.0" layoutY="331.0" />
                         <Button layoutX="35.0" layoutY="377.0" mnemonicParsing="false" onAction="#buttonAddDepartment_Click" text="Create" />
                         <Button layoutX="237.0" layoutY="377.0" mnemonicParsing="false" onAction="#buttonUpdateDepartment_Click" text="Update" />
-                        <Button layoutX="104.0" layoutY="377.0" mnemonicParsing="false" text="Delete" />
+                        <Button layoutX="104.0" layoutY="377.0" mnemonicParsing="false" onAction="#buttonRemoveDepartment_Click" text="Delete" />
                         <Button layoutX="173.0" layoutY="377.0" mnemonicParsing="false" text="Read" />
-                        <ComboBox layoutX="377.0" layoutY="70.0" prefWidth="150.0" />
-                        <TextArea layoutX="352.0" layoutY="127.0" prefHeight="269.0" prefWidth="200.0" />
+                        <TextArea fx:id="textAreaInfomrationAboutDepartment" layoutX="358.0" layoutY="66.0" prefHeight="269.0" prefWidth="200.0" />
+                        <Label layoutX="25.0" layoutY="19.0" text="Departments">
+                           <font>
+                              <Font size="21.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="358.0" layoutY="32.0" text="Information about department">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
                      </children></AnchorPane>
               </content>
             </Tab>
