@@ -47,9 +47,9 @@
                         <TextField fx:id="textFieldCourseCode" layoutX="173.0" layoutY="274.0" />
                         <ComboBox fx:id="comboBoxCourseLevel" layoutX="178.0" layoutY="345.0" prefWidth="150.0" />
                         <ComboBox fx:id="comboBoxResponsibleTeacher" layoutX="178.0" layoutY="383.0" prefWidth="150.0" />
-                        <Button layoutX="366.0" layoutY="333.0" mnemonicParsing="false" text="Add" />
+                        <Button layoutX="366.0" layoutY="333.0" mnemonicParsing="false" onAction="#buttonAddCourse_Click" text="Add" />
                         <Button layoutX="420.0" layoutY="334.0" mnemonicParsing="false" text="Remove" />
-                        <Button layoutX="366.0" layoutY="371.0" mnemonicParsing="false" text="Update" />
+                        <Button layoutX="366.0" layoutY="371.0" mnemonicParsing="false" onAction="#buttonUpdateCourse_Click" text="Update" />
                         <TextArea fx:id="textAreaInformationAboutCourse" layoutX="365.0" layoutY="98.0" prefHeight="215.0" prefWidth="222.0" />
                         <Label layoutX="367.0" layoutY="25.0" text="Find information about course">
                            <font>
@@ -64,7 +64,7 @@
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <TableView fx:id="tableViewTeachers" layoutX="28.0" layoutY="26.0" prefHeight="185.0" prefWidth="478.0">
+                        <TableView fx:id="tableViewTeachers" layoutX="17.0" layoutY="26.0" prefHeight="185.0" prefWidth="345.0">
                           <columns>
                             <TableColumn fx:id="columnTeacherName" prefWidth="57.0" text="Name" />
                             <TableColumn fx:id="columnTeacherID" prefWidth="51.0" text="ID" />
@@ -87,12 +87,19 @@
                         <Label layoutX="181.0" layoutY="276.0" text="Hourly salary" />
                         <TextField fx:id="textFieldTeacherHourlySalary" layoutX="264.0" layoutY="272.0" prefHeight="25.0" prefWidth="91.0" />
                         <Label layoutX="21.0" layoutY="322.0" text="Title" />
-                        <Button layoutX="233.0" layoutY="319.0" mnemonicParsing="false" text="Add" />
-                        <Button layoutX="293.0" layoutY="319.0" mnemonicParsing="false" text="Update" />
+                        <Button layoutX="233.0" layoutY="319.0" mnemonicParsing="false" onAction="#buttonAddTeacher_Click" text="Add" />
+                        <Button layoutX="293.0" layoutY="319.0" mnemonicParsing="false" onAction="#buttonUpdateTeacher_Click" text="Update" />
                         <Button layoutX="232.0" layoutY="357.0" mnemonicParsing="false" text="Find" />
                         <Button layoutX="291.0" layoutY="357.0" mnemonicParsing="false" text="Remove" />
-                        <ComboBox fx:id="comboBoxTeacherBelongsToDepartment" layoutX="96.0" layoutY="357.0" prefHeight="25.0" prefWidth="99.0" />
+                        <ComboBox fx:id="comboBoxTeacherDepartment" layoutX="96.0" layoutY="357.0" prefHeight="25.0" prefWidth="99.0" />
                         <Label layoutX="21.0" layoutY="361.0" text="Department" />
+                        <TextArea fx:id="textAreaInformationAboutTeacher" layoutX="380.0" layoutY="110.0" prefHeight="276.0" prefWidth="200.0" />
+                        <Label layoutX="376.0" layoutY="36.0" text="Find information about Teacher">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <ComboBox fx:id="comboBoxGetInformationAboutTeacher" layoutX="376.0" layoutY="67.0" prefWidth="150.0" />
                      </children></AnchorPane>
             </content>
           </Tab>
@@ -116,10 +123,12 @@
                         <TextField fx:id="textFieldDepartmentName" layoutX="131.0" layoutY="239.0" />
                         <TextField fx:id="textFieldDepartmentAddress" layoutX="131.0" layoutY="285.0" />
                         <TextField fx:id="textFieldDepartmentBudget" layoutX="131.0" layoutY="331.0" />
-                        <Button layoutX="35.0" layoutY="377.0" mnemonicParsing="false" text="Create" />
-                        <Button layoutX="237.0" layoutY="377.0" mnemonicParsing="false" text="Update" />
+                        <Button layoutX="35.0" layoutY="377.0" mnemonicParsing="false" onAction="#buttonAddDepartment_Click" text="Create" />
+                        <Button layoutX="237.0" layoutY="377.0" mnemonicParsing="false" onAction="#buttonUpdateDepartment_Click" text="Update" />
                         <Button layoutX="104.0" layoutY="377.0" mnemonicParsing="false" text="Delete" />
                         <Button layoutX="173.0" layoutY="377.0" mnemonicParsing="false" text="Read" />
+                        <ComboBox layoutX="377.0" layoutY="70.0" prefWidth="150.0" />
+                        <TextArea layoutX="352.0" layoutY="127.0" prefHeight="269.0" prefWidth="200.0" />
                      </children></AnchorPane>
               </content>
             </Tab>
@@ -127,4 +136,3 @@
       </TabPane>
    </children>
 </AnchorPane>
-

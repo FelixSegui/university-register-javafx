@@ -48,16 +48,16 @@ public class Main extends Application {
 			teacherRegister.getListOfTeachers().add(t3);
 			
 			//Test Data CourseRegister
-			
-			Course c1 = new Course("SYSA21", "Modellering", 7.5, "First Cycle");
-			Course c2 = new Course("INFJ34", "Meknanik", 30, "Second Cycle");
-			Course c3 = new Course("HDJK09", "Linalgen", 15, "Third Cycle");
+			Course c1 = new Course("SYSA21", "Modellering", 7.5, "First Cycle", t1);
+			Course c2 = new Course("INFJ34", "Meknanik", 30, "Second Cycle", t2);
+			Course c3 = new Course("HDJK09", "Linalgen", 15, "Third Cycle", t3);
 
 			courseRegister.getListOfCourses().add(c1);
 			courseRegister.getListOfCourses().add(c2);
 			courseRegister.getListOfCourses().add(c3);
 			
 
+			
 			FXMLLoader contosoLoader = new FXMLLoader(getClass().getResource("ApplicationCode.fxml"));
 			AnchorPane root = new AnchorPane();
 			root.getChildren().add(contosoLoader.load());
@@ -68,7 +68,7 @@ public class Main extends Application {
 			openController.initializeApa();
 
 			
-			Scene scene = new Scene(root,700,700);
+			Scene scene = new Scene(root,1000,1000);
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 			primaryStage.setScene(scene);
 			primaryStage.show();
