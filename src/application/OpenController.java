@@ -175,8 +175,15 @@ public class OpenController {
 		String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
 		Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
 
-		courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
-		comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
+		Course courseToUpdate = tableViewCourses.getSelectionModel().getSelectedItem();
+		
+		courseToUpdate.setCourseCode(courseCode);
+		courseToUpdate.setName(courseName);
+		courseToUpdate.setCredits(courseCreditsAsDouble);
+		courseToUpdate.setLevel(courseLevel);
+		courseToUpdate.setResponsibleTeacher(responsibleTeacher);
+		
+		tableViewCourses.refresh();
 	}
 
 	@FXML
@@ -213,13 +220,22 @@ public class OpenController {
 		String teacherEmployeeID = textFieldTeacherEmployeeID.getText();
 		String teacherAddress = textFieldTeacherAddress.getText();
 		String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
+		Department teacherDepartment = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
 
 		String teacherHourlySalaryAsString = textFieldTeacherHourlySalary.getText();
 		double teacherHourlySalaryAsDouble = Double.parseDouble(teacherHourlySalaryAsString);
-		// comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
-
-		teacherRegister.updateTeacher(teacherName, teacherEmployeeID, teacherAddress, teacherTitle,
-				teacherHourlySalaryAsDouble);
+		
+		Teacher teacherToUpdate = tableViewTeachers.getSelectionModel().getSelectedItem();
+		
+		teacherToUpdate.setName(teacherName);
+		teacherToUpdate.setEmployeeID(teacherEmployeeID);
+		teacherToUpdate.setAddress(teacherAddress);
+		teacherToUpdate.setTitle(teacherTitle);
+		teacherToUpdate.setHourlySalary(teacherHourlySalaryAsDouble);
+		teacherToUpdate.setDepartment(teacherDepartment);
+		
+		tableViewTeachers.refresh();
+		
 	}
 
 	@FXML
@@ -264,7 +280,13 @@ public class OpenController {
 		String departmentBudgetAsString = textFieldDepartmentBudget.getText();
 		int departmentBudgetAsInt = Integer.parseInt(departmentBudgetAsString);
 
-		departmentRegister.updateDepartment(departmentName, departmentAddress, departmentBudgetAsInt);
+		Department departmentToUpdate = tableViewDepartments.getSelectionModel().getSelectedItem();
+		
+		departmentToUpdate.setName(departmentName);
+		departmentToUpdate.setAddress(departmentAddress);
+		departmentToUpdate.setBudget(departmentBudgetAsInt);
+		
+		tableViewDepartments.refresh();
 
 	}
 
@@ -275,7 +297,8 @@ public class OpenController {
 		tableViewCourses.refresh();
 	}
 
-	// Vad gör dessa??
+	// Vad gör dessa?? 
+	//Ingen aning men de känns viktiga /Rosa
 
 	public void setTeacherRegister(TeacherRegister teacherRegister) {
 		this.teacherRegister = teacherRegister;
@@ -295,8 +318,6 @@ public class OpenController {
 
 		listViewCoursesInTabTeacher.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
-		
-		
 		// Courses table view
 		columnCourseName.setCellValueFactory(new PropertyValueFactory<Course, String>("name"));
 		columnCourseCode.setCellValueFactory(new PropertyValueFactory<Course, String>("courseCode"));
@@ -378,10 +399,14 @@ public class OpenController {
 				textFieldTeacherEmployeeID.setText(selectedTeacher.getEmployeeID());
 				textFieldTeacherName.setText(selectedTeacher.getName());
 				textFieldTeacherAddress.setText(selectedTeacher.getAddress());
+				
 				double teacherSalaryAsDouble = selectedTeacher.getHourlySalary();
 				String teacherSalaryAsString = String.valueOf(teacherSalaryAsDouble);
+				
 				textFieldTeacherHourlySalary.setText(teacherSalaryAsString);
-
+				
+				//comboBoxTeacherDepartment.setSelectionModel(selectedTeacher.getDepartment());
+				
 				textAreaInformationAboutTeacher.appendText("Name: " + selectedTeacher.getName() + "\nID: "
 						+ selectedTeacher.getEmployeeID() + "\n\nWorks in:\t" + selectedTeacher.getDepartment()
 						+ "\nTeaches:\t" + String.valueOf(selectedTeacher.getTeachingCourse())

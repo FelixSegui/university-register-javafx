@@ -73,7 +73,7 @@ public class Main extends Application {
 			openController.setDepartmentRegister(departmentRegister);
 			openController.initializeApa();
 
-			Scene scene = new Scene(root, 1000, 1000);
+			Scene scene = new Scene(root, 730, 590);
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 			primaryStage.setScene(scene);
 			primaryStage.show();
