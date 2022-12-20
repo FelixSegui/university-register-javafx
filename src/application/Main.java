@@ -1,6 +1,7 @@
 package application;
 	
 import java.net.URL;
+import java.util.Random;
 import java.util.ResourceBundle;
 
 import classes.Course;
@@ -20,8 +21,7 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			
-			
+
 			TeacherRegister teacherRegister = new TeacherRegister();
 			CourseRegister courseRegister = new CourseRegister();
 			DepartmentRegister departmentRegister = new DepartmentRegister();
@@ -37,11 +37,12 @@ public class Main extends Application {
 			departmentRegister.getListOfDepartments().add(d2);
 			departmentRegister.getListOfDepartments().add(d3);
 
+			
 
 			//Test Data TeacherRegister
-			Teacher t1 = new Teacher("Felix", "1", "Ullis 12a", "Asssistant professor", 100, d1);
-			Teacher t2 = new Teacher("Rosa", "2", "VGs 12", "Professor", 160, d2);
-			Teacher t3 = new Teacher("Markus", "3", "Finagatan 232", "Professor", 180, d3);
+			Teacher t1 = new Teacher("Felix", "Fe1232Se", "Ullis 12a", "Asssistant professor", 100, d1);
+			Teacher t2 = new Teacher("Rosa", "Rosa6142De", "VGs 12", "Professor", 160, d2);
+			Teacher t3 = new Teacher("Markus", "Ma8374Mo", "Finagatan 232", "Professor", 180, d3);
 					
 			teacherRegister.getListOfTeachers().add(t1);
 			teacherRegister.getListOfTeachers().add(t2);
@@ -79,6 +80,10 @@ public class Main extends Application {
 	}
 	
 	public static void main(String[] args) {
+		
+
+		
+		
 		launch(args);
 	}
 }

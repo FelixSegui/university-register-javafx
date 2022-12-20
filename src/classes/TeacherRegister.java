@@ -41,5 +41,20 @@ public class TeacherRegister {
 		teacher.setHourlySalary(teacherHourlySalaryAsDouble);
 
 	}
+	
+	private String generateEmployeeID() {
+		String generatedEmployeeID = " ";
+		int min = 1000;
+		int max = 9999;
+		boolean exist = true;
+		while (exist == true) {
+			int x = (int) (Math.random() * ((max - min) + 1)) + min;
+			generatedEmployeeID = "S" + x;
+			if(findTeacherByEmployeeID(generatedEmployeeID)==null) {
+				exist=false;
+			}
+		}
+		return generatedEmployeeID;
+	}
 
 }
