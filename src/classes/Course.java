@@ -10,21 +10,18 @@ public class Course {
 	private double courseCredits;
 	private String level;
 	private Teacher responsibleTeacher;
-	
 
 	private ObservableList<Teacher> teachersAtCourse = FXCollections.observableArrayList();
-
-
 
 	public Course(String courseCode, String name, double courseCredits, String level, Teacher responsibleTeacher) {
 		this.courseCode = courseCode;
 		this.name = name;
 		this.courseCredits = courseCredits;
 		this.level = level;
-		this.responsibleTeacher=responsibleTeacher;
+		this.responsibleTeacher = responsibleTeacher;
 
 	}
-	
+
 	@Override
 	public String toString() {
 		return this.getName();
@@ -78,5 +75,4 @@ public class Course {
 		return teachersAtCourse;
 	}
 
-	
 }

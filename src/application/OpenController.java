@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListView;
+import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
@@ -26,6 +27,9 @@ public class OpenController {
 
 	private TeacherRegister teacherRegister;
 	private CourseRegister courseRegister;
+
+	// var tvungen att göra en ny. Hittade ingen annan lösning på att ge en kurs lärare
+	private Teacher courseTaughtByTeachers;
 	private DepartmentRegister departmentRegister;
 
 	// ---------------"Manage Courses tab" in Scene Builder------------------
@@ -103,6 +107,9 @@ public class OpenController {
 	private TextArea textAreaInformationAboutTeacher;
 
 	@FXML
+	private ListView<Course> listViewCoursesInTabTeacher;
+
+	@FXML
 	private ComboBox<String> comboBoxTeacherTitle;
 
 	@FXML
@@ -129,10 +136,9 @@ public class OpenController {
 
 	@FXML
 	private TextField textFieldDepartmentBudget;
-/*
-	@FXML
-	private TextArea textAreaInfomrationAboutDepartment;
-	*/
+	/*
+	 * @FXML private TextArea textAreaInfomrationAboutDepartment;
+	 */
 	@FXML
 	private ListView<Teacher> listViewInfomrationAboutDepartment;
 
@@ -223,6 +229,17 @@ public class OpenController {
 		tableViewTeachers.refresh();
 	}
 
+	@FXML
+	private void buttonAssignCourseToTeacher_Click(ActionEvent actionEvent) {
+
+		Course courseTaughtByTeacher = listViewCoursesInTabTeacher.getSelectionModel().getSelectedItem();
+		textAreaInformationAboutTeacher
+				.appendText(courseTaughtByTeacher.getTeachersAtCourse().toString() + courseTaughtByTeacher.getName());
+		courseTaughtByTeachers.addTeachingCourse(courseTaughtByTeacher);
+		listViewCoursesInTabTeacher.refresh();
+
+	}
+
 	// --------------------------Tab Department(Buttons)--------------------------
 
 	// Add department button
@@ -276,6 +293,10 @@ public class OpenController {
 
 	public void initializeApa() {
 
+		listViewCoursesInTabTeacher.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+
+		
+		
 		// Courses table view
 		columnCourseName.setCellValueFactory(new PropertyValueFactory<Course, String>("name"));
 		columnCourseCode.setCellValueFactory(new PropertyValueFactory<Course, String>("courseCode"));
@@ -303,6 +324,7 @@ public class OpenController {
 		tableViewDepartments.setItems(departmentRegister.getListOfDepartments());
 
 		tableViewDepartments.refresh();
+	
 
 		// -------------------------------Tab Course-------------------------------
 
@@ -323,9 +345,10 @@ public class OpenController {
 				String courseCreditsAsString = String.valueOf(courseCreditsAsDouble);
 				textFieldCourseCredits.setText(courseCreditsAsString);
 
-				textAreaInformationAboutCourse.setText("responsible teacher for " + selectedCourse.getName() + " is: \n"
-						+ selectedCourse.getResponsibleTeacher() + "\n\n Teachers teaching this course:\n"
-						+ selectedCourse.getTeachersAtCourse());
+				textAreaInformationAboutCourse.appendText("Name: " + selectedCourse.getName() + "\nCourse code: "
+						+ selectedCourse.getCourseCode() + "\n\nResponsible teacher:\t"
+						+ selectedCourse.getResponsibleTeacher() + "\nCourse teachers:\t"
+						+ String.valueOf(selectedCourse.getTeachersAtCourse()) + "\n_______________________________\n");
 
 				tableViewCourses.refresh();
 
@@ -337,8 +360,14 @@ public class OpenController {
 		// Create list of departments in ComboBox in tab teachers
 		comboBoxTeacherDepartment.setItems(departmentRegister.getListOfDepartments());
 
-		// Create list of Titles in ComboBox
+		// Create list of Titles in ComboBox in tab teachers
 		comboBoxTeacherTitle.getItems().addAll("Lecturer", "Assistant Professor", "Associate Professor", "Professor");
+
+		// Create list of courses in list view in tab Teacher
+		listViewCoursesInTabTeacher.setItems(courseRegister.getListOfCourses());
+		
+		
+
 
 		// Select teacher in Table view and get information in text fields (and in
 		// textArea)
@@ -353,15 +382,35 @@ public class OpenController {
 				String teacherSalaryAsString = String.valueOf(teacherSalaryAsDouble);
 				textFieldTeacherHourlySalary.setText(teacherSalaryAsString);
 
-				textAreaInformationAboutTeacher
-						.setText(newSelection.getName() + "\nWorks in: " + newSelection.getDepartment() + "\nTeaches:");
+				textAreaInformationAboutTeacher.appendText("Name: " + selectedTeacher.getName() + "\nID: "
+						+ selectedTeacher.getEmployeeID() + "\n\nWorks in:\t" + selectedTeacher.getDepartment()
+						+ "\nTeaches:\t" + String.valueOf(selectedTeacher.getTeachingCourse())
+						+ "\n_______________________________\n");
+
+				// setText(selectedTeacher.getName() + "\nWorks in: " +
+				// selectedTeacher.getDepartment() + "\nTeaches:" + selectedTeacher);
 
 				// comboBoxTeacherTitle.setItems(selectedTeacher.getTitle());
-
 			}
 		});
 
+
 		// -----------------------------Tab Department-----------------------------
+
+		/*
+		 * om vi löser hur vi kan gömma textFields och liknande kan vi ha med detta
+		 * 
+		 * comboBoxOptionsOfFunctions.getItems().addAll("Add course" +
+		 * "Update course information" + "Delete course");
+		 * 
+		 * comboBoxOptionsOfFunctions.getSelectionModel().selectedItemProperty().
+		 * addListener((obs, oldSelection, newSelection) -> { if(newSelection != null) {
+		 * 
+		 * }
+		 * 
+		 * });
+		 * 
+		 */
 
 		// Select teacher in Table view and get information in text fields (and text
 		// area)
@@ -376,16 +425,14 @@ public class OpenController {
 						String departmentBudgetAsString = String.valueOf(departmentBudgetAsDouble);
 						textFieldDepartmentBudget.setText(departmentBudgetAsString);
 
-						listViewInfomrationAboutDepartment.setItems(departmentRegister.findDepartmentByDepartmentName(newSelection.getName()).getEmployedTeachers());
-						
-						
-						
-					//	setText(newSelection.getName() + "\n\nTeachers:" + newSelection.getEmployedTeachers().toString());
+						// listViewInfomrationAboutDepartment.setItems(selectedDepartment);
+
+						// setText(newSelection.getName() + "\n\nTeachers:" +
+						// newSelection.getEmployedTeachers().toString());
 
 					}
 				});
 
-	}						
-
+	}
 
 }
