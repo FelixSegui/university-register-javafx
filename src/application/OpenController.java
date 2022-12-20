@@ -6,6 +6,7 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
@@ -128,9 +129,12 @@ public class OpenController {
 
 	@FXML
 	private TextField textFieldDepartmentBudget;
-
+/*
 	@FXML
 	private TextArea textAreaInfomrationAboutDepartment;
+	*/
+	@FXML
+	private ListView<Teacher> listViewInfomrationAboutDepartment;
 
 	// ----------------------------Tab Course(buttons)----------------------------
 
@@ -341,6 +345,7 @@ public class OpenController {
 		tableViewTeachers.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
 			if (newSelection != null) {
 				Teacher selectedTeacher = tableViewTeachers.getSelectionModel().getSelectedItem();
+
 				textFieldTeacherEmployeeID.setText(selectedTeacher.getEmployeeID());
 				textFieldTeacherName.setText(selectedTeacher.getName());
 				textFieldTeacherAddress.setText(selectedTeacher.getAddress());
@@ -349,8 +354,7 @@ public class OpenController {
 				textFieldTeacherHourlySalary.setText(teacherSalaryAsString);
 
 				textAreaInformationAboutTeacher
-						.setText(newSelection.getName() + "\n works in: " + newSelection.getDepartment()
-								+ "\n responsible for:" + newSelection.getResponsibleTeacher() + "\nTeaches:");
+						.setText(newSelection.getName() + "\nWorks in: " + newSelection.getDepartment() + "\nTeaches:");
 
 				// comboBoxTeacherTitle.setItems(selectedTeacher.getTitle());
 
@@ -372,21 +376,16 @@ public class OpenController {
 						String departmentBudgetAsString = String.valueOf(departmentBudgetAsDouble);
 						textFieldDepartmentBudget.setText(departmentBudgetAsString);
 
-						tableViewDepartments.refresh();
+						listViewInfomrationAboutDepartment.setItems(departmentRegister.findDepartmentByDepartmentName(newSelection.getName()).getEmployedTeachers());
+						
+						
+						
+					//	setText(newSelection.getName() + "\n\nTeachers:" + newSelection.getEmployedTeachers().toString());
 
 					}
 				});
 
-		tableViewDepartments.getSelectionModel().selectedItemProperty()
-				.addListener((obs, oldSelection, newSelection) -> {
-					if (newSelection != null) {
-						Department selectedDepartment = tableViewDepartments.getSelectionModel().getSelectedItem();
+	}						
 
-						textAreaInfomrationAboutDepartment.setText("Teachers at" + selectedDepartment.getName() + ":\n"
-								+ selectedDepartment.getEmployedTeachers().toString());
-
-					}
-				});
-	}
 
 }
