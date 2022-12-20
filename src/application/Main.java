@@ -1,5 +1,5 @@
 package application;
-	
+
 import java.net.URL;
 import java.util.Random;
 import java.util.ResourceBundle;
@@ -16,7 +16,6 @@ import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.fxml.FXMLLoader;
 
-
 public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
@@ -25,40 +24,46 @@ public class Main extends Application {
 			TeacherRegister teacherRegister = new TeacherRegister();
 			CourseRegister courseRegister = new CourseRegister();
 			DepartmentRegister departmentRegister = new DepartmentRegister();
-			
-		
-			
-			//Test Data DepartmentRegister
+
+			// Test Data Department register
 			Department d1 = new Department("Economic Department", "Sölvegatan 22", 150000);
 			Department d2 = new Department("Technological Department", "Magistratväge 36", 125000);
 			Department d3 = new Department("Mathematical Department", "Skolgatan 54", 80000);
 
-			departmentRegister.getListOfDepartments().add(d1);
-			departmentRegister.getListOfDepartments().add(d2);
-			departmentRegister.getListOfDepartments().add(d3);
-
-			
-
-			//Test Data TeacherRegister
-			Teacher t1 = new Teacher("Felix", "Fe1232Se", "Ullis 12a", "Asssistant professor", 100, d1);
+			// Test Data teacher register
+			Teacher t1 = new Teacher("Felix", "Fe1232Se", "Ullis 12a", "Asssistant professor", 100, d1);		
 			Teacher t2 = new Teacher("Rosa", "Rosa6142De", "VGs 12", "Professor", 160, d2);
 			Teacher t3 = new Teacher("Markus", "Ma8374Mo", "Finagatan 232", "Professor", 180, d3);
-					
-			teacherRegister.getListOfTeachers().add(t1);
-			teacherRegister.getListOfTeachers().add(t2);
-			teacherRegister.getListOfTeachers().add(t3);
-			
-			//Test Data CourseRegister
+
+			// Test Data CourseRegister
 			Course c1 = new Course("SYSA21", "Modellering", 7.5, "First Cycle", t1);
 			Course c2 = new Course("INFJ34", "Meknanik", 30, "Second Cycle", t2);
 			Course c3 = new Course("HDJK09", "Linalgen", 15, "Third Cycle", t3);
 
+			// Add department to list of departments
+			departmentRegister.getListOfDepartments().add(d1);
+			departmentRegister.getListOfDepartments().add(d2);
+			departmentRegister.getListOfDepartments().add(d3);
+
+			// Add teacher to list of teachers
+			teacherRegister.getListOfTeachers().add(t1);
+			teacherRegister.getListOfTeachers().add(t2);
+			teacherRegister.getListOfTeachers().add(t3);
+
+			//Add teacher to list of teachers teaching courses
+			t1.addTeachingCourse(c1);
+			t1.addTeachingCourse(c2);
+			t1.addTeachingCourse(c3);
+			
+			//Add course to list of courses being taught by teachers
+			
+		
+			
+			//Add courses to list of courses
 			courseRegister.getListOfCourses().add(c1);
 			courseRegister.getListOfCourses().add(c2);
 			courseRegister.getListOfCourses().add(c3);
-			
 
-			
 			FXMLLoader contosoLoader = new FXMLLoader(getClass().getResource("ApplicationCode.fxml"));
 			AnchorPane root = new AnchorPane();
 			root.getChildren().add(contosoLoader.load());
@@ -68,22 +73,18 @@ public class Main extends Application {
 			openController.setDepartmentRegister(departmentRegister);
 			openController.initializeApa();
 
-			
-			Scene scene = new Scene(root,1000,1000);
+			Scene scene = new Scene(root, 1000, 1000);
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 			primaryStage.setScene(scene);
 			primaryStage.show();
-		} catch(Exception e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 
 	}
-	
-	public static void main(String[] args) {
-		
 
-		
-		
+	public static void main(String[] args) {
+
 		launch(args);
 	}
 }

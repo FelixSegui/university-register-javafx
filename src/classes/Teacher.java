@@ -105,4 +105,12 @@ public class Teacher {
 	public ObservableList<Course> getResponsibleTeacher() {
 		return responsibleTeacher;
 	}
+
+
+	public HashMap<Course, Integer> getTeachingCourse() {
+		return teachingCourse;
+	}
+
+	
+	
 }
