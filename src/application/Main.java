@@ -55,7 +55,7 @@ public class Main extends Application {
 			teacherRegister.getListOfTeachers().add(t2);
 			teacherRegister.getListOfTeachers().add(t3);
 
-			//Add teacher to list of teachers teaching courses
+			//Add teacher to list of teachers teaching courses. Blir det konstigt om man lägger till både här och i nästa 
 			t1.addTeachingCourse(c1);
 			t1.addTeachingCourse(c2);
 			t1.addTeachingCourse(c3);

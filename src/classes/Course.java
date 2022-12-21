@@ -22,6 +22,8 @@ public class Course {
 
 	}
 
+
+
 	@Override
 	public String toString() {
 		return this.getName();
@@ -73,6 +75,10 @@ public class Course {
 
 	public ObservableList<Teacher> getTeachersAtCourse() {
 		return teachersAtCourse;
+	}
+	
+	public void setTeachersAtCourse(ObservableList<Teacher> teachersAtCourse) {
+		this.teachersAtCourse = teachersAtCourse;
 	}
 
 }
