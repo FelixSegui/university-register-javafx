@@ -8,12 +8,12 @@ public class Department {
 
 	private String name;
 	private String address;
-	private int budget;
+	private double budget;
 
 	private ObservableList<Teacher> employedTeachers = FXCollections.observableArrayList();
 
 	// Constructor
-	public Department(String name, String address, int budget) {
+	public Department(String name, String address, double budget) {
 		this.name = name;
 		this.address = address;
 		this.budget = budget;
@@ -42,11 +42,11 @@ public class Department {
 		this.address = address;
 	}
 
-	public int getBudget() {
+	public double getBudget() {
 		return budget;
 	}
 
-	public void setBudget(int budget) {
+	public void setBudget(double budget) {
 		this.budget = budget;
 	}
 
