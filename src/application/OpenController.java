@@ -467,7 +467,7 @@ public class OpenController {
 
 //		ArrayList<String> optionsManageCourse = new ArrayList<String>();
 //		optionsManageCourse.add("Create new course" + "Update existing course" + "Remove course");		
-		comboBoxOptionsManageCourse.getItems().addAll("Create new course", "Update existing course", "Remove course");
+		comboBoxOptionsManageCourse.getItems().addAll("Create new course", "Update existing course", "Remove course", "Display teachers at a course");
 
 		// Create list of teachers in ComboBox in tab Course
 		comboBoxResponsibleTeacher.setItems(teacherRegister.getListOfTeachers());
@@ -581,7 +581,9 @@ public class OpenController {
 
 						textFieldCourseCredits.setVisible(false);
 					}
-
+				else if (newSelection == "Display teachers at a course") {
+					textAreaOptionGuide.setText("Of course!\nSelect a course in table\nteachers at the selected course will be visable in list 'Teachers at course'");
+				}
 				});
 
 		// Select Course in Table view and get information in text fields (and in
