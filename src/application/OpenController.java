@@ -6,6 +6,7 @@ import java.util.ResourceBundle;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SelectionMode;
@@ -207,7 +208,50 @@ public class OpenController {
 	private void buttonAssignTeacherToCourse_CLick(ActionEvent actionEvent) {
 
 		Teacher teacherAtCourse = listViewTeachersInTabCourse.getSelectionModel().getSelectedItem();
-		teachersAtCourse.getTeachersAtCourse().add(teacherAtCourse);
+		
+		
+		
+		
+		
+		if (teacherAtCourse != null) {
+
+				Course tmpCourse = tableViewCourses.getSelectionModel().getSelectedItem();
+				teacherAtCourse.addTeachingCourse(tmpCourse);
+				tmpCourse.getTeachersAtCourse().add(teacherAtCourse);
+				
+				
+				
+			/*	
+				addAccount(newAccount);
+				newAccount.setPerson(selectedPerson);
+				bankAccountdata.add(newAccount);
+			}
+		} else {
+			Alert alert = new Alert(Alert.AlertType.INFORMATION);
+			alert.setContentText("No account selected");
+			alert.showAndWait();
+		}
+		tableViewBankAccount.refresh();
+		
+		
+		
+		
+		*/
+		
+		
+		
+		
+		
+ 
+		
+//		Course teacherAtCourse = tableViewCourses.getSelectionModel().getSelectedItem();
+		
+//		teacherAtCourse.setTeachersAtCourse(teachersAtCourse.getTeachersAtCourse());
+		
+		
+	
+	//	teacherAtCourse.addTeachingCourse(tableViewCourses.getSelectionModel().getSelectedItem());
+		
 		
 		// textAreaInformationAboutTeacher.appendText(courseTaughtByTeacher.getTeachersAtCourse()
 		// + courseTaughtByTeacher.getName());
@@ -217,7 +261,7 @@ public class OpenController {
 
 		
 
-		
+		}
 		
 	}
 
@@ -236,6 +280,10 @@ public class OpenController {
 		Teacher newTeacher = new Teacher(teacherName, teacherEmployeeID, teacherAddress, teacherTitle, hourlySalary,
 				departments);
 		teacherRegister.getListOfTeachers().add(newTeacher);
+	
+		
+		listViewTeachersInTabCourse.refresh();
+		listViewTeachersAtCourse.refresh();
 		tableViewTeachers.refresh();
 	}
 
@@ -257,6 +305,8 @@ public class OpenController {
 		textAreaInformationAboutTeacher.clear();
 
 		tableViewTeachers.refresh();
+		listViewTeachersInTabCourse.refresh();
+		listViewTeachersAtCourse.refresh();
 
 	}
 
@@ -264,7 +314,11 @@ public class OpenController {
 	private void buttonRemoveTeacher_Click(ActionEvent actionEvent) {
 		Teacher teacherToRemove = tableViewTeachers.getSelectionModel().getSelectedItem();
 		teacherRegister.removeTeacher(teacherToRemove);
+	
+		
 		tableViewTeachers.refresh();
+		listViewTeachersInTabCourse.refresh();
+		listViewTeachersAtCourse.refresh();
 	}
 
 	@FXML
@@ -375,7 +429,7 @@ public class OpenController {
 		comboBoxResponsibleTeacher.setItems(teacherRegister.getListOfTeachers());
 
 		// Create list of teachers in listView in tab Course
-		listViewTeachersInTabCourse.setItems(comboBoxResponsibleTeacher.getItems());
+		listViewTeachersInTabCourse.setItems(teacherRegister.getListOfTeachers());
 
 		// Select Course in Table view and get information in text fields (and in
 		// textArea, and in text field)
@@ -394,7 +448,7 @@ public class OpenController {
 						+ selectedCourse.getCourseCode() + "\n\nResponsible teacher:\t"
 						+ selectedCourse.getResponsibleTeacher() + "\nCourse teachers:\t"
 						+ String.valueOf(selectedCourse.getTeachersAtCourse()) + "\n_______________________________\n");
-				textAreaInformationAboutCourse.clear();
+			
 
 				tableViewCourses.refresh();
 
@@ -425,7 +479,7 @@ public class OpenController {
 				String teacherSalaryAsString = String.valueOf(teacherSalaryAsDouble);
 				textFieldTeacherHourlySalary.setText(teacherSalaryAsString);
 
-				// Adding hashmap to observable list in order to display in List view
+			/*	// Adding hashmap to observable list in order to display in List view
 				final ObservableList<Course> newObservableList = FXCollections.observableArrayList();
 				newObservableList.addAll(selectedTeacher.getTeachingCourse().keySet());
 				listViewTeachingCourses.setItems(newObservableList);
@@ -434,8 +488,7 @@ public class OpenController {
 						+ selectedTeacher.getEmployeeID() + "\n\nWorks in:\t" + selectedTeacher.getDepartment()
 						+ "\nTeaches:\t" + String.valueOf(selectedTeacher.getTeachingCourse())
 						+ "\n_______________________________\n");
-
-				textAreaInformationAboutTeacher.setVisible(true);
+*/
 
 				// setText(selectedTeacher.getName() + "\nWorks in: " +
 				// selectedTeacher.getDepartment() + "\nTeaches:" + selectedTeacher);
