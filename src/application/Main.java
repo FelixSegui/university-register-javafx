@@ -1,6 +1,8 @@
 package application;
 
 import java.net.URL;
+import java.util.Iterator;
+import java.util.Map;
 import java.util.Random;
 import java.util.ResourceBundle;
 
@@ -20,6 +22,9 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
+			
+			
+		
 
 			TeacherRegister teacherRegister = new TeacherRegister();
 			CourseRegister courseRegister = new CourseRegister();
@@ -56,9 +61,10 @@ public class Main extends Application {
 			t1.addTeachingCourse(c3);
 			
 			//Add course to list of courses being taught by teachers
-			
-		
-			
+			c1.getTeachersAtCourse().add(t1);
+			c1.getTeachersAtCourse().add(t2);
+			c3.getTeachersAtCourse().add(t1);
+
 			//Add courses to list of courses
 			courseRegister.getListOfCourses().add(c1);
 			courseRegister.getListOfCourses().add(c2);

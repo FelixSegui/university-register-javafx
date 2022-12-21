@@ -5,7 +5,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Random;
+import java.util.Iterator;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -23,7 +26,7 @@ public class Teacher {
 
 	private HashMap<Course, Integer> teachingCourse;
 
-//constructors
+	// constructors
 	public Teacher(String name, String randomEmployeeID, String address, String title, double hourlySalary,
 			Department department) {
 		this.name = name;
@@ -36,12 +39,10 @@ public class Teacher {
 		this.teachingCourse = new HashMap<Course, Integer>();
 	}
 
-
 	@Override
 	public String toString() {
 		return this.getName();
 	}
-
 
 	public void addTeachingCourse(Course teachingCourse) {
 		this.teachingCourse.put(teachingCourse, 0);
@@ -106,11 +107,8 @@ public class Teacher {
 		return responsibleTeacher;
 	}
 
-
 	public HashMap<Course, Integer> getTeachingCourse() {
 		return teachingCourse;
 	}
 
-	
-	
 }

@@ -35,7 +35,7 @@ public class DepartmentRegister {
 
 	}
 
-	public void updateDepartment(String name, String address, int budget) {
+	public void updateDepartment(String name, String address, double budget) {
 		Department department = findDepartmentByDepartmentName(name);
 		department.setAddress(address);
 		department.setBudget(budget);

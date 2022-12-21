@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.AmbientLight?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -82,14 +83,14 @@
                         <Label layoutX="19.0" layoutY="313.0" text="Hourly salary" />
                         <TextField fx:id="textFieldTeacherHourlySalary" layoutX="100.0" layoutY="308.0" prefHeight="26.0" prefWidth="84.0" />
                         <Label layoutX="21.0" layoutY="350.0" text="Title" />
-                        <Button layoutX="109.0" layoutY="461.0" mnemonicParsing="false" onAction="#buttonAddTeacher_Click" text="Add" />
-                        <Button layoutX="22.0" layoutY="425.0" mnemonicParsing="false" onAction="#buttonUpdateTeacher_Click" text="Update" />
-                        <Button layoutX="109.0" layoutY="424.0" mnemonicParsing="false" text="Find" />
-                        <Button layoutX="20.0" layoutY="462.0" mnemonicParsing="false" onAction="#buttonRemoveTeacher_Click" text="Remove" />
+                        <Button layoutX="140.0" layoutY="472.0" mnemonicParsing="false" onAction="#buttonAddTeacher_Click" text="Add" />
+                        <Button layoutX="52.0" layoutY="435.0" mnemonicParsing="false" onAction="#buttonUpdateTeacher_Click" text="Update" />
+                        <Button layoutX="139.0" layoutY="434.0" mnemonicParsing="false" text="Find" />
+                        <Button layoutX="50.0" layoutY="472.0" mnemonicParsing="false" onAction="#buttonRemoveTeacher_Click" text="Remove" />
                         <ComboBox fx:id="comboBoxTeacherDepartment" layoutX="101.0" layoutY="382.0" prefHeight="26.0" prefWidth="84.0" />
                         <Label layoutX="22.0" layoutY="386.0" text="Department" />
-                        <TextArea fx:id="textAreaInformationAboutTeacher" layoutX="235.0" layoutY="242.0" prefHeight="122.0" prefWidth="351.0" />
-                        <Label layoutX="235.0" layoutY="215.0" text="Information about Teacher">
+                        <TextArea fx:id="textAreaInformationAboutTeacher" layoutX="466.0" layoutY="242.0" prefHeight="122.0" prefWidth="120.0" />
+                        <Label layoutX="234.0" layoutY="215.0" text="Teaching courses">
                            <font>
                               <Font size="16.0" />
                            </font>
@@ -99,13 +100,20 @@
                               <Font size="21.0" />
                            </font>
                         </Label>
-                        <ListView fx:id="listViewCoursesInTabTeacher" layoutX="235.0" layoutY="421.0" prefHeight="115.0" prefWidth="351.0" />
-                        <Label layoutX="235.0" layoutY="396.0" text="List of Courses">
+                        <ListView fx:id="listViewCoursesInTabTeacher" layoutX="235.0" layoutY="421.0" prefHeight="115.0" prefWidth="118.0" />
+                        <Label layoutX="236.0" layoutY="396.0" text="Assign course to teacher">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <Button layoutX="377.0" layoutY="384.0" mnemonicParsing="false" onAction="#buttonAssignCourseToTeacher_Click" text="Assign course to teacher ^" />
+                        <Button layoutX="375.0" layoutY="464.0" mnemonicParsing="false" onAction="#buttonAssignCourseToTeacher_Click" prefHeight="43.0" prefWidth="56.0" text="Assign -&gt;" textAlignment="CENTER" wrapText="true" />
+                        <ListView fx:id="listViewTeachingCourses" layoutX="232.0" layoutY="242.0" prefHeight="117.0" prefWidth="136.0" />
+                        <Label layoutX="466.0" layoutY="215.0" text="Teacher information">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <AmbientLight color="CHARTREUSE" layoutX="225.0" layoutY="274.0" lightOn="true" />
                      </children></AnchorPane>
             </content>
           </Tab>
@@ -149,6 +157,19 @@
                               <Font size="18.0" />
                            </font>
                         </Label>
+                        <ListView fx:id="listViewTeachersAtCourse" layoutX="326.0" layoutY="298.0" prefHeight="180.0" prefWidth="177.0" />
+                        <ListView fx:id="listViewTeachersInTabCourse" layoutX="617.0" layoutY="298.0" prefHeight="182.0" prefWidth="184.0" />
+                        <Label layoutX="617.0" layoutY="268.0" text="Assign teacher to course">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="327.0" layoutY="263.0" text="Teachers at course">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                        <Button layoutX="524.0" layoutY="371.0" mnemonicParsing="false" onAction="#buttonAssignTeacherToCourse_CLick" text="&lt;- Assign" />
                      </children>
                   </AnchorPane>
             </content>

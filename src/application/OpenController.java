@@ -1,6 +1,7 @@
 package application;
 
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javafx.fxml.FXML;
@@ -28,9 +29,11 @@ public class OpenController {
 	private TeacherRegister teacherRegister;
 	private CourseRegister courseRegister;
 
-	// var tvungen att göra en ny. Hittade ingen annan lösning på att ge en kurs lärare
-	private Teacher courseTaughtByTeachers;
 	private DepartmentRegister departmentRegister;
+	// var tvungen att göra en ny. Hittade ingen annan lösning på att ge en kurs
+	// lärare
+	private Teacher courseTaughtByTeachers;
+	private Course teachersAtCourse;
 
 	// ---------------"Manage Courses tab" in Scene Builder------------------
 	@FXML
@@ -56,6 +59,12 @@ public class OpenController {
 
 	@FXML
 	private TextField textFieldCourseCredits;
+
+	@FXML
+	private ListView<Teacher> listViewTeachersAtCourse;
+
+	@FXML
+	private ListView<Teacher> listViewTeachersInTabCourse;
 
 	@FXML
 	private ComboBox<String> comboBoxCourseLevel;
@@ -110,6 +119,9 @@ public class OpenController {
 	private ListView<Course> listViewCoursesInTabTeacher;
 
 	@FXML
+	private ListView<Course> listViewTeachingCourses;
+
+	@FXML
 	private ComboBox<String> comboBoxTeacherTitle;
 
 	@FXML
@@ -126,7 +138,7 @@ public class OpenController {
 	private TableColumn<Department, String> columnDepartmentName;
 
 	@FXML
-	private TableColumn<Department, Integer> columnDepartmentBudget;
+	private TableColumn<Department, Double> columnDepartmentBudget;
 
 	@FXML
 	private TextField textFieldDepartmentAddress;
@@ -176,7 +188,10 @@ public class OpenController {
 		Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
 
 		courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
-		comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
+		// comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
+
+		tableViewCourses.refresh();
+
 	}
 
 	@FXML
@@ -186,6 +201,24 @@ public class OpenController {
 
 		tableViewCourses.refresh();
 
+	}
+
+	@FXML
+	private void buttonAssignTeacherToCourse_CLick(ActionEvent actionEvent) {
+
+		Teacher teacherAtCourse = listViewTeachersInTabCourse.getSelectionModel().getSelectedItem();
+		teachersAtCourse.getTeachersAtCourse().add(teacherAtCourse);
+		
+		// textAreaInformationAboutTeacher.appendText(courseTaughtByTeacher.getTeachersAtCourse()
+		// + courseTaughtByTeacher.getName());
+
+		listViewTeachersInTabCourse.refresh();
+		listViewTeachersAtCourse.refresh();
+
+		
+
+		
+		
 	}
 
 	// --------------------------Tab Teacher(Buttons)-------------------------
@@ -213,13 +246,18 @@ public class OpenController {
 		String teacherEmployeeID = textFieldTeacherEmployeeID.getText();
 		String teacherAddress = textFieldTeacherAddress.getText();
 		String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
+		Department teacherDepartment = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
 
 		String teacherHourlySalaryAsString = textFieldTeacherHourlySalary.getText();
 		double teacherHourlySalaryAsDouble = Double.parseDouble(teacherHourlySalaryAsString);
 		// comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
 
-		teacherRegister.updateTeacher(teacherName, teacherEmployeeID, teacherAddress, teacherTitle,
+		teacherRegister.updateTeacher(teacherName, teacherEmployeeID, teacherAddress, teacherTitle, teacherDepartment,
 				teacherHourlySalaryAsDouble);
+		textAreaInformationAboutTeacher.clear();
+
+		tableViewTeachers.refresh();
+
 	}
 
 	@FXML
@@ -233,10 +271,12 @@ public class OpenController {
 	private void buttonAssignCourseToTeacher_Click(ActionEvent actionEvent) {
 
 		Course courseTaughtByTeacher = listViewCoursesInTabTeacher.getSelectionModel().getSelectedItem();
-		textAreaInformationAboutTeacher
-				.appendText(courseTaughtByTeacher.getTeachersAtCourse().toString() + courseTaughtByTeacher.getName());
+		// textAreaInformationAboutTeacher.appendText(courseTaughtByTeacher.getTeachersAtCourse()
+		// + courseTaughtByTeacher.getName());
 		courseTaughtByTeachers.addTeachingCourse(courseTaughtByTeacher);
+
 		listViewCoursesInTabTeacher.refresh();
+		listViewTeachingCourses.refresh();
 
 	}
 
@@ -248,7 +288,7 @@ public class OpenController {
 		String departmentName = textFieldDepartmentName.getText();
 		String departmentAddress = textFieldDepartmentAddress.getText();
 		String deparmentBudgetAsString = textFieldDepartmentBudget.getText();
-		int departmentBudgetAsInt = Integer.parseInt(deparmentBudgetAsString);
+		double departmentBudgetAsInt = Double.parseDouble(deparmentBudgetAsString);
 
 		Department newDepartment = new Department(departmentName, departmentAddress, departmentBudgetAsInt);
 		departmentRegister.getListOfDepartments().add(newDepartment);
@@ -261,10 +301,13 @@ public class OpenController {
 	private void buttonUpdateDepartment_Click(ActionEvent actionEvent) {
 		String departmentName = textFieldDepartmentName.getText();
 		String departmentAddress = textFieldDepartmentAddress.getText();
+
 		String departmentBudgetAsString = textFieldDepartmentBudget.getText();
-		int departmentBudgetAsInt = Integer.parseInt(departmentBudgetAsString);
+		double departmentBudgetAsInt = Double.parseDouble(departmentBudgetAsString);
 
 		departmentRegister.updateDepartment(departmentName, departmentAddress, departmentBudgetAsInt);
+
+		tableViewDepartments.refresh();
 
 	}
 
@@ -295,8 +338,6 @@ public class OpenController {
 
 		listViewCoursesInTabTeacher.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
-		
-		
 		// Courses table view
 		columnCourseName.setCellValueFactory(new PropertyValueFactory<Course, String>("name"));
 		columnCourseCode.setCellValueFactory(new PropertyValueFactory<Course, String>("courseCode"));
@@ -320,11 +361,10 @@ public class OpenController {
 		// Department table view
 		columnDepartmentName.setCellValueFactory(new PropertyValueFactory<Department, String>("name"));
 		columnDepartmentAddress.setCellValueFactory(new PropertyValueFactory<Department, String>("address"));
-		columnDepartmentBudget.setCellValueFactory(new PropertyValueFactory<Department, Integer>("budget"));
+		columnDepartmentBudget.setCellValueFactory(new PropertyValueFactory<Department, Double>("budget"));
 		tableViewDepartments.setItems(departmentRegister.getListOfDepartments());
 
 		tableViewDepartments.refresh();
-	
 
 		// -------------------------------Tab Course-------------------------------
 
@@ -334,8 +374,11 @@ public class OpenController {
 		// Create list of teachers in ComboBox in tab Course
 		comboBoxResponsibleTeacher.setItems(teacherRegister.getListOfTeachers());
 
+		// Create list of teachers in listView in tab Course
+		listViewTeachersInTabCourse.setItems(comboBoxResponsibleTeacher.getItems());
+
 		// Select Course in Table view and get information in text fields (and in
-		// textArea)
+		// textArea, and in text field)
 		tableViewCourses.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
 			if (newSelection != null) {
 				Course selectedCourse = tableViewCourses.getSelectionModel().getSelectedItem();
@@ -345,10 +388,13 @@ public class OpenController {
 				String courseCreditsAsString = String.valueOf(courseCreditsAsDouble);
 				textFieldCourseCredits.setText(courseCreditsAsString);
 
+				listViewTeachersAtCourse.setItems(selectedCourse.getTeachersAtCourse());
+
 				textAreaInformationAboutCourse.appendText("Name: " + selectedCourse.getName() + "\nCourse code: "
 						+ selectedCourse.getCourseCode() + "\n\nResponsible teacher:\t"
 						+ selectedCourse.getResponsibleTeacher() + "\nCourse teachers:\t"
 						+ String.valueOf(selectedCourse.getTeachersAtCourse()) + "\n_______________________________\n");
+				textAreaInformationAboutCourse.clear();
 
 				tableViewCourses.refresh();
 
@@ -365,9 +411,6 @@ public class OpenController {
 
 		// Create list of courses in list view in tab Teacher
 		listViewCoursesInTabTeacher.setItems(courseRegister.getListOfCourses());
-		
-		
-
 
 		// Select teacher in Table view and get information in text fields (and in
 		// textArea)
@@ -382,10 +425,17 @@ public class OpenController {
 				String teacherSalaryAsString = String.valueOf(teacherSalaryAsDouble);
 				textFieldTeacherHourlySalary.setText(teacherSalaryAsString);
 
+				// Adding hashmap to observable list in order to display in List view
+				final ObservableList<Course> newObservableList = FXCollections.observableArrayList();
+				newObservableList.addAll(selectedTeacher.getTeachingCourse().keySet());
+				listViewTeachingCourses.setItems(newObservableList);
+
 				textAreaInformationAboutTeacher.appendText("Name: " + selectedTeacher.getName() + "\nID: "
 						+ selectedTeacher.getEmployeeID() + "\n\nWorks in:\t" + selectedTeacher.getDepartment()
 						+ "\nTeaches:\t" + String.valueOf(selectedTeacher.getTeachingCourse())
 						+ "\n_______________________________\n");
+
+				textAreaInformationAboutTeacher.setVisible(true);
 
 				// setText(selectedTeacher.getName() + "\nWorks in: " +
 				// selectedTeacher.getDepartment() + "\nTeaches:" + selectedTeacher);
@@ -393,7 +443,6 @@ public class OpenController {
 				// comboBoxTeacherTitle.setItems(selectedTeacher.getTitle());
 			}
 		});
-
 
 		// -----------------------------Tab Department-----------------------------
 
