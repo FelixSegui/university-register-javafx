@@ -208,61 +208,18 @@ public class OpenController {
 	private void buttonAssignTeacherToCourse_CLick(ActionEvent actionEvent) {
 
 		Teacher teacherAtCourse = listViewTeachersInTabCourse.getSelectionModel().getSelectedItem();
-		
-		
-		
-		
-		
 		if (teacherAtCourse != null) {
 
-				Course tmpCourse = tableViewCourses.getSelectionModel().getSelectedItem();
-				teacherAtCourse.addTeachingCourse(tmpCourse);
-				tmpCourse.getTeachersAtCourse().add(teacherAtCourse);
-				
-				
-				
-			/*	
-				addAccount(newAccount);
-				newAccount.setPerson(selectedPerson);
-				bankAccountdata.add(newAccount);
-			}
-		} else {
-			Alert alert = new Alert(Alert.AlertType.INFORMATION);
-			alert.setContentText("No account selected");
-			alert.showAndWait();
-		}
-		tableViewBankAccount.refresh();
-		
-		
-		
-		
-		*/
-		
-		
-		
-		
-		
- 
-		
-//		Course teacherAtCourse = tableViewCourses.getSelectionModel().getSelectedItem();
-		
-//		teacherAtCourse.setTeachersAtCourse(teachersAtCourse.getTeachersAtCourse());
-		
-		
-	
-	//	teacherAtCourse.addTeachingCourse(tableViewCourses.getSelectionModel().getSelectedItem());
-		
-		
-		// textAreaInformationAboutTeacher.appendText(courseTaughtByTeacher.getTeachersAtCourse()
-		// + courseTaughtByTeacher.getName());
+			Course tmpCourse = tableViewCourses.getSelectionModel().getSelectedItem();
+			teacherAtCourse.addTeachingCourse(tmpCourse);
+			tmpCourse.getTeachersAtCourse().add(teacherAtCourse);
 
-		listViewTeachersInTabCourse.refresh();
-		listViewTeachersAtCourse.refresh();
 
-		
+			listViewTeachersInTabCourse.refresh();
+			listViewTeachersAtCourse.refresh();
 
 		}
-		
+
 	}
 
 	// --------------------------Tab Teacher(Buttons)-------------------------
@@ -280,8 +237,7 @@ public class OpenController {
 		Teacher newTeacher = new Teacher(teacherName, teacherEmployeeID, teacherAddress, teacherTitle, hourlySalary,
 				departments);
 		teacherRegister.getListOfTeachers().add(newTeacher);
-	
-		
+
 		listViewTeachersInTabCourse.refresh();
 		listViewTeachersAtCourse.refresh();
 		tableViewTeachers.refresh();
@@ -314,8 +270,7 @@ public class OpenController {
 	private void buttonRemoveTeacher_Click(ActionEvent actionEvent) {
 		Teacher teacherToRemove = tableViewTeachers.getSelectionModel().getSelectedItem();
 		teacherRegister.removeTeacher(teacherToRemove);
-	
-		
+
 		tableViewTeachers.refresh();
 		listViewTeachersInTabCourse.refresh();
 		listViewTeachersAtCourse.refresh();
@@ -448,7 +403,6 @@ public class OpenController {
 						+ selectedCourse.getCourseCode() + "\n\nResponsible teacher:\t"
 						+ selectedCourse.getResponsibleTeacher() + "\nCourse teachers:\t"
 						+ String.valueOf(selectedCourse.getTeachersAtCourse()) + "\n_______________________________\n");
-			
 
 				tableViewCourses.refresh();
 
@@ -479,16 +433,19 @@ public class OpenController {
 				String teacherSalaryAsString = String.valueOf(teacherSalaryAsDouble);
 				textFieldTeacherHourlySalary.setText(teacherSalaryAsString);
 
-			/*	// Adding hashmap to observable list in order to display in List view
-				final ObservableList<Course> newObservableList = FXCollections.observableArrayList();
-				newObservableList.addAll(selectedTeacher.getTeachingCourse().keySet());
-				listViewTeachingCourses.setItems(newObservableList);
-
-				textAreaInformationAboutTeacher.appendText("Name: " + selectedTeacher.getName() + "\nID: "
-						+ selectedTeacher.getEmployeeID() + "\n\nWorks in:\t" + selectedTeacher.getDepartment()
-						+ "\nTeaches:\t" + String.valueOf(selectedTeacher.getTeachingCourse())
-						+ "\n_______________________________\n");
-*/
+				/*
+				 * // Adding hashmap to observable list in order to display in List view final
+				 * ObservableList<Course> newObservableList =
+				 * FXCollections.observableArrayList();
+				 * newObservableList.addAll(selectedTeacher.getTeachingCourse().keySet());
+				 * listViewTeachingCourses.setItems(newObservableList);
+				 * 
+				 * textAreaInformationAboutTeacher.appendText("Name: " +
+				 * selectedTeacher.getName() + "\nID: " + selectedTeacher.getEmployeeID() +
+				 * "\n\nWorks in:\t" + selectedTeacher.getDepartment() + "\nTeaches:\t" +
+				 * String.valueOf(selectedTeacher.getTeachingCourse()) +
+				 * "\n_______________________________\n");
+				 */
 
 				// setText(selectedTeacher.getName() + "\nWorks in: " +
 				// selectedTeacher.getDepartment() + "\nTeaches:" + selectedTeacher);
