@@ -149,19 +149,19 @@
                         <Button fx:id="buttonAddCourse" layoutX="172.0" layoutY="552.0" mnemonicParsing="false" onAction="#buttonAddCourse_Click" text="Create" />
                         <Button fx:id="buttonRemoveCourse" layoutX="23.0" layoutY="342.0" mnemonicParsing="false" onAction="#buttonRemoveCourse_Click" text="Remove" />
                         <Button fx:id="buttonUpdateCourse" layoutX="247.0" layoutY="552.0" mnemonicParsing="false" onAction="#buttonUpdateCourse_Click" text="Update" />
-                        <ListView fx:id="listViewTeachersAtCourse" layoutX="344.0" layoutY="378.0" prefHeight="158.0" prefWidth="177.0" />
-                        <ListView fx:id="listViewTeachersInTabCourse" layoutX="615.0" layoutY="378.0" prefHeight="160.0" prefWidth="184.0" />
-                        <Label layoutX="615.0" layoutY="348.0" text="Assign teacher to course">
+                        <ListView fx:id="listViewTeachersAtCourse" layoutX="24.0" layoutY="374.0" prefHeight="158.0" prefWidth="177.0" />
+                        <ListView fx:id="listViewTeachersInTabCourse" layoutX="295.0" layoutY="374.0" prefHeight="160.0" prefWidth="184.0" />
+                        <Label fx:id="labelAssignTeacherToCourse" layoutX="295.0" layoutY="344.0" text="Assign teacher to course">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <Label layoutX="346.0" layoutY="349.0" text="Teachers at course">
+                        <Label fx:id="labelTeachersAtCourse" layoutX="26.0" layoutY="345.0" text="Teachers at course">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <Button layoutX="534.0" layoutY="424.0" mnemonicParsing="false" onAction="#buttonAssignTeacherToCourse_CLick" text="&lt;- Assign" />
+                        <Button fx:id="buttonAssignTeacherToCourse" layoutX="214.0" layoutY="420.0" mnemonicParsing="false" onAction="#buttonAssignTeacherToCourse_CLick" text="&lt;- Assign" />
                         <ComboBox fx:id="comboBoxOptionsManageCourse" layoutX="22.0" layoutY="13.0" prefHeight="26.0" prefWidth="193.0" promptText="What would you like to do?" />
                         <TextArea fx:id="textAreaOptionGuide" layoutX="21.0" layoutY="52.0" prefHeight="84.0" prefWidth="532.0" />
                      </children>
