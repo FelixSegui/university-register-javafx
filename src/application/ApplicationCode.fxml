@@ -11,6 +11,8 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
@@ -22,7 +24,25 @@
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <Label layoutX="236.0" layoutY="178.0" text="welcome!" />
+                        <Label layoutX="24.0" layoutY="74.0" prefHeight="80.0" prefWidth="663.0" text="Welcome to">
+                           <font>
+                              <Font name="Copperplate" size="54.0" />
+                           </font></Label>
+                        <Label layoutX="102.0" layoutY="306.0">
+                           <font>
+                              <Font name="Copperplate" size="34.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="24.0" layoutY="138.0" prefHeight="80.0" prefWidth="678.0" text="CONTOSO UNIVERSITY">
+                           <font>
+                              <Font name="Copperplate" size="57.0" />
+                           </font>
+                        </Label>
+                        <ImageView fitHeight="267.0" fitWidth="324.0" layoutX="447.0" layoutY="239.0">
+                           <image>
+                              <Image url="@../../../../Documents/contoso2.png" />
+                           </image>
+                        </ImageView>
                      </children>
                   </AnchorPane>
               </content>
@@ -62,6 +82,11 @@
                            </font>
                         </Label>
                         <ListView fx:id="listViewInfomrationAboutDepartment" layoutX="358.0" layoutY="66.0" prefHeight="200.0" prefWidth="200.0" />
+                        <ImageView fitHeight="161.0" fitWidth="200.0" layoutX="611.0" layoutY="384.0">
+                           <image>
+                              <Image url="@../../../../Documents/contoso2.png" />
+                           </image>
+                        </ImageView>
                      </children></AnchorPane>
               </content>
             </Tab>
@@ -124,6 +149,11 @@
                         <AmbientLight color="CHARTREUSE" layoutX="225.0" layoutY="274.0" lightOn="true" />
                         <Label fx:id="labelEmployeeID" layoutX="106.0" layoutY="244.0" text="Employee ID" />
                         <Button layoutX="202.0" layoutY="239.0" mnemonicParsing="false" onAction="#buttonGenerateEmployeeID_Click" text="Generate" />
+                        <ImageView fitHeight="161.0" fitWidth="200.0" layoutX="611.0" layoutY="384.0">
+                           <image>
+                              <Image url="@../../../../Documents/contoso2.png" />
+                           </image>
+                        </ImageView>
                      </children></AnchorPane>
             </content>
           </Tab>
@@ -176,6 +206,11 @@
                         <TextArea fx:id="textAreaOptionGuide" layoutX="21.0" layoutY="52.0" prefHeight="84.0" prefWidth="532.0" />
                         <Label layoutX="624.0" layoutY="128.0" text="Course code:" />
                         <Button layoutX="624.0" layoutY="158.0" mnemonicParsing="false" text="Generate" />
+                        <ImageView fitHeight="161.0" fitWidth="200.0" layoutX="611.0" layoutY="384.0">
+                           <image>
+                              <Image url="@../../../../Documents/contoso2.png" />
+                           </image>
+                        </ImageView>
                      </children>
                   </AnchorPane>
             </content>
@@ -200,6 +235,11 @@
                         <Button layoutX="31.0" layoutY="251.0" mnemonicParsing="false" text="Add" />
                         <Button layoutX="85.0" layoutY="251.0" mnemonicParsing="false" text="Remove" />
                         <TextField fx:id="textFieldManageTeachingHours" layoutX="31.0" layoutY="210.0" />
+                        <ImageView fitHeight="161.0" fitWidth="200.0" layoutX="611.0" layoutY="384.0">
+                           <image>
+                              <Image url="@../../../../Documents/contoso2.png" />
+                           </image>
+                        </ImageView>
                      </children>
                   </AnchorPane>
               </content>
