@@ -201,6 +201,21 @@ public class OpenController {
 	 */
 	@FXML
 	private ListView<Teacher> listViewInfomrationAboutDepartment;
+	
+	// ----------------"Manage teaching hours" in Scene Builder-------------------
+	
+	@FXML
+	private ComboBox<Teacher> comboBoxTeacherManageTeachingHours;
+	
+	@FXML
+	private ComboBox<Course> comboBoxCourseManageTeachingHours;
+	
+	@FXML
+	private TextArea textAreaManageTeachingHours;
+	
+	@FXML
+	private TextField textFieldManageTeachingHours;
+	
 
 	// ----------------------------Tab Course(buttons)----------------------------
 
@@ -660,6 +675,8 @@ public class OpenController {
 				String teacherSalaryAsString = String.valueOf(teacherSalaryAsDouble);
 
 				textFieldTeacherHourlySalary.setText(teacherSalaryAsString);
+				comboBoxTeacherTitle.setValue(selectedTeacher.getTitle());
+				comboBoxTeacherDepartment.setValue(selectedTeacher.getDepartment());
 
 				// comboBoxTeacherDepartment.setSelectionModel(selectedTeacher.getDepartment());
 
@@ -714,14 +731,34 @@ public class OpenController {
 						String departmentBudgetAsString = String.valueOf(departmentBudgetAsDouble);
 						textFieldDepartmentBudget.setText(departmentBudgetAsString);
 
-						// listViewInfomrationAboutDepartment.setItems(selectedDepartment);
-
 						// setText(newSelection.getName() + "\n\nTeachers:" +
 						// newSelection.getEmployedTeachers().toString());
 
 					}
 				});
-
+		
+		//--------------------- Tab Manage teaching hours-------------------
+		
+		// List of teachers in ComboBox in tab manage teaching hours
+			comboBoxTeacherManageTeachingHours.setItems(teacherRegister.getListOfTeachers());
+			comboBoxCourseManageTeachingHours.setItems(courseRegister.getListOfCourses());
+			
+			if (comboBoxTeacherManageTeachingHours.getSelectionModel().selectedItemProperty() == null) {
+				textAreaManageTeachingHours.setText("You have selected a teacher, please selec a course too.");
+			}
+			if (comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty() == null) {
+				textAreaManageTeachingHours.setText("You have selected a course, please selec a course too.");
+			} else {
+			comboBoxTeacherManageTeachingHours.getSelectionModel().selectedItemProperty().addListener((obs, oldTeacher, newTeacher) -> {
+				if (newTeacher != null) {
+				textAreaManageTeachingHours.setText("You have selected teacher " + newTeacher.getName());
+			comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty().addListener((options, oldCourse, newCourse) -> {
+				if (newCourse != null) {
+				textAreaManageTeachingHours.setText("You have selected course " + newCourse.getName());
+				}
+			});
+			}
+			});
+		}
 	}
-
 }
