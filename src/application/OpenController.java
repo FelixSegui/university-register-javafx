@@ -152,9 +152,6 @@ public class OpenController {
 	private TextField textFieldTeacherName;
 
 	@FXML
-	private TextField textFieldTeacherEmployeeID;
-
-	@FXML
 	private TextField textFieldTeacherAddress;
 
 	@FXML
@@ -174,6 +171,9 @@ public class OpenController {
 
 	@FXML
 	private ComboBox<Department> comboBoxTeacherDepartment;
+	
+	@FXML
+	private Label labelEmployeeID;
 
 	// ----------------"Manage Departments tab" in Scene Builder-----------------
 	@FXML
@@ -297,7 +297,7 @@ public class OpenController {
 	@FXML
 	private void buttonAddTeacher_Click(ActionEvent actionEvent) {
 		String teacherName = textFieldTeacherName.getText();
-		String teacherEmployeeID = textFieldTeacherEmployeeID.getText();
+		String teacherEmployeeID = labelEmployeeID.getText();
 		String teacherAddress = textFieldTeacherAddress.getText();
 		String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
 		String hourlySalaryAsString = textFieldTeacherHourlySalary.getText();
@@ -312,12 +312,37 @@ public class OpenController {
 		listViewTeachersAtCourse.refresh();
 		tableViewTeachers.refresh();
 	}
+	
+	//Generate employee ID button 
+	@FXML
+	private void buttonGenerateEmployeeID_Click(ActionEvent actionEvent) {
+		//Kanske får flytta detta till teacherregister
+		
+		String teacherName = textFieldTeacherName.getText();
+		
+		String[] splitNames = teacherName.split("\\ ", 2);
+		
+		String part1 = splitNames[0];
+		String part2 = splitNames[1];
+		
+		part1 = part1.substring(0,2).toLowerCase();
+		part2 = part2.substring(0,2).toLowerCase();
+			
+		int min = 1000;
+		int max = 9999;
+		
+		int x = (int) (Math.random() *((max-min) + 1) + min);
+		String teacherEmployeeID = part1 + x + part2;
+
+		labelEmployeeID.setText(teacherEmployeeID);
+		
+	}
 
 	// Update Teacher button
 	@FXML
 	private void buttonUpdateTeacher_Click(ActionEvent actionEvent) {
 		String teacherName = textFieldTeacherName.getText();
-		String teacherEmployeeID = textFieldTeacherEmployeeID.getText();
+		String teacherEmployeeID = labelEmployeeID.getText();
 		String teacherAddress = textFieldTeacherAddress.getText();
 		String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
 		Department teacherDepartment = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
@@ -497,7 +522,7 @@ public class OpenController {
 					if (newSelection == "Create new course") {
 
 						textAreaOptionGuide.setText(
-								"Ecellent choice!\nPlease enter course information in boxes below. All boxes should be filled.\nProceed by clicking add.");
+								"Excellent choice!\nPlease enter course information in boxes below. All boxes should be filled.\nProceed by clicking add.");
 
 						buttonAddCourse.setVisible(true);
 						buttonUpdateCourse.setVisible(false);
@@ -660,6 +685,7 @@ public class OpenController {
 
 		// Create list of courses in list view in tab Teacher
 		listViewCoursesInTabTeacher.setItems(courseRegister.getListOfCourses());
+	
 
 		// Select teacher in Table view and get information in text fields (and in
 		// textArea)
@@ -667,7 +693,7 @@ public class OpenController {
 			if (newSelection != null) {
 				Teacher selectedTeacher = tableViewTeachers.getSelectionModel().getSelectedItem();
 
-				textFieldTeacherEmployeeID.setText(selectedTeacher.getEmployeeID());
+				labelEmployeeID.setText(selectedTeacher.getEmployeeID());
 				textFieldTeacherName.setText(selectedTeacher.getName());
 				textFieldTeacherAddress.setText(selectedTeacher.getAddress());
 

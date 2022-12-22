@@ -36,9 +36,9 @@ public class Main extends Application {
 			Department d3 = new Department("Mathematical Department", "Skolgatan 54", 80000);
 
 			// Test Data teacher register
-			Teacher t1 = new Teacher("Felix", "Fe1232Se", "Ullis 12a", "Asssistant professor", 100, d1);		
-			Teacher t2 = new Teacher("Rosa", "Rosa6142De", "VGs 12", "Professor", 160, d2);
-			Teacher t3 = new Teacher("Markus", "Ma8374Mo", "Finagatan 232", "Professor", 180, d3);
+			Teacher t1 = new Teacher("Felix Segui", "fe1232se", "Ullis 12a", "Assistant Professor", 100, d1);		
+			Teacher t2 = new Teacher("Rosa Delgadillo", "ro6142de", "VGs 12", "Professor", 160, d2);
+			Teacher t3 = new Teacher("Markus Mogard", "ma8374mo", "Finagatan 232", "Professor", 180, d3);
 
 			// Test Data CourseRegister
 			Course c1 = new Course("SYSA21", "Modellering", 7.5, "First Cycle", t1);

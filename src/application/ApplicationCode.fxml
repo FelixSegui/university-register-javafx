@@ -84,9 +84,8 @@
                         </TableView>
                         <ComboBox fx:id="comboBoxTeacherTitle" layoutX="100.0" layoutY="345.0" prefHeight="26.0" prefWidth="85.0" />
                         <TextField fx:id="textFieldTeacherAddress" layoutX="100.0" layoutY="274.0" prefHeight="26.0" prefWidth="85.0" />
-                        <TextField fx:id="textFieldTeacherEmployeeID" layoutX="100.0" layoutY="239.0" prefHeight="26.0" prefWidth="85.0" />
                         <TextField fx:id="textFieldTeacherName" layoutX="100.0" layoutY="205.0" prefHeight="26.0" prefWidth="86.0" />
-                        <Label layoutX="21.0" layoutY="208.0" text="Name" />
+                        <Label layoutX="21.0" layoutY="208.0" text="Full name" />
                         <Label layoutX="21.0" layoutY="243.0" text=" ID" />
                         <Label layoutX="20.0" layoutY="278.0" text="Address" />
                         <Label layoutX="19.0" layoutY="313.0" text="Hourly salary" />
@@ -98,8 +97,8 @@
                         <Button layoutX="50.0" layoutY="472.0" mnemonicParsing="false" onAction="#buttonRemoveTeacher_Click" text="Remove" />
                         <ComboBox fx:id="comboBoxTeacherDepartment" layoutX="101.0" layoutY="382.0" prefHeight="26.0" prefWidth="84.0" />
                         <Label layoutX="22.0" layoutY="386.0" text="Department" />
-                        <TextArea fx:id="textAreaInformationAboutTeacher" layoutX="466.0" layoutY="242.0" prefHeight="122.0" prefWidth="120.0" />
-                        <Label layoutX="234.0" layoutY="215.0" text="Teaching courses">
+                        <TextArea fx:id="textAreaInformationAboutTeacher" layoutX="564.0" layoutY="237.0" prefHeight="122.0" prefWidth="120.0" />
+                        <Label layoutX="332.0" layoutY="210.0" text="Teaching courses">
                            <font>
                               <Font size="16.0" />
                            </font>
@@ -116,13 +115,15 @@
                            </font>
                         </Label>
                         <Button layoutX="375.0" layoutY="464.0" mnemonicParsing="false" onAction="#buttonAssignCourseToTeacher_Click" prefHeight="43.0" prefWidth="56.0" text="Assign -&gt;" textAlignment="CENTER" wrapText="true" />
-                        <ListView fx:id="listViewTeachingCourses" layoutX="232.0" layoutY="242.0" prefHeight="117.0" prefWidth="136.0" />
-                        <Label layoutX="466.0" layoutY="215.0" text="Teacher information">
+                        <ListView fx:id="listViewTeachingCourses" layoutX="330.0" layoutY="237.0" prefHeight="117.0" prefWidth="136.0" />
+                        <Label layoutX="564.0" layoutY="210.0" text="Teacher information">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
                         <AmbientLight color="CHARTREUSE" layoutX="225.0" layoutY="274.0" lightOn="true" />
+                        <Label fx:id="labelEmployeeID" layoutX="106.0" layoutY="244.0" text="Employee ID" />
+                        <Button layoutX="202.0" layoutY="239.0" mnemonicParsing="false" onAction="#buttonGenerateEmployeeID_Click" text="Generate" />
                      </children></AnchorPane>
             </content>
           </Tab>
@@ -170,9 +171,11 @@
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <Button fx:id="buttonAssignTeacherToCourse" layoutX="214.0" layoutY="420.0" mnemonicParsing="false" onAction="#buttonAssignTeacherToCourse_CLick" text="&lt;- Assign" />
+                        <Button fx:id="buttonAssignTeacherToCourse" layoutX="214.0" layoutY="420.0" mnemonicParsing="false" onAction="#buttonAssignTeacherToCourse_CLick" text="← Assign" />
                         <ComboBox fx:id="comboBoxOptionsManageCourse" layoutX="22.0" layoutY="13.0" prefHeight="26.0" prefWidth="193.0" promptText="What would you like to do?" />
                         <TextArea fx:id="textAreaOptionGuide" layoutX="21.0" layoutY="52.0" prefHeight="84.0" prefWidth="532.0" />
+                        <Label layoutX="624.0" layoutY="128.0" text="Course code:" />
+                        <Button layoutX="624.0" layoutY="158.0" mnemonicParsing="false" text="Generate" />
                      </children>
                   </AnchorPane>
             </content>
