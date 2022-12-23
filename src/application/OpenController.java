@@ -91,7 +91,7 @@ public class OpenController {
 
 	// Namn
 	@FXML
-	private TextArea textAreaOptionGuide;
+	private TextArea textAreaCourseOptionGuide;
 
 	@FXML
 	private Button buttonAddCourse;
@@ -161,6 +161,9 @@ public class OpenController {
 	private TextArea textAreaInformationAboutTeacher;
 
 	@FXML
+	private TextArea textAreaTeacherOptionGuide;
+
+	@FXML
 	private ListView<Course> listViewCoursesInTabTeacher;
 
 	@FXML
@@ -171,9 +174,39 @@ public class OpenController {
 
 	@FXML
 	private ComboBox<Department> comboBoxTeacherDepartment;
-	
+
+	@FXML
+	private ComboBox<String> comboBoxOptionsManageTeacher;
+
 	@FXML
 	private Label labelEmployeeID;
+
+	@FXML
+	private Label labelTeacherFullName;
+
+	@FXML
+	private Label labelTeacherAddress;
+
+	@FXML
+	private Label labelTeacherHourlySalary;
+
+	@FXML
+	private Label labelTeacherTitle;
+
+	@FXML
+	private Label labelTeacherDepartment;
+
+	@FXML
+	private Label labelTeachers;
+
+	@FXML
+	private Button buttonAddTeacher;
+
+	@FXML
+	private Button buttonUpdateTeacher;
+
+	@FXML
+	private Button buttonRemoveTeacher;
 
 	// ----------------"Manage Departments tab" in Scene Builder-----------------
 	@FXML
@@ -201,21 +234,20 @@ public class OpenController {
 	 */
 	@FXML
 	private ListView<Teacher> listViewInfomrationAboutDepartment;
-	
+
 	// ----------------"Manage teaching hours" in Scene Builder-------------------
-	
+
 	@FXML
 	private ComboBox<Teacher> comboBoxTeacherManageTeachingHours;
-	
+
 	@FXML
 	private ComboBox<Course> comboBoxCourseManageTeachingHours;
-	
+
 	@FXML
 	private TextArea textAreaManageTeachingHours;
-	
+
 	@FXML
 	private TextField textFieldManageTeachingHours;
-	
 
 	// ----------------------------Tab Course(buttons)----------------------------
 
@@ -312,30 +344,30 @@ public class OpenController {
 		listViewTeachersAtCourse.refresh();
 		tableViewTeachers.refresh();
 	}
-	
-	//Generate employee ID button 
+
+	// Generate employee ID button
 	@FXML
 	private void buttonGenerateEmployeeID_Click(ActionEvent actionEvent) {
-		//Kanske får flytta detta till teacherregister
-		
+		// Kanske får flytta detta till teacherregister
+
 		String teacherName = textFieldTeacherName.getText();
-		
+
 		String[] splitNames = teacherName.split("\\ ", 2);
-		
+
 		String part1 = splitNames[0];
 		String part2 = splitNames[1];
-		
-		part1 = part1.substring(0,2).toLowerCase();
-		part2 = part2.substring(0,2).toLowerCase();
-			
+
+		part1 = part1.substring(0, 2).toLowerCase();
+		part2 = part2.substring(0, 2).toLowerCase();
+
 		int min = 1000;
 		int max = 9999;
-		
-		int x = (int) (Math.random() *((max-min) + 1) + min);
+
+		int x = (int) (Math.random() * ((max - min) + 1) + min);
 		String teacherEmployeeID = part1 + x + part2;
 
 		labelEmployeeID.setText(teacherEmployeeID);
-		
+
 	}
 
 	// Update Teacher button
@@ -448,6 +480,7 @@ public class OpenController {
 
 	public void initializeApa() {
 
+		// Set information in tab course invisible when no option is chosen.
 		buttonAddCourse.setVisible(false);
 		buttonUpdateCourse.setVisible(false);
 		buttonRemoveCourse.setVisible(false);
@@ -467,6 +500,24 @@ public class OpenController {
 		listViewTeachersInTabCourse.setVisible(false);
 		listViewTeachersAtCourse.setVisible(false);
 		listViewTeachersAtCourse.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+
+		// Set information in tab teacher invisible when no option is chosen.
+		comboBoxTeacherTitle.setVisible(false);
+		comboBoxTeacherDepartment.setVisible(false);
+		labelTeacherFullName.setVisible(false);;
+		labelTeacherAddress.setVisible(false);
+		labelTeacherHourlySalary.setVisible(false);
+		labelTeacherTitle.setVisible(false);
+		labelTeacherDepartment.setVisible(false);
+		labelTeachers.setVisible(false);
+		buttonAddTeacher.setVisible(false);
+		buttonUpdateTeacher.setVisible(false);
+		buttonRemoveTeacher.setVisible(false);
+		textFieldTeacherName.setVisible(false);
+		textFieldTeacherAddress.setVisible(false);
+		textFieldTeacherHourlySalary.setVisible(false);
+
+		// Set information in tab department invisible when no option is chosen.
 
 		// Courses table view
 		columnCourseName.setCellValueFactory(new PropertyValueFactory<Course, String>("name"));
@@ -504,9 +555,6 @@ public class OpenController {
 		comboBoxCourseLevel.getItems().addAll("First Cycle", "Second Cycle", "Third Cycle");
 
 		// Create list of options to execute in tab Course
-
-//		ArrayList<String> optionsManageCourse = new ArrayList<String>();
-//		optionsManageCourse.add("Create new course" + "Update existing course" + "Remove course");		
 		comboBoxOptionsManageCourse.getItems().addAll("Create new course", "Update existing course", "Remove course",
 				"Display teachers at a course", "Assign teacher to course");
 
@@ -521,7 +569,7 @@ public class OpenController {
 				.addListener((obs, oldSelection, newSelection) -> {
 					if (newSelection == "Create new course") {
 
-						textAreaOptionGuide.setText(
+						textAreaCourseOptionGuide.setText(
 								"Excellent choice!\nPlease enter course information in boxes below. All boxes should be filled.\nProceed by clicking add.");
 
 						buttonAddCourse.setVisible(true);
@@ -538,19 +586,19 @@ public class OpenController {
 						textFieldCourseCode.setVisible(true);
 						textFieldCourseCredits.setVisible(true);
 
-						buttonAssignTeacherToCourse.setVisible(false);						
+						buttonAssignTeacherToCourse.setVisible(false);
 						labelAssignTeacherToCourse.setVisible(false);
 						labelTeachersAtCourse.setVisible(false);
 						listViewTeachersInTabCourse.setVisible(false);
 						listViewTeachersAtCourse.setVisible(false);
-						
+
 						textFieldCourseName.clear();
 						textFieldCourseCode.clear();
 						textFieldCourseCredits.clear();
 
 					} else if (newSelection == "Update existing course") {
 
-						textAreaOptionGuide.setText(
+						textAreaCourseOptionGuide.setText(
 								"Okay, I can help you with that.\nMake your changes in boxes below, I will help you by filling the boxes with previouse information.\nProceed by clicking Update.");
 
 						buttonAddCourse.setVisible(false);
@@ -566,8 +614,8 @@ public class OpenController {
 						textFieldCourseName.setVisible(true);
 						textFieldCourseCode.setVisible(true);
 						textFieldCourseCredits.setVisible(true);
-											
-						buttonAssignTeacherToCourse.setVisible(false);						
+
+						buttonAssignTeacherToCourse.setVisible(false);
 						labelAssignTeacherToCourse.setVisible(false);
 						labelTeachersAtCourse.setVisible(false);
 						listViewTeachersInTabCourse.setVisible(false);
@@ -577,8 +625,8 @@ public class OpenController {
 
 				else if (newSelection == "Remove course") {
 
-						textAreaOptionGuide.setText(
-								"I am sorry to hear that you want to delete a course.\nPlease choose the course you would like to remove from table above.\nProceed by clicking Remove.");
+						textAreaCourseOptionGuide.setText(
+								"I am sorry to hear that you want to delete a course.\nPlease select the course that you would like to remove from table below.\nProceed by clicking Remove.");
 
 						buttonAddCourse.setVisible(false);
 						buttonUpdateCourse.setVisible(false);
@@ -593,20 +641,20 @@ public class OpenController {
 						textFieldCourseName.setVisible(false);
 						textFieldCourseCode.setVisible(false);
 						textFieldCourseCredits.setVisible(false);
-						
-						buttonAssignTeacherToCourse.setVisible(false);						
+
+						buttonAssignTeacherToCourse.setVisible(false);
 						labelAssignTeacherToCourse.setVisible(false);
 						labelTeachersAtCourse.setVisible(false);
 						listViewTeachersInTabCourse.setVisible(false);
 						listViewTeachersAtCourse.setVisible(false);
 
 					} else if (newSelection == "Display teachers at a course") {
-						textAreaOptionGuide.setText(
+						textAreaCourseOptionGuide.setText(
 								"Of course!\nSelect a course in table\nteachers at the selected course will be visable in list 'Teachers at course'");
 
 						listViewTeachersAtCourse.setVisible(true);
 						labelTeachersAtCourse.setVisible(true);
-						
+
 						buttonAddCourse.setVisible(false);
 						buttonUpdateCourse.setVisible(false);
 						buttonRemoveCourse.setVisible(false);
@@ -632,7 +680,7 @@ public class OpenController {
 						buttonAssignTeacherToCourse.setVisible(true);
 						listViewTeachersInTabCourse.setVisible(true);
 						listViewTeachersAtCourse.setVisible(true);
-						
+
 						buttonAddCourse.setVisible(false);
 						buttonUpdateCourse.setVisible(false);
 						buttonRemoveCourse.setVisible(false);
@@ -646,14 +694,13 @@ public class OpenController {
 						textFieldCourseName.setVisible(false);
 						textFieldCourseCode.setVisible(false);
 						textFieldCourseCredits.setVisible(false);
-						
-						
+
 					}
 
 				});
 
 		// Select Course in Table view and get information in text fields (and in
-		// textArea, and in text field)
+		// listView)
 		tableViewCourses.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
 			if (newSelection != null) {
 				Course selectedCourse = tableViewCourses.getSelectionModel().getSelectedItem();
@@ -664,11 +711,6 @@ public class OpenController {
 				textFieldCourseCredits.setText(courseCreditsAsString);
 
 				listViewTeachersAtCourse.setItems(selectedCourse.getTeachersAtCourse());
-
-//				textAreaInformationAboutCourse.appendText("Name: " + selectedCourse.getName() + "\nCourse code: "
-//						+ selectedCourse.getCourseCode() + "\n\nResponsible teacher:\t"
-//						+ selectedCourse.getResponsibleTeacher() + "\nCourse teachers:\t"
-//						+ String.valueOf(selectedCourse.getTeachersAtCourse()) + "\n_______________________________\n");
 
 				tableViewCourses.refresh();
 
@@ -685,7 +727,88 @@ public class OpenController {
 
 		// Create list of courses in list view in tab Teacher
 		listViewCoursesInTabTeacher.setItems(courseRegister.getListOfCourses());
-	
+
+		// Create list of options to execute in tab Course
+		comboBoxOptionsManageTeacher.getItems().addAll("Create new teacher", "Update existing teacher",
+				"Remove teacher");
+
+		// select option in combobox and make visable/invisable items
+		comboBoxOptionsManageTeacher.getSelectionModel().selectedItemProperty()
+				.addListener((obs, oldSelection, newSelection) -> {
+					if (newSelection == "Create new teacher") {
+
+						textAreaTeacherOptionGuide.setText(
+								"Excellent choice!\nPlease enter teacher information in boxes below. All boxes should be filled.\nProceed by clicking create.");
+
+						comboBoxTeacherTitle.setVisible(true);
+						comboBoxTeacherDepartment.setVisible(true);
+						labelTeacherFullName.setVisible(true);
+						labelTeacherAddress.setVisible(true);
+						labelTeacherHourlySalary.setVisible(true);
+						labelTeacherTitle.setVisible(true);
+						labelTeacherDepartment.setVisible(true);
+						labelTeachers.setVisible(true);
+						buttonAddTeacher.setVisible(true);
+						textFieldTeacherName.setVisible(true);
+						textFieldTeacherAddress.setVisible(true);
+						textFieldTeacherHourlySalary.setVisible(true);
+
+						buttonUpdateTeacher.setVisible(false);
+						buttonRemoveTeacher.setVisible(false);						
+
+						textFieldTeacherName.clear();
+						textFieldTeacherAddress.clear();
+						textFieldTeacherHourlySalary.clear();
+
+					} else if (newSelection == "Update existing teacher") {
+						textAreaTeacherOptionGuide.setText(
+								"Okay, I can help you with that.\nChoose a teacher in table and make your changes in boxes below, I will help you by filling the boxes with previouse information.\nProceed by clicking Update.");
+
+						comboBoxTeacherTitle.setVisible(true);
+						comboBoxTeacherDepartment.setVisible(true);
+						labelTeacherFullName.setVisible(true);
+						labelTeacherAddress.setVisible(true);
+						labelTeacherHourlySalary.setVisible(true);
+						labelTeacherTitle.setVisible(true);
+						labelTeacherDepartment.setVisible(true);
+						labelTeachers.setVisible(true);
+						textFieldTeacherName.setVisible(true);
+						textFieldTeacherAddress.setVisible(true);
+						textFieldTeacherHourlySalary.setVisible(true);
+						buttonUpdateTeacher.setVisible(true);
+
+						buttonRemoveTeacher.setVisible(false);
+						buttonAddTeacher.setVisible(false);
+
+					} else if (newSelection == "Remove teacher") {
+						
+						textAreaTeacherOptionGuide.setText(
+								"I am sorry to hear that you want to delete a teacher.\nPlease select the teacher that you would like to delete from table below.\nProceed by clicking Remove.");
+
+						buttonRemoveTeacher.setVisible(true);
+
+
+						comboBoxTeacherTitle.setVisible(false);
+						comboBoxTeacherDepartment.setVisible(false);
+						labelTeacherFullName.setVisible(false);
+						labelTeacherAddress.setVisible(false);
+						labelTeacherHourlySalary.setVisible(false);
+						labelTeacherTitle.setVisible(false);
+						labelTeacherDepartment.setVisible(false);
+						labelTeachers.setVisible(false);
+						textFieldTeacherName.setVisible(false);
+						textFieldTeacherAddress.setVisible(false);
+						textFieldTeacherHourlySalary.setVisible(false);
+						buttonAddTeacher.setVisible(false);
+						buttonUpdateTeacher.setVisible(false);
+
+						
+						
+						
+
+
+					}
+				});
 
 		// Select teacher in Table view and get information in text fields (and in
 		// textArea)
@@ -762,29 +885,32 @@ public class OpenController {
 
 					}
 				});
-		
-		//--------------------- Tab Manage teaching hours-------------------
-		
+
+		// --------------------- Tab Manage teaching hours-------------------
+
 		// List of teachers in ComboBox in tab manage teaching hours
-			comboBoxTeacherManageTeachingHours.setItems(teacherRegister.getListOfTeachers());
-			comboBoxCourseManageTeachingHours.setItems(courseRegister.getListOfCourses());
-			
-			if (comboBoxTeacherManageTeachingHours.getSelectionModel().selectedItemProperty() == null) {
-				textAreaManageTeachingHours.setText("You have selected a teacher, please selec a course too.");
-			}
-			if (comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty() == null) {
-				textAreaManageTeachingHours.setText("You have selected a course, please selec a course too.");
-			} else {
-			comboBoxTeacherManageTeachingHours.getSelectionModel().selectedItemProperty().addListener((obs, oldTeacher, newTeacher) -> {
-				if (newTeacher != null) {
-				textAreaManageTeachingHours.setText("You have selected teacher " + newTeacher.getName());
-			comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty().addListener((options, oldCourse, newCourse) -> {
-				if (newCourse != null) {
-				textAreaManageTeachingHours.setText("You have selected course " + newCourse.getName());
-				}
-			});
-			}
-			});
+		comboBoxTeacherManageTeachingHours.setItems(teacherRegister.getListOfTeachers());
+		comboBoxCourseManageTeachingHours.setItems(courseRegister.getListOfCourses());
+
+		if (comboBoxTeacherManageTeachingHours.getSelectionModel().selectedItemProperty() == null) {
+			textAreaManageTeachingHours.setText("You have selected a teacher, please selec a course too.");
+		}
+		if (comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty() == null) {
+			textAreaManageTeachingHours.setText("You have selected a course, please selec a course too.");
+		} else {
+			comboBoxTeacherManageTeachingHours.getSelectionModel().selectedItemProperty()
+					.addListener((obs, oldTeacher, newTeacher) -> {
+						if (newTeacher != null) {
+							textAreaManageTeachingHours.setText("You have selected teacher " + newTeacher.getName());
+							comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty()
+									.addListener((options, oldCourse, newCourse) -> {
+										if (newCourse != null) {
+											textAreaManageTeachingHours
+													.setText("You have selected course " + newCourse.getName());
+										}
+									});
+						}
+					});
 		}
 	}
 }
