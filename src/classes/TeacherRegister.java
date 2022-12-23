@@ -14,6 +14,7 @@ public class TeacherRegister {
 
 	// Methods
 
+//Add teacher with employeeID
 	public void addTeacher(Teacher teacher) {
 		listOfTeachers.add(teacher);
 	}
@@ -32,7 +33,8 @@ public class TeacherRegister {
 		return null;
 	}
 
-	public void updateTeacher(String name, String employeeID, String address, String title, Department department, double teacherHourlySalaryAsDouble) {
+	public void updateTeacher(String name, String address, String title, String employeeID, Department department,
+			double teacherHourlySalaryAsDouble) {
 
 		Teacher teacher = findTeacherByEmployeeID(employeeID);
 		teacher.setName(name);
@@ -41,21 +43,6 @@ public class TeacherRegister {
 		teacher.setDepartment(department);
 		teacher.setHourlySalary(teacherHourlySalaryAsDouble);
 
-	}
-	
-	private String generateEmployeeID() {
-		String generatedEmployeeID = " ";
-		int min = 1000;
-		int max = 9999;
-		boolean exist = true;
-		while (exist == true) {
-			int x = (int) (Math.random() * ((max - min) + 1)) + min;
-			generatedEmployeeID = "S" + x;
-			if(findTeacherByEmployeeID(generatedEmployeeID)==null) {
-				exist=false;
-			}
-		}
-		return generatedEmployeeID;
 	}
 
 }

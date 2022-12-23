@@ -158,16 +158,10 @@ public class OpenController {
 	private TextField textFieldTeacherHourlySalary;
 
 	@FXML
-	private TextArea textAreaInformationAboutTeacher;
+	private TextField textFieldEmployeeID;
 
 	@FXML
 	private TextArea textAreaTeacherOptionGuide;
-
-	@FXML
-	private ListView<Course> listViewCoursesInTabTeacher;
-
-	@FXML
-	private ListView<Course> listViewTeachingCourses;
 
 	@FXML
 	private ComboBox<String> comboBoxTeacherTitle;
@@ -177,9 +171,6 @@ public class OpenController {
 
 	@FXML
 	private ComboBox<String> comboBoxOptionsManageTeacher;
-
-	@FXML
-	private Label labelEmployeeID;
 
 	@FXML
 	private Label labelTeacherFullName;
@@ -198,6 +189,9 @@ public class OpenController {
 
 	@FXML
 	private Label labelTeachers;
+
+	@FXML
+	private Label labelTeacherIDCannotBeChanged;
 
 	@FXML
 	private Button buttonAddTeacher;
@@ -281,18 +275,7 @@ public class OpenController {
 		String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
 		Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
 
-		Course courseToUpdate = tableViewCourses.getSelectionModel().getSelectedItem();
-
-		courseToUpdate.setCourseCode(courseCode);
-		courseToUpdate.setName(courseName);
-		courseToUpdate.setCredits(courseCreditsAsDouble);
-		courseToUpdate.setLevel(courseLevel);
-		courseToUpdate.setResponsibleTeacher(responsibleTeacher);
-
-		tableViewCourses.refresh();
-
 		courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
-		// comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
 
 		tableViewCourses.refresh();
 
@@ -329,64 +312,46 @@ public class OpenController {
 	@FXML
 	private void buttonAddTeacher_Click(ActionEvent actionEvent) {
 		String teacherName = textFieldTeacherName.getText();
-		String teacherEmployeeID = labelEmployeeID.getText();
 		String teacherAddress = textFieldTeacherAddress.getText();
 		String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
 		String hourlySalaryAsString = textFieldTeacherHourlySalary.getText();
 		double hourlySalary = Double.parseDouble(hourlySalaryAsString);
 		Department departments = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
 
-		Teacher newTeacher = new Teacher(teacherName, teacherEmployeeID, teacherAddress, teacherTitle, hourlySalary,
-				departments);
+		Teacher newTeacher = new Teacher(teacherName, teacherAddress, teacherTitle, hourlySalary, departments);
 		teacherRegister.getListOfTeachers().add(newTeacher);
+
+		textFieldTeacherName.clear();
+		textFieldTeacherAddress.clear();
+		textFieldTeacherHourlySalary.clear();
+		comboBoxTeacherTitle.setValue(null);
+		comboBoxTeacherDepartment.setValue(null);
 
 		listViewTeachersInTabCourse.refresh();
 		listViewTeachersAtCourse.refresh();
 		tableViewTeachers.refresh();
-	}
+		textFieldEmployeeID.setText(newTeacher.getEmployeeID());
 
-	// Generate employee ID button
-	@FXML
-	private void buttonGenerateEmployeeID_Click(ActionEvent actionEvent) {
-		// Kanske får flytta detta till teacherregister
-
-		String teacherName = textFieldTeacherName.getText();
-
-		String[] splitNames = teacherName.split("\\ ", 2);
-
-		String part1 = splitNames[0];
-		String part2 = splitNames[1];
-
-		part1 = part1.substring(0, 2).toLowerCase();
-		part2 = part2.substring(0, 2).toLowerCase();
-
-		int min = 1000;
-		int max = 9999;
-
-		int x = (int) (Math.random() * ((max - min) + 1) + min);
-		String teacherEmployeeID = part1 + x + part2;
-
-		labelEmployeeID.setText(teacherEmployeeID);
-
+		Alert alert = new Alert(Alert.AlertType.INFORMATION);
+		alert.setContentText(
+				teacherName + " with ID number " + newTeacher.getEmployeeID() + " has been successfully created");
+		alert.showAndWait();
 	}
 
 	// Update Teacher button
 	@FXML
 	private void buttonUpdateTeacher_Click(ActionEvent actionEvent) {
 		String teacherName = textFieldTeacherName.getText();
-		String teacherEmployeeID = labelEmployeeID.getText();
 		String teacherAddress = textFieldTeacherAddress.getText();
+		String employeeID = textFieldEmployeeID.getText();
 		String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
 		Department teacherDepartment = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
 
 		String teacherHourlySalaryAsString = textFieldTeacherHourlySalary.getText();
 		double teacherHourlySalaryAsDouble = Double.parseDouble(teacherHourlySalaryAsString);
 
-		// comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
-
-		teacherRegister.updateTeacher(teacherName, teacherEmployeeID, teacherAddress, teacherTitle, teacherDepartment,
+		teacherRegister.updateTeacher(teacherName, teacherAddress, teacherTitle, employeeID, teacherDepartment,
 				teacherHourlySalaryAsDouble);
-		textAreaInformationAboutTeacher.clear();
 
 		tableViewTeachers.refresh();
 		listViewTeachersInTabCourse.refresh();
@@ -402,19 +367,6 @@ public class OpenController {
 		tableViewTeachers.refresh();
 		listViewTeachersInTabCourse.refresh();
 		listViewTeachersAtCourse.refresh();
-	}
-
-	@FXML
-	private void buttonAssignCourseToTeacher_Click(ActionEvent actionEvent) {
-
-		Course courseTaughtByTeacher = listViewCoursesInTabTeacher.getSelectionModel().getSelectedItem();
-		// textAreaInformationAboutTeacher.appendText(courseTaughtByTeacher.getTeachersAtCourse()
-		// + courseTaughtByTeacher.getName());
-		courseTaughtByTeachers.addTeachingCourse(courseTaughtByTeacher);
-
-		listViewCoursesInTabTeacher.refresh();
-		listViewTeachingCourses.refresh();
-
 	}
 
 	// --------------------------Tab Department(Buttons)--------------------------
@@ -504,18 +456,21 @@ public class OpenController {
 		// Set information in tab teacher invisible when no option is chosen.
 		comboBoxTeacherTitle.setVisible(false);
 		comboBoxTeacherDepartment.setVisible(false);
-		labelTeacherFullName.setVisible(false);;
+		labelTeacherFullName.setVisible(false);
+
 		labelTeacherAddress.setVisible(false);
 		labelTeacherHourlySalary.setVisible(false);
 		labelTeacherTitle.setVisible(false);
 		labelTeacherDepartment.setVisible(false);
 		labelTeachers.setVisible(false);
+		labelTeacherIDCannotBeChanged.setVisible(false);
 		buttonAddTeacher.setVisible(false);
 		buttonUpdateTeacher.setVisible(false);
 		buttonRemoveTeacher.setVisible(false);
 		textFieldTeacherName.setVisible(false);
 		textFieldTeacherAddress.setVisible(false);
 		textFieldTeacherHourlySalary.setVisible(false);
+		textFieldEmployeeID.setVisible(false);
 
 		// Set information in tab department invisible when no option is chosen.
 
@@ -725,20 +680,18 @@ public class OpenController {
 		// Create list of Titles in ComboBox in tab teachers
 		comboBoxTeacherTitle.getItems().addAll("Lecturer", "Assistant Professor", "Associate Professor", "Professor");
 
-		// Create list of courses in list view in tab Teacher
-		listViewCoursesInTabTeacher.setItems(courseRegister.getListOfCourses());
-
 		// Create list of options to execute in tab Course
 		comboBoxOptionsManageTeacher.getItems().addAll("Create new teacher", "Update existing teacher",
 				"Remove teacher");
 
-		// select option in combobox and make visable/invisable items
+		// select option in combo box and make visible/invisible items
 		comboBoxOptionsManageTeacher.getSelectionModel().selectedItemProperty()
 				.addListener((obs, oldSelection, newSelection) -> {
 					if (newSelection == "Create new teacher") {
 
 						textAreaTeacherOptionGuide.setText(
 								"Excellent choice!\nPlease enter teacher information in boxes below. All boxes should be filled.\nProceed by clicking create.");
+
 
 						comboBoxTeacherTitle.setVisible(true);
 						comboBoxTeacherDepartment.setVisible(true);
@@ -747,18 +700,20 @@ public class OpenController {
 						labelTeacherHourlySalary.setVisible(true);
 						labelTeacherTitle.setVisible(true);
 						labelTeacherDepartment.setVisible(true);
-						labelTeachers.setVisible(true);
 						buttonAddTeacher.setVisible(true);
 						textFieldTeacherName.setVisible(true);
 						textFieldTeacherAddress.setVisible(true);
 						textFieldTeacherHourlySalary.setVisible(true);
-
+						textFieldEmployeeID.setVisible(true);
+										
 						buttonUpdateTeacher.setVisible(false);
-						buttonRemoveTeacher.setVisible(false);						
+						buttonRemoveTeacher.setVisible(false);
+						textFieldEmployeeID.setVisible(false);
 
 						textFieldTeacherName.clear();
 						textFieldTeacherAddress.clear();
 						textFieldTeacherHourlySalary.clear();
+						textFieldEmployeeID.clear();
 
 					} else if (newSelection == "Update existing teacher") {
 						textAreaTeacherOptionGuide.setText(
@@ -772,21 +727,26 @@ public class OpenController {
 						labelTeacherTitle.setVisible(true);
 						labelTeacherDepartment.setVisible(true);
 						labelTeachers.setVisible(true);
+						labelTeacherIDCannotBeChanged.setVisible(true);
 						textFieldTeacherName.setVisible(true);
 						textFieldTeacherAddress.setVisible(true);
 						textFieldTeacherHourlySalary.setVisible(true);
+						textFieldEmployeeID.setVisible(true);
+						tableViewTeachers.setVisible(true);
+
 						buttonUpdateTeacher.setVisible(true);
 
 						buttonRemoveTeacher.setVisible(false);
 						buttonAddTeacher.setVisible(false);
 
 					} else if (newSelection == "Remove teacher") {
-						
+
 						textAreaTeacherOptionGuide.setText(
 								"I am sorry to hear that you want to delete a teacher.\nPlease select the teacher that you would like to delete from table below.\nProceed by clicking Remove.");
-
+						tableViewTeachers.setVisible(true);
 						buttonRemoveTeacher.setVisible(true);
-
+						textFieldEmployeeID.setVisible(true);
+						labelTeachers.setVisible(true);
 
 						comboBoxTeacherTitle.setVisible(false);
 						comboBoxTeacherDepartment.setVisible(false);
@@ -795,17 +755,11 @@ public class OpenController {
 						labelTeacherHourlySalary.setVisible(false);
 						labelTeacherTitle.setVisible(false);
 						labelTeacherDepartment.setVisible(false);
-						labelTeachers.setVisible(false);
 						textFieldTeacherName.setVisible(false);
 						textFieldTeacherAddress.setVisible(false);
 						textFieldTeacherHourlySalary.setVisible(false);
 						buttonAddTeacher.setVisible(false);
 						buttonUpdateTeacher.setVisible(false);
-
-						
-						
-						
-
 
 					}
 				});
@@ -816,9 +770,9 @@ public class OpenController {
 			if (newSelection != null) {
 				Teacher selectedTeacher = tableViewTeachers.getSelectionModel().getSelectedItem();
 
-				labelEmployeeID.setText(selectedTeacher.getEmployeeID());
 				textFieldTeacherName.setText(selectedTeacher.getName());
 				textFieldTeacherAddress.setText(selectedTeacher.getAddress());
+				textFieldEmployeeID.setText(selectedTeacher.getEmployeeID());
 
 				double teacherSalaryAsDouble = selectedTeacher.getHourlySalary();
 				String teacherSalaryAsString = String.valueOf(teacherSalaryAsDouble);

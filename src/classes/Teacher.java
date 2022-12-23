@@ -27,10 +27,10 @@ public class Teacher {
 	private HashMap<Course, Integer> teachingCourse;
 
 	// constructors
-	public Teacher(String name, String randomEmployeeID, String address, String title, double hourlySalary,
+	public Teacher(String name, String address, String title, double hourlySalary,
 			Department department) {
 		this.name = name;
-		this.employeeID = randomEmployeeID.toString();
+		this.employeeID = createEmployeeID();
 		this.address = address;
 		this.title = title;
 		this.hourlySalary = hourlySalary;
@@ -52,6 +52,26 @@ public class Teacher {
 		int pastHours = teachingCourse.get(course);
 		this.teachingCourse.put(course, pastHours + hours);
 	}
+	
+	
+//create random ID
+	public String createEmployeeID() {
+		String[] splitNames = Teacher.this.getName().split("\\ ", 2);
+
+		String part1 = splitNames[0];
+		String part2 = splitNames[1];
+
+		part1 = part1.substring(0, 2).toLowerCase();
+		part2 = part2.substring(0, 2).toLowerCase();
+
+		int min = 1000;
+		int max = 9999;
+
+		int x = (int) (Math.random() * ((max - min) + 1) + min);
+		String teacherEmployeeID = part1 + x + part2;
+		return teacherEmployeeID;
+	}
+
 
 	// Getters and setters
 

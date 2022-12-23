@@ -36,15 +36,20 @@ public class Main extends Application {
 			Department d3 = new Department("Mathematical Department", "Skolgatan 54", 80000);
 
 			// Test Data teacher register
-			Teacher t1 = new Teacher("Felix Segui", "fe1232se", "Ullis 12a", "Assistant Professor", 100, d1);		
-			Teacher t2 = new Teacher("Rosa Delgadillo", "ro6142de", "VGs 12", "Professor", 160, d2);
-			Teacher t3 = new Teacher("Markus Mogard", "ma8374mo", "Finagatan 232", "Professor", 180, d3);
+			Teacher t1 = new Teacher("Felix Segui", "Ullis 12a", "Assistant Professor", 100, d1);		
+			Teacher t2 = new Teacher("Rosa Delgadillo", "VGs 12", "Professor", 160, d2);
+			Teacher t3 = new Teacher("Markus Mogard", "Finagatan 232", "Professor", 180, d3);
 
 			// Test Data CourseRegister
 			Course c1 = new Course("SYSA21", "Modellering", 7.5, "First Cycle", t1);
 			Course c2 = new Course("INFJ34", "Meknanik", 30, "Second Cycle", t2);
 			Course c3 = new Course("HDJK09", "Linalgen", 15, "Third Cycle", t3);
 
+			// create employee ID for teachers
+			t1.createEmployeeID();
+			t2.createEmployeeID();
+			t3.createEmployeeID();
+			
 			// Add department to list of departments
 			departmentRegister.getListOfDepartments().add(d1);
 			departmentRegister.getListOfDepartments().add(d2);
