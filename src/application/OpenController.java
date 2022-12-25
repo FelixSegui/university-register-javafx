@@ -2,6 +2,8 @@ package application;
 
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map.Entry;
 import java.util.ResourceBundle;
 
 import javafx.fxml.FXML;
@@ -704,8 +706,8 @@ public class OpenController {
 						textFieldTeacherName.setVisible(true);
 						textFieldTeacherAddress.setVisible(true);
 						textFieldTeacherHourlySalary.setVisible(true);
-						textFieldEmployeeID.setVisible(true);
-										
+						
+						textFieldEmployeeID.setVisible(false);						
 						buttonUpdateTeacher.setVisible(false);
 						buttonRemoveTeacher.setVisible(false);
 						textFieldEmployeeID.setVisible(false);
@@ -843,18 +845,25 @@ public class OpenController {
 		// --------------------- Tab Manage teaching hours-------------------
 
 		// List of teachers in ComboBox in tab manage teaching hours
-		comboBoxTeacherManageTeachingHours.setItems(teacherRegister.getListOfTeachers());
-		comboBoxCourseManageTeachingHours.setItems(courseRegister.getListOfCourses());
+//		comboBoxTeacherManageTeachingHours.setItems(teacherRegister.getListOfTeachers());
+//		comboBoxCourseManageTeachingHours.setItems(courseRegister.getListOfCourses());
+		
 
 		if (comboBoxTeacherManageTeachingHours.getSelectionModel().selectedItemProperty() == null) {
-			textAreaManageTeachingHours.setText("You have selected a teacher, please selec a course too.");
+			textAreaManageTeachingHours.setText("You have selected a teacher, please select a course too.");
 		}
 		if (comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty() == null) {
-			textAreaManageTeachingHours.setText("You have selected a course, please selec a course too.");
+			textAreaManageTeachingHours.setText("You have selected a course, please select a course too.");
 		} else {
 			comboBoxTeacherManageTeachingHours.getSelectionModel().selectedItemProperty()
 					.addListener((obs, oldTeacher, newTeacher) -> {
 						if (newTeacher != null) {
+							
+					
+							
+							
+							comboBoxTeacherManageTeachingHours.setItems(newTeacher.getTeachingCourse());
+							
 							textAreaManageTeachingHours.setText("You have selected teacher " + newTeacher.getName());
 							comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty()
 									.addListener((options, oldCourse, newCourse) -> {
@@ -866,5 +875,33 @@ public class OpenController {
 						}
 					});
 		}
+		
+		//istället för att välja lärare för kanske man kan välja kurs först. Då är det lättare att få upp lista över lärare som tillhör en specifik kurs.
+	comboBoxCourseManageTeachingHours.setItems(courseRegister.getListOfCourses());
+	
+	comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty()
+	.addListener((obsCourse, oldCourse, newCourse) -> {
+		if (newCourse != null) {
+				Course tmpCourse = comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem();
+				comboBoxTeacherManageTeachingHours.setItems(tmpCourse.getTeachersAtCourse());
+				
+				
+				comboBoxTeacherManageTeachingHours.getSelectionModel().selectedItemProperty()
+				.addListener((obsTeacher, oldTeacher, newTeacher) -> {
+					if (newTeacher != null) {
+				
+					
+					}
+					});
+				
+				
+			
+		}
+
+	});
+		
+		
+		
+		
 	}
 }

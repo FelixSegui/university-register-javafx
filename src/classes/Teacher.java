@@ -23,7 +23,6 @@ public class Teacher {
 	private Department department;
 
 	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
-
 	private HashMap<Course, Integer> teachingCourse;
 
 	// constructors
@@ -52,8 +51,7 @@ public class Teacher {
 		int pastHours = teachingCourse.get(course);
 		this.teachingCourse.put(course, pastHours + hours);
 	}
-	
-	
+		
 //create random ID
 	public String createEmployeeID() {
 		String[] splitNames = Teacher.this.getName().split("\\ ", 2);
@@ -127,7 +125,7 @@ public class Teacher {
 		return responsibleTeacher;
 	}
 
-	public HashMap<Course, Integer> getTeachingCourse() {
+	public  HashMap<Course, Integer> getTeachingCourse() {
 		return teachingCourse;
 	}
 
