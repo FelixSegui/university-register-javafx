@@ -53,7 +53,7 @@
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <TableView fx:id="tableViewDepartments" layoutX="23.0" layoutY="51.0" prefHeight="178.0" prefWidth="268.0">
+                        <TableView fx:id="tableViewDepartments" layoutX="23.0" layoutY="111.0" prefHeight="178.0" prefWidth="268.0">
                           <columns>
                             <TableColumn fx:id="columnDepartmentName" prefWidth="75.0" text="Name" />
                             <TableColumn fx:id="columnDepartmentAddress" prefWidth="75.0" text="Address" />
@@ -63,22 +63,21 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                         </TableView>
-                        <Label layoutX="35.0" layoutY="243.0" text="Name" />
-                        <Label layoutX="35.0" layoutY="289.0" text="Adress" />
-                        <Label layoutX="35.0" layoutY="335.0" text="Budget" />
-                        <TextField fx:id="textFieldDepartmentName" layoutX="131.0" layoutY="239.0" />
-                        <TextField fx:id="textFieldDepartmentAddress" layoutX="131.0" layoutY="285.0" />
-                        <TextField fx:id="textFieldDepartmentBudget" layoutX="131.0" layoutY="331.0" />
-                        <Button layoutX="35.0" layoutY="377.0" mnemonicParsing="false" onAction="#buttonAddDepartment_Click" text="Create" />
-                        <Button layoutX="237.0" layoutY="377.0" mnemonicParsing="false" onAction="#buttonUpdateDepartment_Click" text="Update" />
-                        <Button layoutX="104.0" layoutY="377.0" mnemonicParsing="false" onAction="#buttonRemoveDepartment_Click" text="Delete" />
-                        <Button layoutX="173.0" layoutY="377.0" mnemonicParsing="false" text="Read" />
-                        <Label layoutX="25.0" layoutY="19.0" text="Departments">
+                        <Label fx:id="labelDepartmentName" layoutX="35.0" layoutY="303.0" text="Name" />
+                        <Label fx:id="labelDepartmentAddress" layoutX="35.0" layoutY="349.0" text="Adress" />
+                        <Label fx:id="labelDepartmentBudget" layoutX="35.0" layoutY="395.0" text="Budget" />
+                        <TextField fx:id="textFieldDepartmentName" layoutX="131.0" layoutY="299.0" />
+                        <TextField fx:id="textFieldDepartmentAddress" layoutX="131.0" layoutY="345.0" />
+                        <TextField fx:id="textFieldDepartmentBudget" layoutX="131.0" layoutY="391.0" />
+                        <Button fx:id="buttonCreateDepartment" layoutX="35.0" layoutY="437.0" mnemonicParsing="false" onAction="#buttonAddDepartment_Click" text="Create" />
+                        <Button fx:id="buttonUpdateDepartment" layoutX="237.0" layoutY="437.0" mnemonicParsing="false" onAction="#buttonUpdateDepartment_Click" text="Update" />
+                        <Button fx:id="buttonDeleteDepartment" layoutX="104.0" layoutY="437.0" mnemonicParsing="false" onAction="#buttonRemoveDepartment_Click" text="Delete" />
+                        <Label fx:id="labelDepartmentDepartments" layoutX="25.0" layoutY="79.0" text="Departments">
                            <font>
                               <Font size="21.0" />
                            </font>
                         </Label>
-                        <Label layoutX="358.0" layoutY="32.0" text="Information about department">
+                        <Label fx:id="labelDepartmentListOfTeachersAtDepartment" layoutX="358.0" layoutY="32.0" text="List of teachers at department">
                            <font>
                               <Font size="16.0" />
                            </font>
@@ -89,6 +88,7 @@
                               <Image url="@../../../../Documents/contoso2.png" />
                            </image>
                         </ImageView>
+                        <ComboBox fx:id="comboBoxOptionsManageDepartment" layoutX="23.0" layoutY="40.0" prefHeight="26.0" prefWidth="195.0" promptText="What would you like to do?" />
                      </children></AnchorPane>
               </content>
             </Tab>
@@ -235,22 +235,28 @@
                               <Font size="22.0" />
                            </font>
                         </Label>
-                        <ComboBox fx:id="comboBoxTeacherManageTeachingHours" layoutX="31.0" layoutY="92.0" prefWidth="150.0" promptText="Select teacher" />
-                        <TextArea fx:id="textAreaManageTeachingHours" layoutX="259.0" layoutY="92.0" prefHeight="200.0" prefWidth="318.0" />
-                        <ComboBox fx:id="comboBoxCourseManageTeachingHours" layoutX="31.0" layoutY="142.0" prefWidth="150.0" promptText="Select course" />
-                        <Label layoutX="31.0" layoutY="184.0" text="Edit teaching  hours">
+                        <ComboBox fx:id="comboBoxTeacherManageTeachingHours" layoutX="377.0" layoutY="67.0" prefWidth="150.0" promptText="Select teacher" />
+                        <TextArea fx:id="textAreaManageTeachingHours" layoutX="293.0" layoutY="139.0" prefHeight="200.0" prefWidth="318.0" />
+                        <ComboBox fx:id="comboBoxCourseManageTeachingHours" layoutX="31.0" layoutY="92.0" prefWidth="150.0" promptText="Select course" />
+                        <Label layoutX="31.0" layoutY="314.0" text="Edit teaching  hours">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <Button layoutX="31.0" layoutY="251.0" mnemonicParsing="false" text="Add" />
-                        <Button layoutX="85.0" layoutY="251.0" mnemonicParsing="false" text="Remove" />
-                        <TextField fx:id="textFieldManageTeachingHours" layoutX="31.0" layoutY="210.0" />
+                        <Button layoutX="31.0" layoutY="381.0" mnemonicParsing="false" onAction="#buttonAddTeachingHours_Click" text="Add" />
+                        <Button layoutX="85.0" layoutY="381.0" mnemonicParsing="false" onAction="#buttonRemoveTeachingHours_Click" text="Remove" />
+                        <TextField fx:id="textFieldManageTeachingHours" layoutX="31.0" layoutY="340.0" />
                         <ImageView fitHeight="161.0" fitWidth="200.0" layoutX="611.0" layoutY="384.0">
                            <image>
                               <Image url="@../../../../Documents/contoso2.png" />
                            </image>
                         </ImageView>
+                        <ListView fx:id="listViewTeacherManageTeachingHours" layoutX="31.0" layoutY="154.0" prefHeight="134.0" prefWidth="150.0" />
+                        <Label layoutX="31.0" layoutY="128.0" text="Teachers at course">
+                           <font>
+                              <Font size="17.0" />
+                           </font>
+                        </Label>
                      </children>
                   </AnchorPane>
               </content>

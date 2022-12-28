@@ -51,6 +51,11 @@ public class Teacher {
 		int pastHours = teachingCourse.get(course);
 		this.teachingCourse.put(course, pastHours + hours);
 	}
+	public void removeHours(Course course, int hours) {
+		int pastHours = teachingCourse.get(course);
+		this.teachingCourse.put(course, pastHours - hours);
+	}
+	
 		
 //create random ID
 	public String createEmployeeID() {

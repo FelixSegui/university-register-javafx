@@ -15,7 +15,11 @@ public class TeacherRegister {
 	// Methods
 
 //Add teacher with employeeID
-	public void addTeacher(Teacher teacher) {
+	public void addTeacher(Teacher teacher) throws IllegalArgumentException {
+		if(listOfTeachers.contains(teacher.getEmployeeID())) {
+			throw new IllegalArgumentException("employeeID already exists");
+		}
+		
 		listOfTeachers.add(teacher);
 	}
 

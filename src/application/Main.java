@@ -45,6 +45,11 @@ public class Main extends Application {
 			Course c2 = new Course("INFJ34", "Meknanik", 30, "Second Cycle", t2);
 			Course c3 = new Course("HDJK09", "Linalgen", 15, "Third Cycle", t3);
 
+			//add teacher to department (should be compared with teacher register)
+			d1.getEmployedTeachers().add(t1);
+			d2.getEmployedTeachers().add(t2);
+			d3.getEmployedTeachers().add(t3);
+			
 			// create employee ID for teachers
 			t1.createEmployeeID();
 			t2.createEmployeeID();
@@ -62,15 +67,18 @@ public class Main extends Application {
 
 			//Add teacher to list of teachers teaching courses. Blir det konstigt om man lägger till både här och i nästa 
 			t1.addTeachingCourse(c1);
-			t1.addTeachingCourse(c2);
+			t2.addTeachingCourse(c1);
 			t1.addTeachingCourse(c3);
+			t3.addTeachingCourse(c1);
+			
 			
 			//Add course to list of courses being taught by teachers
 			c1.getTeachersAtCourse().add(t1);
 			c1.getTeachersAtCourse().add(t2);
 			c3.getTeachersAtCourse().add(t1);
+			c1.getTeachersAtCourse().add(t3);
 
-			//Add courses to list of courses
+			//Add courses to list of courses (should be compared to list of courses being taught by teachers)
 			courseRegister.getListOfCourses().add(c1);
 			courseRegister.getListOfCourses().add(c2);
 			courseRegister.getListOfCourses().add(c3);
