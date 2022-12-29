@@ -34,7 +34,6 @@ public class OpenController {
 
 	private TeacherRegister teacherRegister;
 	private CourseRegister courseRegister;
-
 	private DepartmentRegister departmentRegister;
 	// var tvungen att göra en ny. Hittade ingen annan lösning på att ge en kurs
 	// lärare
@@ -280,7 +279,6 @@ public class OpenController {
 	
 		String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
 		String courseCreditsAsString = textFieldCourseCredits.getText();
-//Lägg till try här för att sen kunna catch att man inte kan skriva i bokstäver
 		double courseCreditsAsDouble = Double.parseDouble(courseCreditsAsString);
 		Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
 
@@ -311,6 +309,7 @@ public class OpenController {
 		
 		tableViewCourses.refresh();
 		}
+	 
 	}
 
 	// Update course button
@@ -478,19 +477,26 @@ public class OpenController {
 		String deparmentBudgetAsString = textFieldDepartmentBudget.getText();
 		double departmentBudgetAsInt = Double.parseDouble(deparmentBudgetAsString);
 
-		if (departmentBudgetAsInt < 0) {
-			Alert alert = new Alert(AlertType.INFORMATION);
-			alert.setContentText("Budget can not be a negative value!");
-			alert.showAndWait();
-		//Lägg till varningar om det är tomt i textfields 
+		for (int i = 0; i < departmentRegister.getListOfDepartments().size(); i++) {
+			if(departmentRegister.getListOfDepartments().get(i).getName().equals(departmentName)) {
+				Alert alert = new Alert(AlertType.INFORMATION);
+				alert.setContentText("That name already exists, please choose another name.");
+				alert.showAndWait();
+				return;
+			} else if (departmentBudgetAsInt < 0) {
+					Alert alert = new Alert(AlertType.INFORMATION);
+					alert.setContentText("Budget can not be a negative value!");
+					alert.showAndWait();
+				//Lägg till varningar om det är tomt i textfields 
 			
 		} else {
-			
 		Department newDepartment = new Department(departmentName, departmentAddress, departmentBudgetAsInt);
 		departmentRegister.getListOfDepartments().add(newDepartment);
 		
 		tableViewDepartments.refresh();
-		
+			
+			}
+			return;
 		}
 	}
 	// Update Department button

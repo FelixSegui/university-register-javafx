@@ -31,9 +31,9 @@ public class Main extends Application {
 			DepartmentRegister departmentRegister = new DepartmentRegister();
 
 			// Test Data Department register
-			Department d1 = new Department("Economic Department", "Sölvegatan 22", 150000);
-			Department d2 = new Department("Technological Department", "Magistratväge 36", 125000);
-			Department d3 = new Department("Mathematical Department", "Skolgatan 54", 80000);
+			Department d1 = new Department("Economic department", "Sölvegatan 22", 150000);
+			Department d2 = new Department("Technological department", "Magistratväge 36", 125000);
+			Department d3 = new Department("Mathematical department", "Skolgatan 54", 80000);
 
 			// Test Data teacher register
 			Teacher t1 = new Teacher("Felix Segui", "Ullis 12a", "Assistant Professor", 100, d1);		
