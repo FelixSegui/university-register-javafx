@@ -23,27 +23,25 @@ public class Main extends Application {
 	public void start(Stage primaryStage) {
 		try {
 			
-			
-		
 
 			TeacherRegister teacherRegister = new TeacherRegister();
 			CourseRegister courseRegister = new CourseRegister();
 			DepartmentRegister departmentRegister = new DepartmentRegister();
 
 			// Test Data Department register
-			Department d1 = new Department("Economic department", "Sölvegatan 22", 150000);
+			Department d1 = new Department("Economical department", "Sölvegatan 22", 150000);
 			Department d2 = new Department("Technological department", "Magistratväge 36", 125000);
-			Department d3 = new Department("Mathematical department", "Skolgatan 54", 80000);
+			Department d3 = new Department("English department", "Skolgatan 54", 80000);
 
 			// Test Data teacher register
 			Teacher t1 = new Teacher("Felix Segui", "Ullis 12a", "Assistant Professor", 100, d1);		
-			Teacher t2 = new Teacher("Rosa Delgadillo", "VGs 12", "Professor", 160, d2);
-			Teacher t3 = new Teacher("Markus Mogard", "Finagatan 232", "Professor", 180, d3);
+			Teacher t2 = new Teacher("Rosie Smith", "VGs 12", "Professor", 160, d2);
+			Teacher t3 = new Teacher("Wednesday Addams", "Finagatan 232", "Professor", 180, d3);
 
 			// Test Data CourseRegister
 			Course c1 = new Course("Modellering", 7.5, "First Cycle", t1);
-			Course c2 = new Course("Meknanik", 30, "Second Cycle", t2);
-			Course c3 = new Course("Linalgen", 15, "Third Cycle", t3);
+			Course c2 = new Course("Engelska grundkurs", 30, "Second Cycle", t2);
+			Course c3 = new Course("Sociologi", 15, "Third Cycle", t3);
 
 			//add teacher to department (should be compared with teacher register)
 			d1.getEmployedTeachers().add(t1);
