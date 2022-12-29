@@ -96,7 +96,7 @@
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="565.0" prefWidth="823.0">
                      <children>
-                        <TableView fx:id="tableViewTeachers" layoutX="324.0" layoutY="249.0" prefHeight="122.0" prefWidth="478.0">
+                        <TableView fx:id="tableViewTeachers" layoutX="38.0" layoutY="74.0" prefHeight="122.0" prefWidth="478.0">
                           <columns>
                             <TableColumn fx:id="columnTeacherName" prefWidth="57.0" text="Name" />
                             <TableColumn fx:id="columnTeacherID" prefWidth="51.0" text="ID" />
@@ -109,53 +109,56 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                         </TableView>
-                        <ComboBox fx:id="comboBoxTeacherTitle" layoutX="105.0" layoutY="387.0" prefHeight="26.0" prefWidth="85.0" />
-                        <TextField fx:id="textFieldTeacherAddress" alignment="TOP_LEFT" layoutX="105.0" layoutY="286.0" prefHeight="51.0" prefWidth="177.0" promptText="Street, house nr, post code and city">
+                        <ComboBox fx:id="comboBoxTeacherTitle" layoutX="377.0" layoutY="350.0" prefHeight="26.0" prefWidth="140.0" />
+                        <TextField fx:id="textFieldTeacherAddress" alignment="TOP_LEFT" layoutX="377.0" layoutY="249.0" prefHeight="51.0" prefWidth="177.0" promptText="Street, house nr, post code and city">
                            <font>
                               <Font size="10.0" />
                            </font></TextField>
-                        <TextField fx:id="textFieldTeacherName" alignment="TOP_LEFT" layoutX="105.0" layoutY="251.0" prefHeight="26.0" prefWidth="178.0" promptText="First and last name">
+                        <TextField fx:id="textFieldTeacherName" alignment="TOP_LEFT" layoutX="377.0" layoutY="214.0" prefHeight="26.0" prefWidth="178.0" promptText="First and last name">
                            <font>
                               <Font size="10.0" />
                            </font></TextField>
-                        <Label fx:id="labelTeacherFullName" layoutX="26.0" layoutY="254.0" text="Full name" />
-                        <Label fx:id="labelTeacherAddress" layoutX="25.0" layoutY="290.0" text="Address" />
-                        <Label fx:id="labelTeacherHourlySalary" layoutX="24.0" layoutY="355.0" text="Salary" />
-                        <TextField fx:id="textFieldTeacherHourlySalary" alignment="TOP_LEFT" layoutX="106.0" layoutY="350.0" prefHeight="26.0" prefWidth="84.0" promptText="Hourly salary">
+                        <Label fx:id="labelTeacherFullName" layoutX="298.0" layoutY="217.0" text="Full name" />
+                        <Label fx:id="labelTeacherAddress" layoutX="297.0" layoutY="253.0" text="Address" />
+                        <Label fx:id="labelTeacherHourlySalary" layoutX="296.0" layoutY="318.0" text="Salary" />
+                        <TextField fx:id="textFieldTeacherHourlySalary" alignment="TOP_LEFT" layoutX="378.0" layoutY="313.0" prefHeight="26.0" prefWidth="84.0" promptText="Hourly salary">
                            <font>
                               <Font size="10.0" />
                            </font></TextField>
-                        <Label fx:id="labelTeacherTitle" layoutX="26.0" layoutY="392.0" text="Title" />
-                        <Button fx:id="buttonAddTeacher" layoutX="202.0" layoutY="424.0" mnemonicParsing="false" onAction="#buttonAddTeacher_Click" text="Add">
+                        <Label fx:id="labelTeacherTitle" layoutX="298.0" layoutY="355.0" text="Title" />
+                        <Button fx:id="buttonAddTeacher" layoutX="304.0" layoutY="436.0" mnemonicParsing="false" onAction="#buttonAddTeacher_Click" text="Add">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor>
                            <effect>
                               <Blend />
                            </effect></Button>
-                        <Button fx:id="buttonUpdateTeacher" layoutX="254.0" layoutY="423.0" mnemonicParsing="false" onAction="#buttonUpdateTeacher_Click" text="Update">
+                        <Button fx:id="buttonUpdateTeacher" layoutX="362.0" layoutY="437.0" mnemonicParsing="false" onAction="#buttonUpdateTeacher_Click" text="Update">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor></Button>
-                        <Button fx:id="buttonRemoveTeacher" layoutX="258.0" layoutY="423.0" mnemonicParsing="false" onAction="#buttonRemoveTeacher_Click" text="Remove">
+                        <Button fx:id="buttonRemoveTeacher" layoutX="298.0" layoutY="213.0" mnemonicParsing="false" onAction="#buttonRemoveTeacher_Click" text="Remove">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor></Button>
-                        <ComboBox fx:id="comboBoxTeacherDepartment" layoutX="106.0" layoutY="424.0" prefHeight="26.0" prefWidth="84.0" />
-                        <Label fx:id="labelTeacherDepartment" layoutX="27.0" layoutY="428.0" text="Department" />
-                        <Label fx:id="labelTeachers" layoutX="326.0" layoutY="216.0" text="Teachers">
-                           <font>
-                              <Font size="21.0" />
-                           </font>
-                        </Label>
+                        <ComboBox fx:id="comboBoxTeacherDepartment" layoutX="378.0" layoutY="387.0" prefHeight="26.0" prefWidth="139.0" />
+                        <Label fx:id="labelTeacherDepartment" layoutX="299.0" layoutY="391.0" text="Department" />
                         <AmbientLight color="CHARTREUSE" layoutX="225.0" layoutY="274.0" lightOn="true" />
-                        <ComboBox fx:id="comboBoxOptionsManageTeacher" layoutX="24.0" layoutY="42.0" prefHeight="26.0" prefWidth="192.0" promptText="What would you like to do?" />
-                        <TextArea fx:id="textAreaTeacherOptionGuide" editable="false" layoutX="25.0" layoutY="93.0" prefHeight="95.0" prefWidth="469.0" />
-                        <TextField fx:id="textFieldEmployeeID" editable="false" layoutX="326.0" layoutY="424.0" opacity="0.39" prefHeight="26.0" prefWidth="108.0" />
-                        <Label fx:id="labelTeacherIDCannotBeChanged" layoutX="443.0" layoutY="431.0" opacity="0.51" text="Teacher ID will not be changed upon update">
+                        <ComboBox fx:id="comboBoxOptionsManageTeacher" layoutX="40.0" layoutY="214.0" prefHeight="26.0" prefWidth="192.0" promptText="What would you like to do?" />
+                        <TextArea fx:id="textAreaTeacherOptionGuide" editable="false" layoutX="38.0" layoutY="257.0" prefHeight="149.0" prefWidth="229.0">
+                           <font>
+                              <Font size="12.0" />
+                           </font></TextArea>
+                        <TextField fx:id="textFieldEmployeeID" editable="false" layoutX="304.0" layoutY="478.0" opacity="0.39" prefHeight="26.0" prefWidth="108.0" />
+                        <Label fx:id="labelTeacherIDCannotBeChanged" layoutX="421.0" layoutY="485.0" opacity="0.51" text="Teacher ID number can not be changed upon update">
                            <font>
                               <Font size="10.0" />
                            </font></Label>
+                        <Label layoutX="40.0" layoutY="33.0" text="Teachers">
+                           <font>
+                              <Font size="26.0" />
+                           </font>
+                        </Label>
                      </children></AnchorPane>
             </content>
           </Tab>

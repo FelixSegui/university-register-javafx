@@ -57,8 +57,9 @@ public class Teacher {
 	}
 	
 		
-//create random ID
+//create employee ID
 	public String createEmployeeID() {
+		
 		String[] splitNames = Teacher.this.getName().split("\\ ", 2);
 
 		String part1 = splitNames[0];
@@ -73,9 +74,8 @@ public class Teacher {
 		int x = (int) (Math.random() * ((max - min) + 1) + min);
 		String teacherEmployeeID = part1 + x + part2;
 		return teacherEmployeeID;
+		
 	}
-
-
 	// Getters and setters
 
 	public String getName() {
