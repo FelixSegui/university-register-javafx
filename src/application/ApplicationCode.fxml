@@ -82,7 +82,7 @@
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <ListView fx:id="listViewInfomrationAboutDepartment" layoutX="358.0" layoutY="66.0" prefHeight="200.0" prefWidth="200.0" />
+                        <ListView fx:id="listViewInformationAboutDepartment" layoutX="358.0" layoutY="66.0" prefHeight="200.0" prefWidth="200.0" />
                         <ImageView fitHeight="161.0" fitWidth="200.0" layoutX="611.0" layoutY="384.0">
                            <image>
                               <Image url="@../../../../Documents/contoso2.png" />
@@ -166,7 +166,7 @@
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="859.0" prefWidth="823.0">
                      <children>
-                        <TableView fx:id="tableViewCourses" layoutX="22.0" layoutY="170.0" prefHeight="164.0" prefWidth="531.0">
+                        <TableView fx:id="tableViewCourses" layoutX="23.0" layoutY="55.0" prefHeight="164.0" prefWidth="531.0">
                            <columns>
                               <TableColumn fx:id="columnCourseName" prefWidth="122.30049514770508" text="Name" />
                               <TableColumn fx:id="columnCourseCode" prefWidth="98.896484375" text="Course code" />
@@ -175,52 +175,54 @@
                               <TableColumn fx:id="columnCourseResponsibleTeacher" prefWidth="139.181884765625" text="Responsible teacher" />
                            </columns>
                         </TableView>
-                        <Label layoutX="22.0" layoutY="144.0" text="Courses">
+                        <Label layoutX="22.0" layoutY="14.0" text="Courses">
                            <font>
                               <Font size="21.0" />
                            </font>
                         </Label>
-                        <Label fx:id="labelCourseName" layoutX="24.0" layoutY="363.0" text="Course name" />
-                        <Label fx:id="labelCourseCode" layoutX="24.0" layoutY="399.0" text="Course code" />
+                        <Label fx:id="labelCourseName" layoutX="237.0" layoutY="273.0" text="Course name" />
                         <Label layoutX="29.0" layoutY="300.0" />
-                        <Label fx:id="labelCourseCredits" layoutX="25.0" layoutY="435.0" text="Credits" />
-                        <Label fx:id="labelCourseLevel" layoutX="27.0" layoutY="476.0" text="Level" />
-                        <Label fx:id="labelCourseResponsibleTeacher" layoutX="26.0" layoutY="514.0" text="Responsible teacher" />
-                        <TextField fx:id="textFieldCourseName" layoutX="147.0" layoutY="359.0" />
-                        <TextField fx:id="textFieldCourseCredits" layoutX="147.0" layoutY="431.0" />
-                        <TextField fx:id="textFieldCourseCode" layoutX="147.0" layoutY="395.0" />
-                        <ComboBox fx:id="comboBoxCourseLevel" layoutX="172.0" layoutY="472.0" prefHeight="26.0" prefWidth="134.0" promptText="Choose level" />
-                        <ComboBox fx:id="comboBoxResponsibleTeacher" layoutX="172.0" layoutY="510.0" prefHeight="26.0" prefWidth="134.0" promptText="Choose teacher" />
-                        <Button fx:id="buttonAddCourse" layoutX="172.0" layoutY="552.0" mnemonicParsing="false" onAction="#buttonAddCourse_Click" text="Create">
+                        <Label fx:id="labelCourseCredits" layoutX="239.0" layoutY="309.0" text="Credits" />
+                        <Label fx:id="labelCourseLevel" layoutX="239.0" layoutY="346.0" text="Level" />
+                        <Label fx:id="labelCourseResponsibleTeacher" layoutX="239.0" layoutY="383.0" text="Responsible teacher" />
+                        <TextField fx:id="textFieldCourseName" layoutX="365.0" layoutY="269.0" />
+                        <TextField fx:id="textFieldCourseCredits" layoutX="365.0" layoutY="304.0" />
+                        <ComboBox fx:id="comboBoxCourseLevel" layoutX="364.0" layoutY="342.0" prefHeight="26.0" prefWidth="134.0" promptText="Choose level" />
+                        <ComboBox fx:id="comboBoxResponsibleTeacher" layoutX="363.0" layoutY="379.0" prefHeight="26.0" prefWidth="134.0" promptText="Choose teacher" />
+                        <Button fx:id="buttonAddCourse" layoutX="242.0" layoutY="417.0" mnemonicParsing="false" onAction="#buttonAddCourse_Click" text="Create">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor></Button>
-                        <Button fx:id="buttonRemoveCourse" layoutX="23.0" layoutY="342.0" mnemonicParsing="false" onAction="#buttonRemoveCourse_Click" text="Remove">
+                        <Button fx:id="buttonRemoveCourse" layoutX="238.0" layoutY="232.0" mnemonicParsing="false" onAction="#buttonRemoveCourse_Click" text="Remove">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor></Button>
-                        <Button fx:id="buttonUpdateCourse" layoutX="247.0" layoutY="552.0" mnemonicParsing="false" onAction="#buttonUpdateCourse_Click" text="Update">
+                        <Button fx:id="buttonUpdateCourse" layoutX="316.0" layoutY="417.0" mnemonicParsing="false" onAction="#buttonUpdateCourse_Click" text="Update">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor></Button>
-                        <ListView fx:id="listViewTeachersAtCourse" layoutX="24.0" layoutY="374.0" prefHeight="158.0" prefWidth="177.0" />
-                        <ListView fx:id="listViewTeachersInTabCourse" layoutX="295.0" layoutY="374.0" prefHeight="160.0" prefWidth="184.0" />
-                        <Label fx:id="labelAssignTeacherToCourse" layoutX="295.0" layoutY="344.0" text="Assign teacher to course">
+                        <ListView fx:id="listViewTeachersAtCourse" layoutX="238.0" layoutY="265.0" prefHeight="88.0" prefWidth="225.0" />
+                        <ListView fx:id="listViewTeachersInTabCourse" layoutX="237.0" layoutY="430.0" prefHeight="81.0" prefWidth="228.0" />
+                        <Label fx:id="labelAssignTeacherToCourse" layoutX="239.0" layoutY="410.0" text="Assign teacher to teach course">
                            <font>
-                              <Font size="18.0" />
+                              <Font size="12.0" />
                            </font>
                         </Label>
-                        <Label fx:id="labelTeachersAtCourse" layoutX="26.0" layoutY="345.0" text="Teachers at course">
+                        <Label fx:id="labelTeachersAtCourse" layoutX="239.0" layoutY="246.0" text="Teachers teaching selected course">
                            <font>
-                              <Font size="18.0" />
+                              <Font size="12.0" />
                            </font>
                         </Label>
-                        <Button fx:id="buttonAssignTeacherToCourse" layoutX="214.0" layoutY="420.0" mnemonicParsing="false" onAction="#buttonAssignTeacherToCourse_CLick" text="← Assign" />
-                        <ComboBox fx:id="comboBoxOptionsManageCourse" layoutX="22.0" layoutY="13.0" prefHeight="26.0" prefWidth="193.0" promptText="What would you like to do?" />
-                        <TextArea fx:id="textAreaCourseOptionGuide" editable="false" layoutX="21.0" layoutY="52.0" prefHeight="84.0" prefWidth="532.0" />
-                        <Label layoutX="624.0" layoutY="128.0" text="Course code:" />
-                        <Button layoutX="624.0" layoutY="158.0" mnemonicParsing="false" text="Generate" />
-                        <ImageView fitHeight="161.0" fitWidth="200.0" layoutX="611.0" layoutY="384.0">
+                        <Button fx:id="buttonAssignTeacherToCourse" layoutX="239.0" layoutY="364.0" mnemonicParsing="false" onAction="#buttonAssignTeacherToCourse_CLick" text="Assign ↑">
+                           <font>
+                              <Font size="11.0" />
+                           </font></Button>
+                        <ComboBox fx:id="comboBoxOptionsManageCourse" layoutX="23.0" layoutY="232.0" prefHeight="26.0" prefWidth="193.0" promptText="What would you like to do?" />
+                        <TextArea fx:id="textAreaCourseOptionGuide" editable="false" layoutX="23.0" layoutY="268.0" prefHeight="188.0" prefWidth="195.0">
+                           <font>
+                              <Font size="12.0" />
+                           </font></TextArea>
+                        <ImageView fitHeight="161.0" fitWidth="200.0" layoutX="609.0" layoutY="376.0">
                            <image>
                               <Image url="@../../../../Documents/contoso2.png" />
                            </image>

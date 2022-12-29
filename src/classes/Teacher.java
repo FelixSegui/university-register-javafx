@@ -26,8 +26,7 @@ public class Teacher {
 	private HashMap<Course, Integer> teachingCourse;
 
 	// constructors
-	public Teacher(String name, String address, String title, double hourlySalary,
-			Department department) {
+	public Teacher(String name, String address, String title, double hourlySalary, Department department) {
 		this.name = name;
 		this.employeeID = createEmployeeID();
 		this.address = address;
@@ -40,7 +39,7 @@ public class Teacher {
 
 	@Override
 	public String toString() {
-		return this.getName();
+		return this.getName() +",  " + this.employeeID;
 	}
 
 	public void addTeachingCourse(Course teachingCourse) {

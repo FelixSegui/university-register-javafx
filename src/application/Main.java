@@ -41,9 +41,9 @@ public class Main extends Application {
 			Teacher t3 = new Teacher("Markus Mogard", "Finagatan 232", "Professor", 180, d3);
 
 			// Test Data CourseRegister
-			Course c1 = new Course("SYSA21", "Modellering", 7.5, "First Cycle", t1);
-			Course c2 = new Course("INFJ34", "Meknanik", 30, "Second Cycle", t2);
-			Course c3 = new Course("HDJK09", "Linalgen", 15, "Third Cycle", t3);
+			Course c1 = new Course("Modellering", 7.5, "First Cycle", t1);
+			Course c2 = new Course("Meknanik", 30, "Second Cycle", t2);
+			Course c3 = new Course("Linalgen", 15, "Third Cycle", t3);
 
 			//add teacher to department (should be compared with teacher register)
 			d1.getEmployedTeachers().add(t1);

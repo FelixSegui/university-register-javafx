@@ -13,16 +13,14 @@ public class Course {
 
 	private ObservableList<Teacher> teachersAtCourse = FXCollections.observableArrayList();
 
-	public Course(String courseCode, String name, double courseCredits, String level, Teacher responsibleTeacher) {
-		this.courseCode = courseCode;
+	public Course(String name, double courseCredits, String level, Teacher responsibleTeacher) {
+		this.courseCode = createCourseCode();
 		this.name = name;
 		this.courseCredits = courseCredits;
 		this.level = level;
 		this.responsibleTeacher = responsibleTeacher;
 
 	}
-
-
 
 	@Override
 	public String toString() {
@@ -34,6 +32,15 @@ public class Course {
 	public String getCourseCode() {
 		return courseCode;
 
+	}
+	public String createCourseCode() {
+	
+		int min = 1000;
+		int max = 9999;
+		
+		int x = (int) (Math.random() * ((max - min) + 1) + min);
+		String courseCode = x + " ";
+		return courseCode;
 	}
 
 	public void setCourseCode(String courseCode) {
