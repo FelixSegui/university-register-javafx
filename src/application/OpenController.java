@@ -9,6 +9,7 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -196,6 +197,9 @@ public class OpenController {
 	private Button buttonRemoveTeacher;
 
 	// ----------------"Manage Departments tab" in Scene Builder-----------------
+	
+	@FXML
+	private Label labelResponse;
 	
 	@FXML
 	private  Label labelDepartmentName;
@@ -426,11 +430,13 @@ public class OpenController {
 				alert.showAndWait();
 			}
 				
-			
 		
 	}
 
-	// Update Teacher button
+	// Update Teacher button 
+	
+	//lägga till samma restriktioner här
+	
 	@FXML
 	private void buttonUpdateTeacher_Click(ActionEvent actionEvent) {
 		String teacherName = textFieldTeacherName.getText();
@@ -472,13 +478,21 @@ public class OpenController {
 		String deparmentBudgetAsString = textFieldDepartmentBudget.getText();
 		double departmentBudgetAsInt = Double.parseDouble(deparmentBudgetAsString);
 
+		if (departmentBudgetAsInt < 0) {
+			Alert alert = new Alert(AlertType.INFORMATION);
+			alert.setContentText("Budget can not be a negative value!");
+			alert.showAndWait();
+		//Lägg till varningar om det är tomt i textfields 
+			
+		} else {
+			
 		Department newDepartment = new Department(departmentName, departmentAddress, departmentBudgetAsInt);
 		departmentRegister.getListOfDepartments().add(newDepartment);
 		
 		tableViewDepartments.refresh();
-
+		
+		}
 	}
-
 	// Update Department button
 	@FXML
 	private void buttonUpdateDepartment_Click(ActionEvent actionEvent) {
@@ -536,8 +550,6 @@ public class OpenController {
 		
 	}
 	
-
-
 	// Vad gör dessa??
 	// Ingen aning men de känns viktiga /Rosa
 
@@ -787,7 +799,7 @@ public class OpenController {
 				comboBoxResponsibleTeacher.setValue(newSelection.getResponsibleTeacher());
 
 				listViewTeachersAtCourse.setItems(selectedCourse.getTeachersAtCourse());
-
+				listViewInformationAboutDepartment.refresh();
 				tableViewCourses.refresh();
 
 			}
@@ -929,25 +941,21 @@ public class OpenController {
 		// -----------------------------Tab Department-----------------------------
 		
 		
-		comboBoxOptionsManageDepartment.getItems().addAll("Create new department", "Update existing department", "Delete department");	
+		comboBoxOptionsManageDepartment.getItems().addAll("Create new department", "Update existing department", "Remove department");	
 
-		/*
-		 * om vi löser hur vi kan gömma textFields och liknande kan vi ha med detta
-		 * 
-		 * comboBoxOptionsOfFunctions.getItems().addAll("Add course" +
-		 * "Update course information" + "Delete course");
-		 * 
-		 * comboBoxOptionsOfFunctions.getSelectionModel().selectedItemProperty().
-		 * addListener((obs, oldSelection, newSelection) -> { if(newSelection != null) {
-		 * 
-		 * }
-		 * }); 
-		 */
+		labelResponse.setVisible(false);
+		labelDepartmentName.setVisible(false);
+		labelDepartmentAddress.setVisible(false);
+		labelDepartmentBudget.setVisible(false);
+		buttonCreateDepartment.setVisible(false);
+		buttonDeleteDepartment.setVisible(false);
+		buttonUpdateDepartment.setVisible(false);
+		textFieldDepartmentName.setVisible(false);
+		textFieldDepartmentAddress.setVisible(false);
+		textFieldDepartmentBudget.setVisible(false);
 
-		// Select teacher in Table view and get information in text fields (and text
-		// area)
-		tableViewDepartments.getSelectionModel().selectedItemProperty()
-				.addListener((obs, oldSelection, newSelection) -> {
+		// Select teacher in Table view and get information in text fields
+		tableViewDepartments.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
 					if (newSelection != null) {
 						Department selectedDepartment = tableViewDepartments.getSelectionModel().getSelectedItem();
 
@@ -958,87 +966,60 @@ public class OpenController {
 						textFieldDepartmentBudget.setText(departmentBudgetAsString);
 
 						listViewInformationAboutDepartment.setItems(newSelection.getEmployedTeachers());
-						
-						// setText(newSelection.getName() + "\n\nTeachers:" +
-						// newSelection.getEmployedTeachers().toString());
 
 					}
 				});
 		
-		// select option in combo box and make visible/invisible items
-		comboBoxOptionsManageDepartment.getSelectionModel().selectedItemProperty()
-				.addListener((obs, oldSelection, newSelection) -> {
+		
+		comboBoxOptionsManageDepartment.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
 					if (newSelection == "Create new department") {
-
-						textAreaTeacherOptionGuide.setText(
-								"Excellent choice!\nPlease enter teacher information in boxes below. All boxes should be filled.\nProceed by clicking create.");
-
-						comboBoxTeacherTitle.setVisible(true);
-						comboBoxTeacherDepartment.setVisible(true);
-						labelTeacherFullName.setVisible(true);
-						labelTeacherAddress.setVisible(true);
-						labelTeacherHourlySalary.setVisible(true);
-						labelTeacherTitle.setVisible(true);
-						labelTeacherDepartment.setVisible(true);
-						buttonAddTeacher.setVisible(true);
-						textFieldTeacherName.setVisible(true);
-						textFieldTeacherAddress.setVisible(true);
-						textFieldTeacherHourlySalary.setVisible(true);
+					
+						labelResponse.setVisible(true);
+						labelResponse.setText("Please fill in the boxes below.\nProceed by clicking create.");
 						
-						textFieldEmployeeID.setVisible(false);						
-						buttonUpdateTeacher.setVisible(false);
-						buttonRemoveTeacher.setVisible(false);
-						textFieldEmployeeID.setVisible(false);
-
-						textFieldTeacherName.clear();
-						textFieldTeacherAddress.clear();
-						textFieldTeacherHourlySalary.clear();
-						textFieldEmployeeID.clear();
+						labelDepartmentName.setVisible(true);
+						labelDepartmentAddress.setVisible(true);
+						labelDepartmentBudget.setVisible(true);
+						buttonCreateDepartment.setVisible(true);
+						buttonDeleteDepartment.setVisible(false);
+						buttonUpdateDepartment.setVisible(false);
+						textFieldDepartmentName.setVisible(true);
+						textFieldDepartmentAddress.setVisible(true);
+						textFieldDepartmentBudget.setVisible(true);
+						
+						textFieldDepartmentName.clear();
+						textFieldDepartmentAddress.clear();
+						textFieldDepartmentBudget.clear();
+						
 
 					} else if (newSelection == "Update existing department") {
-						textAreaTeacherOptionGuide.setText(
-								"Okay, I can help you with that.\nChoose a teacher in table and make your changes in boxes below, I will help you by filling the boxes with previouse information.\nProceed by clicking Update.");
+						labelResponse.setVisible(true);
+						labelResponse.setText("Please select a department in table above\nand make the necessary changes. \nProceed by clicking update.");
 
-						comboBoxTeacherTitle.setVisible(true);
-						comboBoxTeacherDepartment.setVisible(true);
-						labelTeacherFullName.setVisible(true);
-						labelTeacherAddress.setVisible(true);
-						labelTeacherHourlySalary.setVisible(true);
-						labelTeacherTitle.setVisible(true);
-						labelTeacherDepartment.setVisible(true);
-						labelTeacherIDCannotBeChanged.setVisible(true);
-						textFieldTeacherName.setVisible(true);
-						textFieldTeacherAddress.setVisible(true);
-						textFieldTeacherHourlySalary.setVisible(true);
-						textFieldEmployeeID.setVisible(true);
-						tableViewTeachers.setVisible(true);
+						labelDepartmentName.setVisible(true);
+						labelDepartmentAddress.setVisible(true);
+						labelDepartmentBudget.setVisible(true);
+						buttonCreateDepartment.setVisible(false);
+						buttonDeleteDepartment.setVisible(false);
+						buttonUpdateDepartment.setVisible(true);
+						textFieldDepartmentName.setVisible(true);
+						textFieldDepartmentAddress.setVisible(true);
+						textFieldDepartmentBudget.setVisible(true);
 
-						buttonUpdateTeacher.setVisible(true);
+					} else if (newSelection == "Remove department") {
+						labelResponse.setVisible(true);
+						labelResponse.setText("Please select the department you wish \nto remove in table above.\n\nProceed by clicking remove.");
 
-						buttonRemoveTeacher.setVisible(false);
-						buttonAddTeacher.setVisible(false);
-
-					} else if (newSelection == "Delete department") {
-
-						textAreaTeacherOptionGuide.setText(
-								"I am sorry to hear that you want to delete a teacher.\nPlease select the teacher that you would like to delete from table below.\nProceed by clicking Remove.");
-						tableViewTeachers.setVisible(true);
-						buttonRemoveTeacher.setVisible(true);
-						textFieldEmployeeID.setVisible(true);
-
-						comboBoxTeacherTitle.setVisible(false);
-						comboBoxTeacherDepartment.setVisible(false);
-						labelTeacherFullName.setVisible(false);
-						labelTeacherAddress.setVisible(false);
-						labelTeacherHourlySalary.setVisible(false);
-						labelTeacherTitle.setVisible(false);
-						labelTeacherDepartment.setVisible(false);
-						textFieldTeacherName.setVisible(false);
-						textFieldTeacherAddress.setVisible(false);
-						textFieldTeacherHourlySalary.setVisible(false);
-						buttonAddTeacher.setVisible(false);
-						buttonUpdateTeacher.setVisible(false);
-
+						labelDepartmentName.setVisible(false);
+						labelDepartmentAddress.setVisible(false);
+						labelDepartmentBudget.setVisible(false);
+						buttonCreateDepartment.setVisible(false);
+						buttonDeleteDepartment.setVisible(true);
+						buttonUpdateDepartment.setVisible(false);
+						textFieldDepartmentName.setVisible(false);
+						textFieldDepartmentAddress.setVisible(false);
+						textFieldDepartmentBudget.setVisible(false);
+						
 					}
 				});
 

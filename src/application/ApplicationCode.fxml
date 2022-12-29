@@ -53,42 +53,43 @@
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <TableView fx:id="tableViewDepartments" layoutX="23.0" layoutY="111.0" prefHeight="178.0" prefWidth="268.0">
+                        <TableView fx:id="tableViewDepartments" layoutX="14.0" layoutY="46.0" prefHeight="145.0" prefWidth="327.0">
                           <columns>
                             <TableColumn fx:id="columnDepartmentName" prefWidth="75.0" text="Name" />
-                            <TableColumn fx:id="columnDepartmentAddress" prefWidth="75.0" text="Address" />
-                              <TableColumn fx:id="columnDepartmentBudget" prefWidth="75.0" text="Budget" />
+                            <TableColumn fx:id="columnDepartmentAddress" prefWidth="140.0" text="Address" />
+                              <TableColumn fx:id="columnDepartmentBudget" prefWidth="77.0" text="Budget" />
                           </columns>
                            <columnResizePolicy>
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                         </TableView>
-                        <Label fx:id="labelDepartmentName" layoutX="35.0" layoutY="303.0" text="Name" />
-                        <Label fx:id="labelDepartmentAddress" layoutX="35.0" layoutY="349.0" text="Adress" />
-                        <Label fx:id="labelDepartmentBudget" layoutX="35.0" layoutY="395.0" text="Budget" />
-                        <TextField fx:id="textFieldDepartmentName" layoutX="131.0" layoutY="299.0" />
-                        <TextField fx:id="textFieldDepartmentAddress" layoutX="131.0" layoutY="345.0" />
-                        <TextField fx:id="textFieldDepartmentBudget" layoutX="131.0" layoutY="391.0" />
-                        <Button fx:id="buttonCreateDepartment" layoutX="35.0" layoutY="437.0" mnemonicParsing="false" onAction="#buttonAddDepartment_Click" text="Create" />
-                        <Button fx:id="buttonUpdateDepartment" layoutX="237.0" layoutY="437.0" mnemonicParsing="false" onAction="#buttonUpdateDepartment_Click" text="Update" />
-                        <Button fx:id="buttonDeleteDepartment" layoutX="104.0" layoutY="437.0" mnemonicParsing="false" onAction="#buttonRemoveDepartment_Click" text="Delete" />
-                        <Label fx:id="labelDepartmentDepartments" layoutX="25.0" layoutY="79.0" text="Departments">
+                        <Label fx:id="labelDepartmentName" layoutX="16.0" layoutY="312.0" text="Name" />
+                        <Label fx:id="labelDepartmentAddress" layoutX="16.0" layoutY="348.0" text="Adress" />
+                        <Label fx:id="labelDepartmentBudget" layoutX="16.0" layoutY="384.0" text="Budget" />
+                        <TextField fx:id="textFieldDepartmentName" layoutX="112.0" layoutY="308.0" />
+                        <TextField fx:id="textFieldDepartmentAddress" layoutX="112.0" layoutY="344.0" />
+                        <TextField fx:id="textFieldDepartmentBudget" layoutX="112.0" layoutY="380.0" />
+                        <Button fx:id="buttonCreateDepartment" layoutX="16.0" layoutY="426.0" mnemonicParsing="false" onAction="#buttonAddDepartment_Click" text="Create" />
+                        <Button fx:id="buttonUpdateDepartment" layoutX="218.0" layoutY="426.0" mnemonicParsing="false" onAction="#buttonUpdateDepartment_Click" text="Update" />
+                        <Button fx:id="buttonDeleteDepartment" layoutX="231.0" layoutY="211.0" mnemonicParsing="false" onAction="#buttonRemoveDepartment_Click" text="Remove" />
+                        <Label fx:id="labelDepartmentDepartments" layoutX="16.0" layoutY="14.0" text="Departments">
                            <font>
                               <Font size="21.0" />
                            </font>
                         </Label>
-                        <Label fx:id="labelDepartmentListOfTeachersAtDepartment" layoutX="358.0" layoutY="32.0" text="List of teachers at department">
+                        <Label fx:id="labelDepartmentListOfTeachersAtDepartment" layoutX="370.0" layoutY="39.0" text="List of teachers at selected department">
                            <font>
-                              <Font size="16.0" />
+                              <Font size="12.0" />
                            </font>
                         </Label>
-                        <ListView fx:id="listViewInformationAboutDepartment" layoutX="358.0" layoutY="66.0" prefHeight="200.0" prefWidth="200.0" />
+                        <ListView fx:id="listViewInformationAboutDepartment" layoutX="367.0" layoutY="60.0" prefHeight="164.0" prefWidth="200.0" />
                         <ImageView fitHeight="161.0" fitWidth="200.0" layoutX="611.0" layoutY="384.0">
                            <image>
                               <Image url="@../../../../Documents/contoso2.png" />
                            </image>
                         </ImageView>
-                        <ComboBox fx:id="comboBoxOptionsManageDepartment" layoutX="23.0" layoutY="40.0" prefHeight="26.0" prefWidth="195.0" promptText="What would you like to do?" />
+                        <ComboBox fx:id="comboBoxOptionsManageDepartment" layoutX="16.0" layoutY="211.0" prefHeight="26.0" prefWidth="195.0" promptText="What would you like to do?" />
+                        <Label fx:id="labelResponse" layoutX="16.0" layoutY="249.0" text="Response" />
                      </children></AnchorPane>
               </content>
             </Tab>
@@ -96,7 +97,7 @@
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="565.0" prefWidth="823.0">
                      <children>
-                        <TableView fx:id="tableViewTeachers" layoutX="38.0" layoutY="74.0" prefHeight="122.0" prefWidth="478.0">
+                        <TableView fx:id="tableViewTeachers" layoutX="38.0" layoutY="74.0" prefHeight="122.0" prefWidth="546.0">
                           <columns>
                             <TableColumn fx:id="columnTeacherName" prefWidth="57.0" text="Name" />
                             <TableColumn fx:id="columnTeacherID" prefWidth="51.0" text="ID" />
@@ -166,13 +167,13 @@
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="859.0" prefWidth="823.0">
                      <children>
-                        <TableView fx:id="tableViewCourses" layoutX="23.0" layoutY="55.0" prefHeight="164.0" prefWidth="531.0">
+                        <TableView fx:id="tableViewCourses" layoutX="23.0" layoutY="55.0" prefHeight="164.0" prefWidth="616.0">
                            <columns>
                               <TableColumn fx:id="columnCourseName" prefWidth="122.30049514770508" text="Name" />
                               <TableColumn fx:id="columnCourseCode" prefWidth="98.896484375" text="Course code" />
                               <TableColumn fx:id="columnCourseLevel" prefWidth="94.60350036621094" text="Level" />
                               <TableColumn fx:id="columnCourseCredits" prefWidth="77.82327270507812" text="Credits" />
-                              <TableColumn fx:id="columnCourseResponsibleTeacher" prefWidth="139.181884765625" text="Responsible teacher" />
+                              <TableColumn fx:id="columnCourseResponsibleTeacher" prefWidth="220.5" text="Responsible teacher" />
                            </columns>
                         </TableView>
                         <Label layoutX="22.0" layoutY="14.0" text="Courses">
