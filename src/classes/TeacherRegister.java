@@ -14,6 +14,8 @@ public class TeacherRegister {
 
 	// Methods
 
+	//Denna under behövs kanske inte?
+
 //Add teacher with employeeID
 	public void addTeacher(Teacher teacher) throws IllegalArgumentException {
 		if(listOfTeachers.contains(teacher.getEmployeeID())) {
@@ -37,8 +39,7 @@ public class TeacherRegister {
 		return null;
 	}
 
-	public void updateTeacher(String name, String address, String title, String employeeID, Department department,
-			double teacherHourlySalaryAsDouble) {
+	public void updateTeacher(String name, String address, String title, String employeeID, Department department, double teacherHourlySalaryAsDouble) {
 
 		Teacher teacher = findTeacherByEmployeeID(employeeID);
 		teacher.setName(name);
