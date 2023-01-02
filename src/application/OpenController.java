@@ -35,10 +35,6 @@ public class OpenController {
 	private TeacherRegister teacherRegister;
 	private CourseRegister courseRegister;
 	private DepartmentRegister departmentRegister;
-	// var tvungen att göra en ny. Hittade ingen annan lösning på att ge en kurs
-	// lärare
-//	private Teacher courseTaughtByTeachers;
-//	private Course teachersAtCourse;
 
 	// ---------------"Manage Courses tab" in Scene Builder------------------
 	@FXML
@@ -81,8 +77,6 @@ public class OpenController {
 	private ComboBox<String> comboBoxOptionsManageCourse;
 
 	// Namn
-	
-	
 
 	@FXML
 	private Button buttonAddCourse;
@@ -113,19 +107,19 @@ public class OpenController {
 
 	@FXML
 	private Label labelAssignTeacherToCourse;
-	
+
 	@FXML
 	private Label labelCourseResponse;
-	
+
 	@FXML
 	private Label labelCourseCode;
-	
+
 	@FXML
 	private Label labelCourseCodeResponse;
-	
+
 	@FXML
 	private Label labelCourseCodeInformation;
-	
+
 	// -------------"Manage Teachers Tab" in Scene Builder-------------------
 	@FXML
 	private TableView<Teacher> tableViewTeachers;
@@ -186,7 +180,7 @@ public class OpenController {
 
 	@FXML
 	private Label labelTeacherIDCannotBeChanged;
-	
+
 	@FXML
 	private Label labelTeacherResponse;
 
@@ -200,33 +194,33 @@ public class OpenController {
 	private Button buttonRemoveTeacher;
 
 	// ----------------"Manage Departments tab" in Scene Builder-----------------
-	
+
 	@FXML
 	private Label labelDepartmentResponse;
-	
-	@FXML
-	private  Label labelDepartmentName;
-	
-	@FXML
-	private  Label labelDepartmentAddress;
-	
-	@FXML
-	private  Label labelDepartmentBudget;
-	
-	@FXML
-	private  Label labelDepartmentDepartments;
-	
-	@FXML
-	private  Label labelDepartmentListOfTeachersAtDepartment;
-	
-	@FXML
-	private  Button buttonCreateDepartment;
 
 	@FXML
-	private  Button buttonUpdateDepartment;
+	private Label labelDepartmentName;
 
 	@FXML
-	private  Button buttonDeleteDepartment;
+	private Label labelDepartmentAddress;
+
+	@FXML
+	private Label labelDepartmentBudget;
+
+	@FXML
+	private Label labelDepartmentDepartments;
+
+	@FXML
+	private Label labelDepartmentListOfTeachersAtDepartment;
+
+	@FXML
+	private Button buttonCreateDepartment;
+
+	@FXML
+	private Button buttonUpdateDepartment;
+
+	@FXML
+	private Button buttonDeleteDepartment;
 
 	@FXML
 	private TableView<Department> tableViewDepartments;
@@ -239,7 +233,7 @@ public class OpenController {
 
 	@FXML
 	private TableColumn<Department, Double> columnDepartmentBudget;
-	
+
 	@FXML
 	private ComboBox<String> comboBoxOptionsManageDepartment;
 
@@ -267,25 +261,25 @@ public class OpenController {
 
 	@FXML
 	private TextField textFieldManageTeachingHours;
-	
+
 	@FXML
 	private ListView<Teacher> listViewTeacherManageTeachingHours;
-	
+
 	@FXML
 	private Label labelCourseInformation;
-	
+
 	@FXML
 	private Label labelTeacherInformation;
-	
+
 	@FXML
 	private Label labelEditTeachingHours;
-	
+
 	@FXML
 	private Button buttonAddTeachingHours;
-	
+
 	@FXML
 	private Button buttonRemoveTeachingHours;
-	
+
 	// ----------------------------Tab Course(buttons)----------------------------
 
 	// Add course button
@@ -297,44 +291,63 @@ public class OpenController {
 		String courseCreditsAsString = textFieldCourseCredits.getText();
 		double courseCreditsAsDouble = Double.parseDouble(courseCreditsAsString);
 		Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
-	
-		
 
 		if (courseCreditsAsDouble < 0) {
 			Alert alert = new Alert(Alert.AlertType.INFORMATION);
 			alert.setContentText("Course credits can not be a negative value!");
 			alert.showAndWait();
-		
-		} else {
-		Course newCourse = new Course(courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
-		responsibleTeacher.addTeachingCourse(newCourse);
-		newCourse.setResponsibleTeacher(responsibleTeacher);
-		courseRegister.getListOfCourses().add(newCourse);
 
-		Alert alert = new Alert(Alert.AlertType.INFORMATION);
-		alert.setContentText(courseName + " has been added with course code " + newCourse.getCourseCode());
-		alert.showAndWait();
-		
-		textFieldCourseName.clear();
-		textFieldCourseCredits.clear();
-		comboBoxCourseLevel.setValue(null);
-		comboBoxResponsibleTeacher.setValue(null);
-		labelCourseCodeResponse.setText(newCourse.getCourseCode());
+		} else if (courseLevel == "Third Cycle") {
 
-		listViewTeachersInTabCourse.refresh();
-		listViewTeachersAtCourse.refresh();
-		tableViewTeachers.refresh();
-		listViewInformationAboutDepartment.refresh();
-		
-		tableViewCourses.refresh();
-		}
-	 
+			Teacher tmpResponsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
+			if (tmpResponsibleTeacher.getTitle() == "Lecturer") {
+
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
+						+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
+				alert.showAndWait();
+
+				
+
+			} else if (tmpResponsibleTeacher.getTitle() == "Assistant Professor") {
+
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
+						+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
+				alert.showAndWait();
+
+				
+			}
+			else {
+				Course newCourse = new Course(courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
+				responsibleTeacher.addTeachingCourse(newCourse);
+				newCourse.setResponsibleTeacher(responsibleTeacher);
+				courseRegister.getListOfCourses().add(newCourse);
+
+				Alert newAlert = new Alert(Alert.AlertType.INFORMATION);
+				newAlert.setContentText(courseName + " has been added with course code " + newCourse.getCourseCode());
+				newAlert.showAndWait();
+
+				textFieldCourseName.clear();
+				textFieldCourseCredits.clear();
+				comboBoxCourseLevel.setValue(null);
+				comboBoxResponsibleTeacher.setValue(null);
+				labelCourseCodeResponse.setText(newCourse.getCourseCode());
+
+				listViewTeachersInTabCourse.refresh();
+				listViewTeachersAtCourse.refresh();
+				tableViewTeachers.refresh();
+				listViewInformationAboutDepartment.refresh();
+
+				tableViewCourses.refresh();
+			}
+		} 
 	}
 
 	// Update course button
 	@FXML
 	private void buttonUpdateCourse_Click(ActionEvent actionEvent) {
-		//String courseCode = ;
+		// String courseCode = ;
 		String courseName = textFieldCourseName.getText();
 		String courseCreditsAsString = textFieldCourseCredits.getText();
 		double courseCreditsAsDouble = Double.parseDouble(courseCreditsAsString);
@@ -342,6 +355,28 @@ public class OpenController {
 		Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
 		String courseCode = labelCourseCodeResponse.getText();
 
+		if (courseLevel == "Third Cycle") {
+
+			Teacher tmpResponsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
+			if (tmpResponsibleTeacher.getTitle() == "Lecturer") {
+
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
+						+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
+				alert.showAndWait();
+
+				
+
+			} else if (tmpResponsibleTeacher.getTitle() == "Assistant Professor") {
+
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
+						+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
+				alert.showAndWait();
+		
+			}
+			}
+		
 		courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
 
 		tableViewCourses.refresh();
@@ -355,13 +390,35 @@ public class OpenController {
 
 		tableViewCourses.refresh();
 
-	} 
+	}
 
 	@FXML
 	private void buttonAssignTeacherToCourse_CLick(ActionEvent actionEvent) {
 
 		Teacher teacherAtCourse = listViewTeachersInTabCourse.getSelectionModel().getSelectedItem();
 		if (teacherAtCourse != null) {
+			if (teacherAtCourse.getTitle() == "Lecturer") {
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(teacherAtCourse.getName() + " is a " + teacherAtCourse.getTitle()
+						+ ". Third cycle courses can only be taught by a Professor or Associate Professor");
+				alert.showAndWait();
+
+				Course tmpCourse = tableViewCourses.getSelectionModel().getSelectedItem();
+				if (tmpCourse.getLevel() == "Third Cycle") {
+					return;
+				}
+
+			} else if (teacherAtCourse.getTitle() == "Assistant Professor") {
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(teacherAtCourse.getName() + " is a " + teacherAtCourse.getTitle()
+						+ ". Third cycle courses can only be taught by a Professor or Associate Professor");
+				alert.showAndWait();
+
+				Course tmpCourse = tableViewCourses.getSelectionModel().getSelectedItem();
+				if (tmpCourse.getLevel() == "Third Cycle") {
+					return;
+				}
+			}
 
 			Course tmpCourse = tableViewCourses.getSelectionModel().getSelectedItem();
 			teacherAtCourse.addTeachingCourse(tmpCourse);
@@ -378,53 +435,51 @@ public class OpenController {
 
 	@FXML
 	private void buttonAddTeacher_Click(ActionEvent actionEvent) {
-		
-		String teacherName = textFieldTeacherName.getText();
-		String teacherAddress = textFieldTeacherAddress.getText();
-		String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
-		String hourlySalaryAsString = textFieldTeacherHourlySalary.getText();
-		double hourlySalary = Double.parseDouble(hourlySalaryAsString);
-		Department department = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
-	
-		
 		try {
+			String teacherName = textFieldTeacherName.getText();
+			String teacherAddress = textFieldTeacherAddress.getText();
+			String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
+			String hourlySalaryAsString = textFieldTeacherHourlySalary.getText();
+			double hourlySalary = Double.parseDouble(hourlySalaryAsString);
+			Department department = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
+
 			if (teacherName.contains(" ") == false) {
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText("Please fill in first and last name.");
 				alert.showAndWait();
-				
+
 			} else if (hourlySalary < 0) {
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText("Hourly salary can not be negative!");
 				alert.showAndWait();
-				
+
 			} else if (textFieldTeacherAddress.getText().trim().isEmpty()) {
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText("Address can not be left blank, please fill it in.");
 				alert.showAndWait();
-				
+
 			} else if (textFieldTeacherHourlySalary.getText().trim().isEmpty()) {
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText("Hourly salary can not be left blank, please fill it in.");
-				alert.showAndWait();	
-					
+				alert.showAndWait();
+
 			} else if (comboBoxTeacherTitle.getSelectionModel().isEmpty()) {
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText("Title can not be left blank, please choose a title.");
 				alert.showAndWait();
-				
+
 			} else if (comboBoxTeacherDepartment.getSelectionModel().isEmpty()) {
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText("Department can not be left blank, please choose a department.");
 				alert.showAndWait();
-				
+
 			} else {
-				 
+
 				Teacher newTeacher = new Teacher(teacherName, teacherAddress, teacherTitle, hourlySalary, department);
-				
+
 				teacherRegister.getListOfTeachers().add(newTeacher);
 				department.getEmployedTeachers().add(newTeacher);
-				
+
 				textFieldTeacherName.clear();
 				textFieldTeacherAddress.clear();
 				textFieldTeacherHourlySalary.clear();
@@ -438,24 +493,24 @@ public class OpenController {
 				textFieldEmployeeID.setText(newTeacher.getEmployeeID());
 
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText(teacherName + " with ID number " + newTeacher.getEmployeeID() + " has been successfully created");
-				alert.showAndWait();
-			} 
-			
-		} //Funkar inte
-			catch(NumberFormatException e) {
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText("Numbers only");
+				alert.setContentText(teacherName + " with ID number " + newTeacher.getEmployeeID()
+						+ " has been successfully created");
 				alert.showAndWait();
 			}
-				
-		
+
+		} // Funkar inte
+		catch (NumberFormatException e) {
+			Alert alert = new Alert(Alert.AlertType.INFORMATION);
+			alert.setContentText("Please enter salary as a numbers");
+			alert.showAndWait();
+		}
+
 	}
 
-	// Update Teacher button 
-	
-	//lägga till samma restriktioner här
-	
+	// Update Teacher button
+
+	// lägga till samma restriktioner här
+
 	@FXML
 	private void buttonUpdateTeacher_Click(ActionEvent actionEvent) {
 		String teacherName = textFieldTeacherName.getText();
@@ -496,28 +551,30 @@ public class OpenController {
 		String deparmentBudgetAsString = textFieldDepartmentBudget.getText();
 		double departmentBudgetAsInt = Double.parseDouble(deparmentBudgetAsString);
 
-		//Nåt är lite lurt med denna den funkar bara typ 1 gång
+		// Nåt är lite lurt med denna den funkar bara typ 1 gång
 		for (int i = 0; i < departmentRegister.getListOfDepartments().size(); i++) {
-			if(departmentRegister.getListOfDepartments().get(i).getName().equals(departmentName)) {
+			if (departmentRegister.getListOfDepartments().get(i).getName().equals(departmentName)) {
 				Alert alert = new Alert(AlertType.INFORMATION);
 				alert.setContentText("That name already exists, please choose another name.");
 				alert.showAndWait();
 				return;
+
 			} else if (departmentBudgetAsInt < 0) {
-					Alert alert = new Alert(AlertType.INFORMATION);
-					alert.setContentText("Budget can not be a negative value!");
-					alert.showAndWait();
-				//Lägg till varningar om det är tomt i textfields 
-		} else {
-		Department newDepartment = new Department(departmentName, departmentAddress, departmentBudgetAsInt);
-		departmentRegister.getListOfDepartments().add(newDepartment);
-		
-		tableViewDepartments.refresh();
-			
+				Alert alert = new Alert(AlertType.INFORMATION);
+				alert.setContentText("Budget can not be a negative value!");
+				alert.showAndWait();
+				// Lägg till varningar om det är tomt i textfields
+			} else {
+				Department newDepartment = new Department(departmentName, departmentAddress, departmentBudgetAsInt);
+				departmentRegister.getListOfDepartments().add(newDepartment);
+
+				tableViewDepartments.refresh();
+
 			}
 			return;
 		}
 	}
+
 	// Update Department button
 	@FXML
 	private void buttonUpdateDepartment_Click(ActionEvent actionEvent) {
@@ -534,8 +591,6 @@ public class OpenController {
 
 		tableViewDepartments.refresh();
 
-		tableViewDepartments.refresh();
-
 	}
 
 	@FXML
@@ -545,17 +600,18 @@ public class OpenController {
 		tableViewCourses.refresh();
 	}
 
-	// --------------------------Tab Manage teaching hours (Buttons)-------------------------
-	
+	// --------------------------Tab Manage teaching hours
+	// (Buttons)-------------------------
+
 	@FXML
 	private void buttonAddTeachingHours_Click(ActionEvent actionEvent) {
 		Course tmpCourse = comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem();
 		Teacher tmpTeacher = listViewTeacherManageTeachingHours.getSelectionModel().getSelectedItem();
-		
-		if(tmpTeacher != null) {
-		String hoursToBeAddedAsString = textFieldManageTeachingHours.getText();
+
+		if (tmpTeacher != null) {
+			String hoursToBeAddedAsString = textFieldManageTeachingHours.getText();
 			int hoursToBeAddedAsInt = Integer.parseInt(hoursToBeAddedAsString);
-			
+
 			if (tmpTeacher.getTeachingCourse().get(tmpCourse) + hoursToBeAddedAsInt > 3600) {
 				Alert alert = new Alert(AlertType.WARNING);
 				alert.setContentText("It is not allowed to work more than 3600 hours!");
@@ -565,26 +621,29 @@ public class OpenController {
 				alert.setContentText("Added hours can not be negative.");
 				alert.showAndWait();
 			} else {
-				
-			tmpTeacher.addHours(comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem(), hoursToBeAddedAsInt);
-		
-			textAreaManageTeachingHours.setText("Teacher:\t\t" + tmpTeacher.getName() + "\nCourse:\t\t\t" + tmpCourse + "\nHours taught:\t" + tmpTeacher.getTeachingCourse().get(tmpCourse).toString()+ "\n\n" + hoursToBeAddedAsInt + " hours were added.");
-			
+
+				tmpTeacher.addHours(comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem(),
+						hoursToBeAddedAsInt);
+
+				textAreaManageTeachingHours.setText("Teacher:\t\t" + tmpTeacher.getName() + "\nCourse:\t\t\t"
+						+ tmpCourse + "\nHours taught:\t" + tmpTeacher.getTeachingCourse().get(tmpCourse).toString()
+						+ "\n\n" + hoursToBeAddedAsInt + " hours were added.");
+
 			}
-			
+
 		}
 	}
-	
+
 	@FXML
 	private void buttonRemoveTeachingHours_Click(ActionEvent actionEvent) {
-		
+
 		Course tmpCourse = comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem();
 		Teacher tmpTeacher = listViewTeacherManageTeachingHours.getSelectionModel().getSelectedItem();
-		
-		if(tmpTeacher != null) {
-		String hoursToBeRemovedAsString = textFieldManageTeachingHours.getText();
+
+		if (tmpTeacher != null) {
+			String hoursToBeRemovedAsString = textFieldManageTeachingHours.getText();
 			int hoursToBeRemovedAsInt = Integer.parseInt(hoursToBeRemovedAsString);
-			
+
 			if (tmpTeacher.getTeachingCourse().get(tmpCourse) - hoursToBeRemovedAsInt < 0) {
 				Alert alert = new Alert(AlertType.WARNING);
 				alert.setContentText("Hours can not be negative.");
@@ -592,19 +651,19 @@ public class OpenController {
 			} else if (hoursToBeRemovedAsInt < 0) {
 				Alert alert = new Alert(AlertType.WARNING);
 				alert.setContentText("Removed hours can not be negative.");
-				alert.showAndWait();	
+				alert.showAndWait();
 			} else {
-			
-			tmpTeacher.removeHours(comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem(), hoursToBeRemovedAsInt);
-			
-			textAreaManageTeachingHours.setText("Teacher:\t\t" + tmpTeacher.getName() + "\nCourse:\t\t\t" + tmpCourse + "\nHours taught:\t" + tmpTeacher.getTeachingCourse().get(tmpCourse).toString() + "\n\n" + hoursToBeRemovedAsInt + " hours were removed.");
+
+				tmpTeacher.removeHours(comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem(),
+						hoursToBeRemovedAsInt);
+
+				textAreaManageTeachingHours.setText("Teacher:\t\t" + tmpTeacher.getName() + "\nCourse:\t\t\t"
+						+ tmpCourse + "\nHours taught:\t" + tmpTeacher.getTeachingCourse().get(tmpCourse).toString()
+						+ "\n\n" + hoursToBeRemovedAsInt + " hours were removed.");
 			}
-			}
-		
+		}
+
 	}
-	
-	// Vad gör dessa??
-	// Ingen aning men de känns viktiga /Rosa
 
 	public void setTeacherRegister(TeacherRegister teacherRegister) {
 		this.teacherRegister = teacherRegister;
@@ -674,8 +733,9 @@ public class OpenController {
 		textFieldDepartmentName.setVisible(false);
 		textFieldDepartmentAddress.setVisible(false);
 		textFieldDepartmentBudget.setVisible(false);
-		
-		// Set information in tab manage teaching hours invisible when no option is chosen.
+
+		// Set information in tab manage teaching hours invisible when no option is
+		// chosen.
 		labelTeacherInformation.setVisible(false);
 		labelEditTeachingHours.setVisible(false);
 		listViewTeacherManageTeachingHours.setVisible(false);
@@ -683,7 +743,7 @@ public class OpenController {
 		buttonAddTeachingHours.setVisible(false);
 		buttonRemoveTeachingHours.setVisible(false);
 		textAreaManageTeachingHours.setVisible(false);
-		
+
 		listViewTeacherManageTeachingHours.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
 		// Courses table view
@@ -735,7 +795,7 @@ public class OpenController {
 		comboBoxOptionsManageCourse.getSelectionModel().selectedItemProperty()
 				.addListener((obs, oldSelection, newSelection) -> {
 					if (newSelection == "Create new course") {
-						
+
 						labelCourseResponse.setVisible(true);
 						labelCourseResponse.setText(
 								"Please enter course information in \nboxes to the right. All boxes should\n be filled in.\n\nProceed by clicking create.");
@@ -766,7 +826,7 @@ public class OpenController {
 						comboBoxResponsibleTeacher.setValue(null);
 
 					} else if (newSelection == "Update existing course") {
-						
+
 						labelCourseResponse.setVisible(true);
 						labelCourseResponse.setText(
 								"Update information in the boxes to \nthe right. \n\nProceed by clicking update.");
@@ -781,7 +841,7 @@ public class OpenController {
 						labelCourseCode.setVisible(true);
 						labelCourseCodeResponse.setVisible(true);
 						labelCourseCodeInformation.setVisible(true);
-						
+
 						comboBoxCourseLevel.setVisible(true);
 						comboBoxResponsibleTeacher.setVisible(true);
 						textFieldCourseName.setVisible(true);
@@ -844,9 +904,10 @@ public class OpenController {
 					}
 
 				else if (newSelection == "Assign teacher to course") {
-					
-					labelCourseResponse.setVisible(true);
-					labelCourseResponse.setText("Please select a course from the table \nabove. \n\nProceed by clicking on a teacher to \nthe right and then proceed by \nclicking assign.");
+
+						labelCourseResponse.setVisible(true);
+						labelCourseResponse.setText(
+								"Please select a course from the table \nabove. \n\nProceed by clicking on a teacher to \nthe right and then proceed by \nclicking assign.");
 
 						labelAssignTeacherToCourse.setVisible(true);
 						labelTeachersAtCourse.setVisible(true);
@@ -882,7 +943,7 @@ public class OpenController {
 				comboBoxCourseLevel.setValue(newSelection.getLevel());
 				comboBoxResponsibleTeacher.setValue(newSelection.getResponsibleTeacher());
 				labelCourseCodeResponse.setText(newSelection.getCourseCode());
-				
+
 				listViewTeachersAtCourse.setItems(selectedCourse.getTeachersAtCourse());
 				listViewInformationAboutDepartment.refresh();
 				tableViewCourses.refresh();
@@ -910,7 +971,6 @@ public class OpenController {
 						labelTeacherResponse.setText(
 								"Please fill in all relevant information in the \nboxes to the right.\n\nProceed by clicking create.");
 
-
 						comboBoxTeacherTitle.setVisible(true);
 						comboBoxTeacherDepartment.setVisible(true);
 						labelTeacherFullName.setVisible(true);
@@ -923,8 +983,8 @@ public class OpenController {
 						textFieldTeacherName.setVisible(true);
 						textFieldTeacherAddress.setVisible(true);
 						textFieldTeacherHourlySalary.setVisible(true);
-						
-						textFieldEmployeeID.setVisible(false);						
+
+						textFieldEmployeeID.setVisible(false);
 						buttonUpdateTeacher.setVisible(false);
 						buttonRemoveTeacher.setVisible(false);
 						textFieldEmployeeID.setVisible(false);
@@ -1004,14 +1064,13 @@ public class OpenController {
 		});
 
 		// -----------------------------Tab Department-----------------------------
-		
-		
-		comboBoxOptionsManageDepartment.getItems().addAll("Create new department", "Update existing department", "Remove department");	
 
-		
+		comboBoxOptionsManageDepartment.getItems().addAll("Create new department", "Update existing department",
+				"Remove department");
 
 		// Select teacher in Table view and get information in text fields
-		tableViewDepartments.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+		tableViewDepartments.getSelectionModel().selectedItemProperty()
+				.addListener((obs, oldSelection, newSelection) -> {
 					if (newSelection != null) {
 						Department selectedDepartment = tableViewDepartments.getSelectionModel().getSelectedItem();
 
@@ -1025,14 +1084,14 @@ public class OpenController {
 
 					}
 				});
-		
-		
-		comboBoxOptionsManageDepartment.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+
+		comboBoxOptionsManageDepartment.getSelectionModel().selectedItemProperty()
+				.addListener((obs, oldSelection, newSelection) -> {
 					if (newSelection == "Create new department") {
-					
+
 						labelDepartmentResponse.setVisible(true);
 						labelDepartmentResponse.setText("Please fill in the boxes below.\nProceed by clicking create.");
-						
+
 						labelDepartmentName.setVisible(true);
 						labelDepartmentAddress.setVisible(true);
 						labelDepartmentBudget.setVisible(true);
@@ -1042,15 +1101,15 @@ public class OpenController {
 						textFieldDepartmentName.setVisible(true);
 						textFieldDepartmentAddress.setVisible(true);
 						textFieldDepartmentBudget.setVisible(true);
-						
+
 						textFieldDepartmentName.clear();
 						textFieldDepartmentAddress.clear();
 						textFieldDepartmentBudget.clear();
-						
 
 					} else if (newSelection == "Update existing department") {
 						labelDepartmentResponse.setVisible(true);
-						labelDepartmentResponse.setText("Please select a department in table above\nand make the necessary changes. \nProceed by clicking update.");
+						labelDepartmentResponse.setText(
+								"Please select a department in table above\nand make the necessary changes. \nProceed by clicking update.");
 
 						labelDepartmentName.setVisible(true);
 						labelDepartmentAddress.setVisible(true);
@@ -1064,7 +1123,8 @@ public class OpenController {
 
 					} else if (newSelection == "Remove department") {
 						labelDepartmentResponse.setVisible(true);
-						labelDepartmentResponse.setText("Please select the department you wish \nto remove in table above.\n\nProceed by clicking remove.");
+						labelDepartmentResponse.setText(
+								"Please select the department you wish \nto remove in table above.\n\nProceed by clicking remove.");
 
 						labelDepartmentName.setVisible(false);
 						labelDepartmentAddress.setVisible(false);
@@ -1075,50 +1135,50 @@ public class OpenController {
 						textFieldDepartmentName.setVisible(false);
 						textFieldDepartmentAddress.setVisible(false);
 						textFieldDepartmentBudget.setVisible(false);
-						
+
 					}
 				});
-
-		
 
 		// --------------------- Tab Manage teaching hours-------------------
 
 		// List of teachers in ComboBox in tab manage teaching hours
 		comboBoxCourseManageTeachingHours.setItems(courseRegister.getListOfCourses());
 
-		comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty().addListener((obsCourse, oldCourse, newCourse) -> {
-		if (newCourse != null) {
-				
-				labelTeacherInformation.setVisible(true);
-				listViewTeacherManageTeachingHours.setVisible(true);
-				
-				Course tmpCourse = comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem();
-				listViewTeacherManageTeachingHours.setItems(tmpCourse.getTeachersAtCourse());
-				
-			
-				listViewTeacherManageTeachingHours.getSelectionModel().selectedItemProperty().addListener((obs, oldTeacher, newTeacher) -> {
-					if (newTeacher != null) {
-						
-					
-						labelEditTeachingHours.setVisible(true);
-						textFieldManageTeachingHours.setVisible(true);
-						buttonAddTeachingHours.setVisible(true);
-						buttonRemoveTeachingHours.setVisible(true);
-						textAreaManageTeachingHours.setVisible(true); 
-						
-						if (newTeacher.getTeachingCourse().get(newCourse) == null) {
-							textAreaManageTeachingHours.setText("Zero hours");
-						
-						} else {
-							textAreaManageTeachingHours.setText("Teacher:\t\t" + newTeacher.getName() + "\nCourse:\t\t\t" + newCourse + "\nHours taught:\t" + newTeacher.getTeachingCourse().get(newCourse).toString());
-						
-						}
+		comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty()
+				.addListener((obsCourse, oldCourse, newCourse) -> {
+					if (newCourse != null) {
+
+						labelTeacherInformation.setVisible(true);
+						listViewTeacherManageTeachingHours.setVisible(true);
+
+						Course tmpCourse = comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem();
+						listViewTeacherManageTeachingHours.setItems(tmpCourse.getTeachersAtCourse());
+
+						listViewTeacherManageTeachingHours.getSelectionModel().selectedItemProperty()
+								.addListener((obs, oldTeacher, newTeacher) -> {
+									if (newTeacher != null) {
+
+										labelEditTeachingHours.setVisible(true);
+										textFieldManageTeachingHours.setVisible(true);
+										buttonAddTeachingHours.setVisible(true);
+										buttonRemoveTeachingHours.setVisible(true);
+										textAreaManageTeachingHours.setVisible(true);
+
+										if (newTeacher.getTeachingCourse().get(newCourse) == null) {
+											textAreaManageTeachingHours.setText("Zero hours");
+
+										} else {
+											textAreaManageTeachingHours.setText("Teacher:\t\t" + newTeacher.getName()
+													+ "\nCourse:\t\t\t" + newCourse + "\nHours taught:\t"
+													+ newTeacher.getTeachingCourse().get(newCourse).toString());
+
+										}
+									}
+
+								});
+
 					}
-				
-		
-			});
-				
-		}
-		});
-	
-}}
+				});
+
+	}
+}

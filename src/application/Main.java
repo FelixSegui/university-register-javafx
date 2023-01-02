@@ -33,7 +33,7 @@ public class Main extends Application {
 			Department d3 = new Department("English department", "Skolgatan 54", 80000);
 
 			// Test Data teacher register
-			Teacher t1 = new Teacher("Felix Segui", "Ullis 12a", "Assistant Professor", 100, d1);		
+			Teacher t1 = new Teacher("Felix Segui", "Ullis 12a", "Associate Professor", 100, d1);		
 			Teacher t2 = new Teacher("Rosie Smith", "VGs 12", "Professor", 160, d2);
 			Teacher t3 = new Teacher("Wednesday Addams", "Finagatan 232", "Professor", 180, d3);
 			Teacher t4 = new Teacher("Bob William", "Storvägen 99","Assistant Professor", 120, d2);
