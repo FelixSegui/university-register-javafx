@@ -486,12 +486,9 @@ public class OpenController {
 			double hourlySalary = Double.parseDouble(hourlySalaryAsString);
 			Department department = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
 
-			if (teacherName.contains(" ") == false) {
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText("Please fill in first and last name.");
-				alert.showAndWait();
-
-			} else if (hourlySalary < 0) {
+			//PROBLEM: har lagt till restriktioner i createEmployeeID så att namnet måste vara mist två bokstäver i för och efternamn, alerterna kommer upp men de läggs ändå till i listan som null.. :(
+			
+			 if (hourlySalary < 0) {
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText("Hourly salary can not be negative!");
 				alert.showAndWait();
@@ -536,18 +533,16 @@ public class OpenController {
 				textFieldEmployeeID.setText(newTeacher.getEmployeeID());
 
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText(teacherName + " with ID number " + newTeacher.getEmployeeID()
-						+ " has been successfully created");
+				alert.setContentText(teacherName + " with ID number " + newTeacher.getEmployeeID() + " has been successfully created");
 				alert.showAndWait();
 			}
 
-		} // Funkar inte
+		} 
 		catch (NumberFormatException e) {
-			Alert alert = new Alert(Alert.AlertType.INFORMATION);
-			alert.setContentText("Please enter salary as a numbers");
+			Alert alert = new Alert(Alert.AlertType.ERROR);
+			alert.setContentText("Please enter salary as a numbers!");
 			alert.showAndWait();
 		}
-
 	}
 
 	// Update Teacher button

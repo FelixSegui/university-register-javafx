@@ -12,6 +12,8 @@ import java.util.Iterator;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 
 public class Teacher {
 
@@ -62,22 +64,39 @@ public class Teacher {
 //create employee ID
 	public String createEmployeeID() {
 
-		String[] splitNames = Teacher.this.getName().split("\\ ", 2);
+		if (Teacher.this.getName().contains(" ")) {
+			String[] splitNames = Teacher.this.getName().split("\\ ", 2);
+			if (splitNames[0].length() < 2) {
+				Alert alert = new Alert(AlertType.ERROR);
+				alert.setContentText("First name is too short!");
+				alert.showAndWait();
+				return null;
+			} else if (splitNames[1].length() < 2) {
+					Alert alert = new Alert(AlertType.ERROR);
+					alert.setContentText("Last name is too short!");
+					alert.showAndWait();
+					return null;
+			} else {
+				String part1 = splitNames[0];
+				String part2 = splitNames[1];
 
-		String part1 = splitNames[0];
-		String part2 = splitNames[1];
+				part1 = part1.substring(0, 2).toLowerCase();
+				part2 = part2.substring(0, 2).toLowerCase();
+				int min = 1000;
+				int max = 9999;
 
-		part1 = part1.substring(0, 2).toLowerCase();
-		part2 = part2.substring(0, 2).toLowerCase();
-
-		int min = 1000;
-		int max = 9999;
-
-		int x = (int) (Math.random() * ((max - min) + 1) + min);
-		String teacherEmployeeID = part1 + x + part2;
-		return teacherEmployeeID;
-
+				int x = (int) (Math.random() * ((max - min) + 1) + min);
+				String teacherEmployeeID = part1 + x + part2;
+				return teacherEmployeeID;
+				}	
+			} else {	
+				Alert alert = new Alert(AlertType.ERROR);
+				alert.setContentText("Please write first and last name");
+				alert.showAndWait();
+				return null;
+			}
 	}
+	
 	// Getters and setters
 
 	public String getName() {
