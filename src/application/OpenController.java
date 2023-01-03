@@ -1,5 +1,6 @@
 package application;
 
+import java.lang.reflect.Array;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -297,87 +298,129 @@ public class OpenController {
 			alert.setContentText("Course credits can not be a negative value!");
 			alert.showAndWait();
 
-		} else if (courseLevel == "Third Cycle") {
+		}
 
-			Teacher tmpResponsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
-			if (tmpResponsibleTeacher.getTitle() == "Lecturer") {
+		else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
 
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
-						+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
-				alert.showAndWait();
+			Alert alert = new Alert(Alert.AlertType.INFORMATION);
+			alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
+					+ responsibleTeacher.getResponsibleTeacher()
+					+ ". A teacher may only be responsible for a maximum of three courses.");
+			alert.showAndWait();
+			return;
 
-				
+		}
+		/*
+		 * 
+		 * else if (courseLevel == "Third Cycle") {
+		 * 
+		 * Teacher tmpResponsibleTeacher =
+		 * comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem(); if
+		 * (tmpResponsibleTeacher.getTitle() == "Lecturer") {
+		 * 
+		 * Alert alert = new Alert(Alert.AlertType.INFORMATION);
+		 * alert.setContentText(responsibleTeacher.getName() + " is a " +
+		 * responsibleTeacher.getTitle() +
+		 * ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher."
+		 * ); alert.showAndWait();
+		 * 
+		 * 
+		 * 
+		 * } else if (tmpResponsibleTeacher.getTitle() == "Assistant Professor") {
+		 * 
+		 * Alert alert = new Alert(Alert.AlertType.INFORMATION);
+		 * alert.setContentText(responsibleTeacher.getName() + " is a " +
+		 * responsibleTeacher.getTitle() +
+		 * ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher."
+		 * ); alert.showAndWait();
+		 * 
+		 * 
+		 * }
+		 * 
+		 */
+		else {
 
-			} else if (tmpResponsibleTeacher.getTitle() == "Assistant Professor") {
+			Course newCourse = new Course(courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
+			responsibleTeacher.addTeachingCourse(newCourse);
+			responsibleTeacher.getResponsibleTeacher().add(newCourse);
+//				newCourse.setResponsibleTeacher(responsibleTeacher);
+			courseRegister.getListOfCourses().add(newCourse);
 
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
-						+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
-				alert.showAndWait();
+			Alert newAlert = new Alert(Alert.AlertType.INFORMATION);
+			newAlert.setContentText(courseName + " has been added with course code " + newCourse.getCourseCode());
+			newAlert.showAndWait();
 
-				
-			}
-			else {
-				Course newCourse = new Course(courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
-				responsibleTeacher.addTeachingCourse(newCourse);
-				newCourse.setResponsibleTeacher(responsibleTeacher);
-				courseRegister.getListOfCourses().add(newCourse);
+			textFieldCourseName.clear();
+			textFieldCourseCredits.clear();
+			comboBoxCourseLevel.setValue(null);
+			comboBoxResponsibleTeacher.setValue(null);
+			labelCourseCodeResponse.setText(newCourse.getCourseCode());
 
-				Alert newAlert = new Alert(Alert.AlertType.INFORMATION);
-				newAlert.setContentText(courseName + " has been added with course code " + newCourse.getCourseCode());
-				newAlert.showAndWait();
+			listViewTeachersInTabCourse.refresh();
+			listViewTeachersAtCourse.refresh();
+			tableViewTeachers.refresh();
+			listViewInformationAboutDepartment.refresh();
 
-				textFieldCourseName.clear();
-				textFieldCourseCredits.clear();
-				comboBoxCourseLevel.setValue(null);
-				comboBoxResponsibleTeacher.setValue(null);
-				labelCourseCodeResponse.setText(newCourse.getCourseCode());
-
-				listViewTeachersInTabCourse.refresh();
-				listViewTeachersAtCourse.refresh();
-				tableViewTeachers.refresh();
-				listViewInformationAboutDepartment.refresh();
-
-				tableViewCourses.refresh();
-			}
-		} 
+			tableViewCourses.refresh();
+		}
 	}
 
 	// Update course button
 	@FXML
 	private void buttonUpdateCourse_Click(ActionEvent actionEvent) {
-		// String courseCode = ;
+		Course courseToBeUpdated = tableViewCourses.getSelectionModel().getSelectedItem();
 		String courseName = textFieldCourseName.getText();
 		String courseCreditsAsString = textFieldCourseCredits.getText();
 		double courseCreditsAsDouble = Double.parseDouble(courseCreditsAsString);
 		String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
+		Teacher previousResponsibleTeacher = courseToBeUpdated.getResponsibleTeacher();
 		Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
 		String courseCode = labelCourseCodeResponse.getText();
 
 		if (courseLevel == "Third Cycle") {
 
-			Teacher tmpResponsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
-			if (tmpResponsibleTeacher.getTitle() == "Lecturer") {
+			if (responsibleTeacher.getTitle() == "Lecturer") {
 
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
 						+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
 				alert.showAndWait();
 
-				
-
-			} else if (tmpResponsibleTeacher.getTitle() == "Assistant Professor") {
+			} else if (responsibleTeacher.getTitle() == "Assistant Professor") {
 
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
 						+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
 				alert.showAndWait();
-		
+
 			}
-			}
+
+		} else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
+
+			Alert alert = new Alert(Alert.AlertType.INFORMATION);
+			alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
+					+ responsibleTeacher.getResponsibleTeacher()
+					+ ". A teacher may only be responsible for a maximum of three courses.");
+			alert.showAndWait();
+			return;
+
+		} 
 		
+		/* 	Försöker lösa det med 30 credits
+		  
+		
+		else if(responsibleTeacher.calculateTotalCredits() > 30) {
+			Alert alert = new Alert(Alert.AlertType.INFORMATION);
+			alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
+					+ responsibleTeacher.getResponsibleTeacher()
+					+ ". A teacher may only be responsible for a maximum of three courses.");
+			alert.showAndWait();
+			return;
+		}
+*/
 		courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
+		responsibleTeacher.getResponsibleTeacher().add(courseToBeUpdated);
+		previousResponsibleTeacher.getResponsibleTeacher().remove(courseToBeUpdated);
 
 		tableViewCourses.refresh();
 
@@ -702,6 +745,8 @@ public class OpenController {
 		textFieldCourseCredits.setVisible(false);
 		listViewTeachersInTabCourse.setVisible(false);
 		listViewTeachersAtCourse.setVisible(false);
+		// vet inte om det fungerar riktigt som jag tänkt. Trodde man skulle kunna lägga
+		// till flera samtidigt.
 		listViewTeachersAtCourse.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
 		// Set information in tab teacher invisible when no option is chosen.

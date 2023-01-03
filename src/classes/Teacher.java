@@ -39,9 +39,11 @@ public class Teacher {
 
 	@Override
 	public String toString() {
-		return this.getName() +",  " + this.employeeID;
+		return this.getName() + ",  " + this.employeeID;
 	}
 
+	// method add teacher teaching courses and calculate total credits for that
+	// teacher
 	public void addTeachingCourse(Course teachingCourse) {
 		this.teachingCourse.put(teachingCourse, 0);
 	}
@@ -50,15 +52,16 @@ public class Teacher {
 		int pastHours = teachingCourse.get(course);
 		this.teachingCourse.put(course, pastHours + hours);
 	}
+
 	public void removeHours(Course course, int hours) {
 		int pastHours = teachingCourse.get(course);
 		this.teachingCourse.put(course, pastHours - hours);
 	}
-	
-		
+
+
 //create employee ID
 	public String createEmployeeID() {
-		
+
 		String[] splitNames = Teacher.this.getName().split("\\ ", 2);
 
 		String part1 = splitNames[0];
@@ -73,7 +76,7 @@ public class Teacher {
 		int x = (int) (Math.random() * ((max - min) + 1) + min);
 		String teacherEmployeeID = part1 + x + part2;
 		return teacherEmployeeID;
-		
+
 	}
 	// Getters and setters
 
@@ -129,7 +132,7 @@ public class Teacher {
 		return responsibleTeacher;
 	}
 
-	public  HashMap<Course, Integer> getTeachingCourse() {
+	public HashMap<Course, Integer> getTeachingCourse() {
 		return teachingCourse;
 	}
 

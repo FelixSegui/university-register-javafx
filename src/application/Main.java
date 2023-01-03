@@ -90,6 +90,20 @@ public class Main extends Application {
 			courseRegister.getListOfCourses().add(c2);
 			courseRegister.getListOfCourses().add(c3);
 			courseRegister.getListOfCourses().add(c4);
+			
+			//add responsible teacher to course
+			c1.setResponsibleTeacher(t1);
+			c2.setResponsibleTeacher(t2);
+			c3.setResponsibleTeacher(t3);
+			c4.setResponsibleTeacher(t4);
+			
+			//
+			t1.getResponsibleTeacher().add(c1);
+			t2.getResponsibleTeacher().add(c2);
+			t3.getResponsibleTeacher().add(c3);
+			t4.getResponsibleTeacher().add(c4);
+
+
 
 			FXMLLoader contosoLoader = new FXMLLoader(getClass().getResource("ApplicationCode.fxml"));
 			AnchorPane root = new AnchorPane();
