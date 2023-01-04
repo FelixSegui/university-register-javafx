@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Random;
+import java.util.Set;
 import java.util.Iterator;
 
 import javafx.collections.FXCollections;
@@ -23,6 +24,7 @@ public class Teacher {
 	private String title;
 	private double hourlySalary;
 	private Department department;
+//	private double totalSalary;
 
 	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
 	private HashMap<Course, Integer> teachingCourse;
@@ -35,6 +37,7 @@ public class Teacher {
 		this.title = title;
 		this.hourlySalary = hourlySalary;
 		this.department = department;
+//		this.totalSalary=calculateTotalSalary();
 
 		this.teachingCourse = new HashMap<Course, Integer>();
 	}
@@ -44,8 +47,7 @@ public class Teacher {
 		return this.getName() + ",  " + this.employeeID;
 	}
 
-	// method add teacher teaching courses and calculate total credits for that
-	// teacher
+	// method add teacher teaching courses 
 	public void addTeachingCourse(Course teachingCourse) {
 		this.teachingCourse.put(teachingCourse, 0);
 	}
@@ -59,6 +61,21 @@ public class Teacher {
 		int pastHours = teachingCourse.get(course);
 		this.teachingCourse.put(course, pastHours - hours);
 	}
+
+	/*
+	
+	
+	// calculate cost for a teacher
+	public double calculateTotalSalary(Course course) {
+
+		int hoursWorked = teachingCourse.get(course);
+		
+		double totalSalary = this.hourlySalary * hoursWorked;
+
+		return totalSalary;
+	}
+
+*/
 
 
 //create employee ID
@@ -96,7 +113,7 @@ public class Teacher {
 				return null;
 			}
 	}
-	
+
 	// Getters and setters
 
 	public String getName() {

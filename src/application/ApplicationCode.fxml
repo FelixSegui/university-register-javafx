@@ -90,6 +90,7 @@
                         </ImageView>
                         <ComboBox fx:id="comboBoxOptionsManageDepartment" layoutX="16.0" layoutY="211.0" prefHeight="26.0" prefWidth="195.0" promptText="What would you like to do?" />
                         <Label fx:id="labelDepartmentResponse" layoutX="16.0" layoutY="249.0" text="Response" />
+                        <TextArea fx:id="textAreaEconomicalInformationAboutDepartment" layoutX="566.0" layoutY="60.0" prefHeight="164.0" prefWidth="200.0" />
                      </children></AnchorPane>
               </content>
             </Tab>

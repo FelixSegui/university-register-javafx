@@ -43,12 +43,15 @@ public class Main extends Application {
 			Course c2 = new Course("English literature", 30, "Second Cycle", t2);
 			Course c3 = new Course("Sociology", 15, "Third Cycle", t3);
 			Course c4 = new Course("Economic history", 15, "First Cycle", t4);
+			
+			
 
 			//add teacher to department (should be compared with teacher register)
 			d1.getEmployedTeachers().add(t1);
 			d2.getEmployedTeachers().add(t2);
 			d3.getEmployedTeachers().add(t3);
 			d3.getEmployedTeachers().add(t4);
+			
 			
 			// create employee ID for teachers
 			t1.createEmployeeID();

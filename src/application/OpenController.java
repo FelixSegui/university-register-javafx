@@ -251,6 +251,9 @@ public class OpenController {
 	 */
 	@FXML
 	private ListView<Teacher> listViewInformationAboutDepartment;
+	
+	@FXML
+	private TextArea textAreaEconomicalInformationAboutDepartment;
 
 	// ----------------"Manage teaching hours" in Scene Builder-------------------
 
@@ -310,34 +313,25 @@ public class OpenController {
 			return;
 
 		}
-		/*
-		 * 
-		 * else if (courseLevel == "Third Cycle") {
-		 * 
-		 * Teacher tmpResponsibleTeacher =
-		 * comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem(); if
-		 * (tmpResponsibleTeacher.getTitle() == "Lecturer") {
-		 * 
-		 * Alert alert = new Alert(Alert.AlertType.INFORMATION);
-		 * alert.setContentText(responsibleTeacher.getName() + " is a " +
-		 * responsibleTeacher.getTitle() +
-		 * ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher."
-		 * ); alert.showAndWait();
-		 * 
-		 * 
-		 * 
-		 * } else if (tmpResponsibleTeacher.getTitle() == "Assistant Professor") {
-		 * 
-		 * Alert alert = new Alert(Alert.AlertType.INFORMATION);
-		 * alert.setContentText(responsibleTeacher.getName() + " is a " +
-		 * responsibleTeacher.getTitle() +
-		 * ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher."
-		 * ); alert.showAndWait();
-		 * 
-		 * 
-		 * }
-		 * 
-		 */
+		else if (courseLevel == "Third Cycle" && responsibleTeacher.getTitle() == "Lecturer") {
+		  
+		  
+		  Alert alert = new Alert(Alert.AlertType.INFORMATION);
+		  alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle() +
+		  ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher."); 
+		  alert.showAndWait();
+		  
+		  }
+		  
+		   else if (courseLevel == "Third Cycle" && responsibleTeacher.getTitle() ==  "Assistant Professor") {
+		  
+		  Alert alert = new Alert(Alert.AlertType.INFORMATION);
+		  alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle() +
+		  ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher."); 
+		  alert.showAndWait();
+	  
+		  }
+		  	 
 		else {
 
 			Course newCourse = new Course(courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
@@ -813,6 +807,7 @@ public class OpenController {
 		columnDepartmentAddress.setCellValueFactory(new PropertyValueFactory<Department, String>("address"));
 		columnDepartmentBudget.setCellValueFactory(new PropertyValueFactory<Department, Double>("budget"));
 		tableViewDepartments.setItems(departmentRegister.getListOfDepartments());
+		
 
 		tableViewDepartments.refresh();
 
@@ -1108,11 +1103,13 @@ public class OpenController {
 		comboBoxOptionsManageDepartment.getItems().addAll("Create new department", "Update existing department",
 				"Remove department");
 
-		// Select teacher in Table view and get information in text fields
+		// Select teacher in Table view and get information in text fields and text area
 		tableViewDepartments.getSelectionModel().selectedItemProperty()
 				.addListener((obs, oldSelection, newSelection) -> {
 					if (newSelection != null) {
 						Department selectedDepartment = tableViewDepartments.getSelectionModel().getSelectedItem();
+	//					double calculateTotalCostsAsDouble = selectedDepartment.calculateTotalCosts();
+	//					String calculateTotalCostsAsString = String.valueOf(calculateTotalCostsAsDouble);
 
 						textFieldDepartmentName.setText(selectedDepartment.getName());
 						textFieldDepartmentAddress.setText(selectedDepartment.getAddress());
@@ -1121,6 +1118,7 @@ public class OpenController {
 						textFieldDepartmentBudget.setText(departmentBudgetAsString);
 
 						listViewInformationAboutDepartment.setItems(newSelection.getEmployedTeachers());
+	//					textAreaEconomicalInformationAboutDepartment.setText(calculateTotalCostsAsString);
 
 					}
 				});
