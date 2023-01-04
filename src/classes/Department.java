@@ -23,6 +23,26 @@ public class Department {
 	public String toString() {
 		return this.name;
 	}
+
+	
+	/*
+	
+	
+	public double calculateTotalCosts(Department department) {
+		
+		double totalCostsForDepartment = 0.0;
+		for(Teacher tmpCosts: employedTeachers) {
+			totalCostsForDepartment += tmpCosts.calculateTotalSalary();
+		}
+		
+		return totalCostsForDepartment;
+	}
+	
+	
+	
+	
+	*/
+	
 	
 	// Getters and setters
 
