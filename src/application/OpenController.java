@@ -362,6 +362,7 @@ public class OpenController {
 	// Update course button
 	@FXML
 	private void buttonUpdateCourse_Click(ActionEvent actionEvent) {
+		try {
 		Course courseToBeUpdated = tableViewCourses.getSelectionModel().getSelectedItem();
 		String courseName = textFieldCourseName.getText();
 		String courseCreditsAsString = textFieldCourseCredits.getText();
@@ -420,6 +421,8 @@ public class OpenController {
 
 	}
 
+		
+		
 	@FXML
 	private void buttonRemoveCourse_Click(ActionEvent actionEvent) {
 		Course courseToRemove = tableViewCourses.getSelectionModel().getSelectedItem();
