@@ -72,9 +72,6 @@ public class Teacher {
 		return totalSalary;
 	}
 
-	//create employee ID
-		public String createEmployeeID() {
-
 
 
 //create employee ID
