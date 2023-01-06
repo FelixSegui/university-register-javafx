@@ -62,38 +62,21 @@ public class Teacher {
 		this.teachingCourse.put(course, pastHours - hours);
 	}
 
-	/*
-	
-	
 	// calculate cost for a teacher
 	public double calculateTotalSalary(Course course) {
 
 		int hoursWorked = teachingCourse.get(course);
-		
 		double totalSalary = this.hourlySalary * hoursWorked;
 
 		return totalSalary;
 	}
 
-*/
-
-
-//create employee ID
-	public String createEmployeeID() {
+	//create employee ID
+		public String createEmployeeID() {
 
 		if (Teacher.this.getName().contains(" ")) {
 			String[] splitNames = Teacher.this.getName().split("\\ ", 2);
-			if (splitNames[0].length() < 2) {
-				Alert alert = new Alert(AlertType.ERROR);
-				alert.setContentText("First name is too short!");
-				alert.showAndWait();
-				return null;
-			} else if (splitNames[1].length() < 2) {
-					Alert alert = new Alert(AlertType.ERROR);
-					alert.setContentText("Last name is too short!");
-					alert.showAndWait();
-					return null;
-			} else {
+		
 				String part1 = splitNames[0];
 				String part2 = splitNames[1];
 
@@ -106,13 +89,10 @@ public class Teacher {
 				String teacherEmployeeID = part1 + x + part2;
 				return teacherEmployeeID;
 				}	
-			} else {	
-				Alert alert = new Alert(AlertType.ERROR);
-				alert.setContentText("Please write first and last name");
-				alert.showAndWait();
-				return null;
-			}
-	}
+			
+			return employeeID;
+		}
+		
 
 	// Getters and setters
 
@@ -170,6 +150,21 @@ public class Teacher {
 
 	public HashMap<Course, Integer> getTeachingCourse() {
 		return teachingCourse;
+	}
+
+	public double getTotalCredits(Teacher teacher) {
+		
+		double totalCredits = 0;
+	
+		for (Course course: responsibleTeacher) {
+			if (course.getResponsibleTeacher().equals(teacher)) {
+			
+				totalCredits += course.getCourseCredits();
+			}
+			
+		}
+		
+		return totalCredits;
 	}
 
 }

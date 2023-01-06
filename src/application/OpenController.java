@@ -301,17 +301,23 @@ public class OpenController {
 			alert.setContentText("Course credits can not be a negative value!");
 			alert.showAndWait();
 
-		}
-
-		else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
+		}	else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
 
 			Alert alert = new Alert(Alert.AlertType.INFORMATION);
 			alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
-					+ responsibleTeacher.getResponsibleTeacher()
-					+ ". A teacher may only be responsible for a maximum of three courses.");
+					+ responsibleTeacher.getResponsibleTeacher() + ". A teacher may only be responsible for a maximum of three courses.");
 			alert.showAndWait();
+			
 			return;
-
+			
+		}	
+		
+		else if(responsibleTeacher.getTotalCredits(responsibleTeacher) > 30) {
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(responsibleTeacher.getName() + " can not be responsible for more than 30 credits!");
+				alert.showAndWait();
+				return;
+		
 		}
 		else if (courseLevel == "Third Cycle" && responsibleTeacher.getTitle() == "Lecturer") {
 		  
@@ -399,19 +405,9 @@ public class OpenController {
 			return;
 
 		} 
+
 		
-		/* 	Försöker lösa det med 30 credits
-		  
-		
-		else if(responsibleTeacher.calculateTotalCredits() > 30) {
-			Alert alert = new Alert(Alert.AlertType.INFORMATION);
-			alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
-					+ responsibleTeacher.getResponsibleTeacher()
-					+ ". A teacher may only be responsible for a maximum of three courses.");
-			alert.showAndWait();
-			return;
-		}
-*/
+
 		courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
 		responsibleTeacher.getResponsibleTeacher().add(courseToBeUpdated);
 		previousResponsibleTeacher.getResponsibleTeacher().remove(courseToBeUpdated);
@@ -482,54 +478,73 @@ public class OpenController {
 
 			//PROBLEM: har lagt till restriktioner i createEmployeeID så att namnet måste vara mist två bokstäver i för och efternamn, alerterna kommer upp men de läggs ändå till i listan som null.. :(
 			
-			 if (hourlySalary < 0) {
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText("Hourly salary can not be negative!");
-				alert.showAndWait();
+			if (teacherName.contains(" ")) {
+				String[] splitNames = teacherName.split("\\ ", 2);
+				if (splitNames[0].length() < 2) {
+					Alert alert = new Alert(AlertType.ERROR);
+					alert.setContentText("First name is too short!");
+					alert.showAndWait();
+				} else if (splitNames[1].length() < 2) {
+					Alert alert = new Alert(AlertType.ERROR);
+					alert.setContentText("Last name is too short!");
+					alert.showAndWait();
+				}else{
+					 if (hourlySalary < 0) {
+							Alert alert = new Alert(Alert.AlertType.INFORMATION);
+							alert.setContentText("Hourly salary can not be negative!");
+							alert.showAndWait();
 
-			} else if (textFieldTeacherAddress.getText().trim().isEmpty()) {
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText("Address can not be left blank, please fill it in.");
-				alert.showAndWait();
+						} else if (textFieldTeacherAddress.getText().trim().isEmpty()) {
+							Alert alert = new Alert(Alert.AlertType.INFORMATION);
+							alert.setContentText("Address can not be left blank, please fill it in.");
+							alert.showAndWait();
 
-			} else if (textFieldTeacherHourlySalary.getText().trim().isEmpty()) {
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText("Hourly salary can not be left blank, please fill it in.");
-				alert.showAndWait();
+						} else if (textFieldTeacherHourlySalary.getText().trim().isEmpty()) {
+							Alert alert = new Alert(Alert.AlertType.INFORMATION);
+							alert.setContentText("Hourly salary can not be left blank, please fill it in.");
+							alert.showAndWait();
 
-			} else if (comboBoxTeacherTitle.getSelectionModel().isEmpty()) {
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText("Title can not be left blank, please choose a title.");
-				alert.showAndWait();
+						} else if (comboBoxTeacherTitle.getSelectionModel().isEmpty()) {
+							Alert alert = new Alert(Alert.AlertType.INFORMATION);
+							alert.setContentText("Title can not be left blank, please choose a title.");
+							alert.showAndWait();
 
-			} else if (comboBoxTeacherDepartment.getSelectionModel().isEmpty()) {
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText("Department can not be left blank, please choose a department.");
-				alert.showAndWait();
+						} else if (comboBoxTeacherDepartment.getSelectionModel().isEmpty()) {
+							Alert alert = new Alert(Alert.AlertType.INFORMATION);
+							alert.setContentText("Department can not be left blank, please choose a department.");
+							alert.showAndWait();
 
+						} else {
+
+							Teacher newTeacher = new Teacher(teacherName, teacherAddress, teacherTitle, hourlySalary, department);
+
+							teacherRegister.getListOfTeachers().add(newTeacher);
+							department.getEmployedTeachers().add(newTeacher);
+
+							textFieldTeacherName.clear();
+							textFieldTeacherAddress.clear();
+							textFieldTeacherHourlySalary.clear();
+							comboBoxTeacherTitle.setValue(null);
+							comboBoxTeacherDepartment.setValue(null);
+
+							listViewTeachersInTabCourse.refresh();
+							listViewTeachersAtCourse.refresh();
+							tableViewTeachers.refresh();
+							listViewInformationAboutDepartment.refresh();
+							
+
+							Alert alert = new Alert(Alert.AlertType.INFORMATION);
+							alert.setContentText(teacherName + " with ID number " + newTeacher.getEmployeeID() + " has been successfully created");
+							alert.showAndWait();
+						}
+				}
 			} else {
-
-				Teacher newTeacher = new Teacher(teacherName, teacherAddress, teacherTitle, hourlySalary, department);
-
-				teacherRegister.getListOfTeachers().add(newTeacher);
-				department.getEmployedTeachers().add(newTeacher);
-
-				textFieldTeacherName.clear();
-				textFieldTeacherAddress.clear();
-				textFieldTeacherHourlySalary.clear();
-				comboBoxTeacherTitle.setValue(null);
-				comboBoxTeacherDepartment.setValue(null);
-
-				listViewTeachersInTabCourse.refresh();
-				listViewTeachersAtCourse.refresh();
-				tableViewTeachers.refresh();
-				listViewInformationAboutDepartment.refresh();
-				textFieldEmployeeID.setText(newTeacher.getEmployeeID());
-
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText(teacherName + " with ID number " + newTeacher.getEmployeeID() + " has been successfully created");
+				Alert alert = new Alert(AlertType.ERROR);
+				alert.setContentText("Please write first and last name correctly.");
 				alert.showAndWait();
 			}
+
+			
 
 		} 
 		catch (NumberFormatException e) {
@@ -540,7 +555,6 @@ public class OpenController {
 	}
 
 	// Update Teacher button
-
 	// lägga till samma restriktioner här
 
 	@FXML
@@ -590,8 +604,9 @@ public class OpenController {
 				alert.setContentText("That name already exists, please choose another name.");
 				alert.showAndWait();
 				return;
-
-			} else if (departmentBudgetAsInt < 0) {
+			}
+		}
+			if (departmentBudgetAsInt < 0) {
 				Alert alert = new Alert(AlertType.INFORMATION);
 				alert.setContentText("Budget can not be a negative value!");
 				alert.showAndWait();
@@ -601,11 +616,10 @@ public class OpenController {
 				departmentRegister.getListOfDepartments().add(newDepartment);
 
 				tableViewDepartments.refresh();
-
 			}
 			return;
 		}
-	}
+	
 
 	// Update Department button
 	@FXML
@@ -1214,7 +1228,6 @@ public class OpenController {
 									}
 
 								});
-
 					}
 				});
 

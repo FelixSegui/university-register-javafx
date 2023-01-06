@@ -36,10 +36,8 @@ public class Department {
 		}
 		
 		return totalCostsForDepartment;
+		
 	}
-	
-	
-	
 	
 	*/
 	
