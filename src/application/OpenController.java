@@ -511,7 +511,7 @@ public class OpenController {
 			Department department = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
 
 			if (teacherName.contains(" ")) {
-				String[] splitNames = teacherName.split("\\ ", 2);
+				String[] splitNames = teacherName.split(" ", 2);
 				if (splitNames[0].length() < 2) {
 					Alert alert = new Alert(AlertType.ERROR);
 					alert.setContentText("First name is too short!");
@@ -525,15 +525,6 @@ public class OpenController {
 							Alert alert = new Alert(Alert.AlertType.INFORMATION);
 							alert.setContentText("Hourly salary can not be negative!");
 							alert.showAndWait();
-
-			// PROBLEM: har lagt till restriktioner i createEmployeeID så att namnet måste
-			// vara mist två bokstäver i för och efternamn, alerterna kommer upp men de
-			// läggs ändå till i listan som null.. :(
-
-			if (hourlySalary < 0) {
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText("Hourly salary can not be negative!");
-				alert.showAndWait();
 
 						} else if (textFieldTeacherAddress.getText().trim().isEmpty()) {
 							Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -578,41 +569,16 @@ public class OpenController {
 							alert.setContentText(teacherName + " with ID number " + newTeacher.getEmployeeID() + " has been successfully created");
 							alert.showAndWait();
 						}
+					}
 				}
-			} else {
+			
+				 else {
 				Alert alert = new Alert(AlertType.ERROR);
 				alert.setContentText("Please write first and last name correctly.");
 				alert.showAndWait();
 			}
 
-			
-
-		} 
-		catch (NumberFormatException e) {
-
-				Teacher newTeacher = new Teacher(teacherName, teacherAddress, teacherTitle, hourlySalary, department);
-
-				teacherRegister.getListOfTeachers().add(newTeacher);
-				department.getEmployedTeachers().add(newTeacher);
-
-				textFieldTeacherName.clear();
-				textFieldTeacherAddress.clear();
-				textFieldTeacherHourlySalary.clear();
-				comboBoxTeacherTitle.setValue(null);
-				comboBoxTeacherDepartment.setValue(null);
-
-				listViewTeachersInTabCourse.refresh();
-				listViewTeachersAtCourse.refresh();
-				tableViewTeachers.refresh();
-				listViewInformationAboutDepartment.refresh();
-				textFieldEmployeeID.setText(newTeacher.getEmployeeID());
-
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText(teacherName + " with ID number " + newTeacher.getEmployeeID()
-						+ " has been successfully created");
-				alert.showAndWait();
-			}
-
+		
 		} catch (NumberFormatException e) {
 
 			Alert alert = new Alert(Alert.AlertType.ERROR);
