@@ -323,7 +323,7 @@ public class OpenController {
 			
 		}	
 		
-		else if(responsibleTeacher.getTotalCredits(responsibleTeacher) > 30) {
+		else if(responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) {
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText(responsibleTeacher.getName() + " can not be responsible for more than 30 credits!");
 				alert.showAndWait();
