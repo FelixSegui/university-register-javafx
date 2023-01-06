@@ -1,6 +1,7 @@
 package application;
 
 import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -63,6 +64,9 @@ public class OpenController {
 	private TextField textFieldCourseCredits;
 
 	@FXML
+	private TextField textFieldTotalCostsForCourse;
+
+	@FXML
 	private ListView<Teacher> listViewTeachersAtCourse;
 
 	@FXML
@@ -113,6 +117,9 @@ public class OpenController {
 	private Label labelCourseResponse;
 
 	@FXML
+	private Label labelCourseCostsResponse;
+
+	@FXML
 	private Label labelCourseCode;
 
 	@FXML
@@ -120,6 +127,9 @@ public class OpenController {
 
 	@FXML
 	private Label labelCourseCodeInformation;
+
+	@FXML
+	private Label labelTotalCostsForCourse;
 
 	// -------------"Manage Teachers Tab" in Scene Builder-------------------
 	@FXML
@@ -251,7 +261,7 @@ public class OpenController {
 	 */
 	@FXML
 	private ListView<Teacher> listViewInformationAboutDepartment;
-	
+
 	@FXML
 	private TextArea textAreaEconomicalInformationAboutDepartment;
 
@@ -289,6 +299,7 @@ public class OpenController {
 	// Add course button
 	@FXML
 	private void buttonAddCourse_Click(ActionEvent actionEvent) {
+
 		String courseName = textFieldCourseName.getText();
 		String courseCode = labelCourseCodeResponse.getText();
 		String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
@@ -381,12 +392,31 @@ public class OpenController {
 
 			if (responsibleTeacher.getTitle() == "Lecturer") {
 
+		try {
+			String courseName = textFieldCourseName.getText();
+			String courseCode = labelCourseCodeResponse.getText();
+			String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
+			String courseCreditsAsString = textFieldCourseCredits.getText();
+			double courseCreditsAsDouble = Double.parseDouble(courseCreditsAsString);
+			Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
+
+			if (courseCreditsAsDouble < 0) {
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
-						+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
+				alert.setContentText("Course credits can not be a negative value!");
 				alert.showAndWait();
 
-			} else if (responsibleTeacher.getTitle() == "Assistant Professor") {
+			}
+
+			else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
+
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
+						+ responsibleTeacher.getResponsibleTeacher()
+						+ ". A teacher may only be responsible for a maximum of three courses.");
+				alert.showAndWait();
+				return;
+
+			} else if (courseLevel == "Third Cycle" && responsibleTeacher.getTitle() == "Lecturer") {
 
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
@@ -395,14 +425,13 @@ public class OpenController {
 
 			}
 
-		} else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
+			else if (courseLevel == "Third Cycle" && responsibleTeacher.getTitle() == "Assistant Professor") {
 
-			Alert alert = new Alert(Alert.AlertType.INFORMATION);
-			alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
-					+ responsibleTeacher.getResponsibleTeacher()
-					+ ". A teacher may only be responsible for a maximum of three courses.");
-			alert.showAndWait();
-			return;
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
+						+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
+				alert.showAndWait();
+
 
 		} 
 
@@ -412,7 +441,117 @@ public class OpenController {
 		responsibleTeacher.getResponsibleTeacher().add(courseToBeUpdated);
 		previousResponsibleTeacher.getResponsibleTeacher().remove(courseToBeUpdated);
 
-		tableViewCourses.refresh();
+			}
+
+			else {
+
+				Course newCourse = new Course(courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
+				responsibleTeacher.addTeachingCourse(newCourse);
+				responsibleTeacher.getResponsibleTeacher().add(newCourse);
+//				newCourse.setResponsibleTeacher(responsibleTeacher);
+				courseRegister.getListOfCourses().add(newCourse);
+
+				Alert newAlert = new Alert(Alert.AlertType.INFORMATION);
+				newAlert.setContentText(courseName + " has been added with course code " + newCourse.getCourseCode());
+				newAlert.showAndWait();
+
+				textFieldCourseName.clear();
+				textFieldCourseCredits.clear();
+				comboBoxCourseLevel.setValue(null);
+				comboBoxResponsibleTeacher.setValue(null);
+				labelCourseCodeResponse.setText(newCourse.getCourseCode());
+
+				listViewTeachersInTabCourse.refresh();
+				listViewTeachersAtCourse.refresh();
+				tableViewTeachers.refresh();
+				listViewInformationAboutDepartment.refresh();
+
+				tableViewCourses.refresh();
+
+			}
+		} catch (NullPointerException e) {
+			Alert alert = new Alert(Alert.AlertType.ERROR);
+			alert.setContentText("Please make sure that all boxes are filled.");
+			alert.showAndWait();
+		} catch (NumberFormatException e) {
+			Alert alert = new Alert(Alert.AlertType.ERROR);
+			alert.setContentText("Please enter course credit as a numbers!");
+			alert.showAndWait();
+		}
+	}
+
+
+	// Update course button
+	@FXML
+	private void buttonUpdateCourse_Click(ActionEvent actionEvent) {
+		try {
+			Course courseToBeUpdated = tableViewCourses.getSelectionModel().getSelectedItem();
+			String courseName = textFieldCourseName.getText();
+			String courseCreditsAsString = textFieldCourseCredits.getText();
+			double courseCreditsAsDouble = Double.parseDouble(courseCreditsAsString);
+			String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
+			Teacher previousResponsibleTeacher = courseToBeUpdated.getResponsibleTeacher();
+			Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
+			String courseCode = labelCourseCodeResponse.getText();
+
+			if (courseLevel == "Third Cycle") {
+
+				if (responsibleTeacher.getTitle() == "Lecturer") {
+
+					Alert alert = new Alert(Alert.AlertType.INFORMATION);
+					alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
+							+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
+					alert.showAndWait();
+
+				} else if (responsibleTeacher.getTitle() == "Assistant Professor") {
+
+					Alert alert = new Alert(Alert.AlertType.INFORMATION);
+					alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
+							+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
+					alert.showAndWait();
+
+				}
+
+			} else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
+
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
+						+ responsibleTeacher.getResponsibleTeacher()
+						+ ". A teacher may only be responsible for a maximum of three courses.");
+				alert.showAndWait();
+				return;
+
+			}
+
+			/*
+			 * Försöker lösa det med 30 credits
+			 * 
+			 * 
+			 * else if(responsibleTeacher.calculateTotalCredits() > 30) { Alert alert = new
+			 * Alert(Alert.AlertType.INFORMATION);
+			 * alert.setContentText(responsibleTeacher.getName() +
+			 * " is already responsible for " + responsibleTeacher.getResponsibleTeacher() +
+			 * ". A teacher may only be responsible for a maximum of three courses.");
+			 * alert.showAndWait(); return; }
+			 */
+			courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
+			responsibleTeacher.getResponsibleTeacher().add(courseToBeUpdated);
+			previousResponsibleTeacher.getResponsibleTeacher().remove(courseToBeUpdated);
+
+			tableViewCourses.refresh();
+
+		}
+
+		catch (NullPointerException e) {
+			Alert alert = new Alert(Alert.AlertType.ERROR);
+			alert.setContentText(
+					"Please first select a teacher to update from table, or choose another option for managing courses.");
+			alert.showAndWait();
+		} catch (NumberFormatException e) {
+			Alert alert = new Alert(Alert.AlertType.ERROR);
+			alert.setContentText("Please enter course credit as a numbers!");
+			alert.showAndWait();
+		}
 
 	}
 
@@ -494,6 +633,15 @@ public class OpenController {
 							alert.setContentText("Hourly salary can not be negative!");
 							alert.showAndWait();
 
+			// PROBLEM: har lagt till restriktioner i createEmployeeID så att namnet måste
+			// vara mist två bokstäver i för och efternamn, alerterna kommer upp men de
+			// läggs ändå till i listan som null.. :(
+
+			if (hourlySalary < 0) {
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText("Hourly salary can not be negative!");
+				alert.showAndWait();
+
 						} else if (textFieldTeacherAddress.getText().trim().isEmpty()) {
 							Alert alert = new Alert(Alert.AlertType.INFORMATION);
 							alert.setContentText("Address can not be left blank, please fill it in.");
@@ -548,6 +696,32 @@ public class OpenController {
 
 		} 
 		catch (NumberFormatException e) {
+
+				Teacher newTeacher = new Teacher(teacherName, teacherAddress, teacherTitle, hourlySalary, department);
+
+				teacherRegister.getListOfTeachers().add(newTeacher);
+				department.getEmployedTeachers().add(newTeacher);
+
+				textFieldTeacherName.clear();
+				textFieldTeacherAddress.clear();
+				textFieldTeacherHourlySalary.clear();
+				comboBoxTeacherTitle.setValue(null);
+				comboBoxTeacherDepartment.setValue(null);
+
+				listViewTeachersInTabCourse.refresh();
+				listViewTeachersAtCourse.refresh();
+				tableViewTeachers.refresh();
+				listViewInformationAboutDepartment.refresh();
+				textFieldEmployeeID.setText(newTeacher.getEmployeeID());
+
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(teacherName + " with ID number " + newTeacher.getEmployeeID()
+						+ " has been successfully created");
+				alert.showAndWait();
+			}
+
+		} catch (NumberFormatException e) {
+
 			Alert alert = new Alert(Alert.AlertType.ERROR);
 			alert.setContentText("Please enter salary as a numbers!");
 			alert.showAndWait();
@@ -748,9 +922,9 @@ public class OpenController {
 		textFieldCourseCredits.setVisible(false);
 		listViewTeachersInTabCourse.setVisible(false);
 		listViewTeachersAtCourse.setVisible(false);
-		// vet inte om det fungerar riktigt som jag tänkt. Trodde man skulle kunna lägga
-		// till flera samtidigt.
-		listViewTeachersAtCourse.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+		textFieldTotalCostsForCourse.setVisible(false);
+		labelTotalCostsForCourse.setVisible(false);
+
 
 		// Set information in tab teacher invisible when no option is chosen.
 		comboBoxTeacherTitle.setVisible(false);
@@ -821,18 +995,41 @@ public class OpenController {
 		columnDepartmentAddress.setCellValueFactory(new PropertyValueFactory<Department, String>("address"));
 		columnDepartmentBudget.setCellValueFactory(new PropertyValueFactory<Department, Double>("budget"));
 		tableViewDepartments.setItems(departmentRegister.getListOfDepartments());
-		
 
 		tableViewDepartments.refresh();
 
 		// -------------------------------Tab Course-------------------------------
+
+		// Select Course in Table view and get information in text fields (and in
+		// listView)
+		tableViewCourses.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+			if (newSelection != null) {
+				Course selectedCourse = tableViewCourses.getSelectionModel().getSelectedItem();
+				textFieldCourseName.setText(selectedCourse.getName());
+				double courseCreditsAsDouble = selectedCourse.getCourseCredits();
+				String courseCreditsAsString = String.valueOf(courseCreditsAsDouble);
+				textFieldCourseCredits.setText(courseCreditsAsString);
+				double totalCostsAsDouble = selectedCourse.calculateTotalCostsForCourse(selectedCourse);
+				String totalCostsAsString = String.valueOf(totalCostsAsDouble);
+				textFieldTotalCostsForCourse.setText(totalCostsAsString);
+
+				comboBoxCourseLevel.setValue(newSelection.getLevel());
+				comboBoxResponsibleTeacher.setValue(newSelection.getResponsibleTeacher());
+				labelCourseCodeResponse.setText(newSelection.getCourseCode());
+
+				listViewTeachersAtCourse.setItems(selectedCourse.getTeachersAtCourse());
+				listViewInformationAboutDepartment.refresh();
+				tableViewCourses.refresh();
+
+			}
+		});
 
 		// Create list of levels in ComboBox in tab Course
 		comboBoxCourseLevel.getItems().addAll("First Cycle", "Second Cycle", "Third Cycle");
 
 		// Create list of options to execute in tab Course
 		comboBoxOptionsManageCourse.getItems().addAll("Create new course", "Update existing course", "Remove course",
-				"Display teachers at a course", "Assign teacher to course");
+				"Display teachers and costs at a course", "Assign teacher to course");
 
 		// Create list of teachers in ComboBox in tab Course
 		comboBoxResponsibleTeacher.setItems(teacherRegister.getListOfTeachers());
@@ -860,6 +1057,7 @@ public class OpenController {
 						comboBoxResponsibleTeacher.setVisible(true);
 						textFieldCourseName.setVisible(true);
 						textFieldCourseCredits.setVisible(true);
+						
 						labelCourseCode.setVisible(false);
 						labelCourseCodeResponse.setVisible(false);
 						labelCourseCodeInformation.setVisible(false);
@@ -868,6 +1066,8 @@ public class OpenController {
 						labelTeachersAtCourse.setVisible(false);
 						listViewTeachersInTabCourse.setVisible(false);
 						listViewTeachersAtCourse.setVisible(false);
+						textFieldTotalCostsForCourse.setVisible(false);
+						labelTotalCostsForCourse.setVisible(false);
 
 						textFieldCourseName.clear();
 						textFieldCourseCredits.clear();
@@ -890,7 +1090,6 @@ public class OpenController {
 						labelCourseCode.setVisible(true);
 						labelCourseCodeResponse.setVisible(true);
 						labelCourseCodeInformation.setVisible(true);
-
 						comboBoxCourseLevel.setVisible(true);
 						comboBoxResponsibleTeacher.setVisible(true);
 						textFieldCourseName.setVisible(true);
@@ -901,6 +1100,8 @@ public class OpenController {
 						labelTeachersAtCourse.setVisible(false);
 						listViewTeachersInTabCourse.setVisible(false);
 						listViewTeachersAtCourse.setVisible(false);
+						textFieldTotalCostsForCourse.setVisible(false);
+						labelTotalCostsForCourse.setVisible(false);
 
 					}
 
@@ -921,18 +1122,22 @@ public class OpenController {
 						comboBoxResponsibleTeacher.setVisible(false);
 						textFieldCourseName.setVisible(false);
 						textFieldCourseCredits.setVisible(false);
-
 						buttonAssignTeacherToCourse.setVisible(false);
 						labelAssignTeacherToCourse.setVisible(false);
 						labelTeachersAtCourse.setVisible(false);
 						listViewTeachersInTabCourse.setVisible(false);
 						listViewTeachersAtCourse.setVisible(false);
+						textFieldTotalCostsForCourse.setVisible(false);
+						labelTotalCostsForCourse.setVisible(false);
+						
 
-					} else if (newSelection == "Display teachers at a course") {
-						labelCourseResponse.setVisible(true);
+					} else if (newSelection == "Display teachers and costs at a course") {
 						labelCourseResponse.setText(
 								"Select a course in table above. \nTeachers at the chosen course will \nbe shown to the right.");
 
+						labelCourseResponse.setVisible(true);
+						textFieldTotalCostsForCourse.setVisible(true);
+						labelTotalCostsForCourse.setVisible(true);
 						listViewTeachersAtCourse.setVisible(true);
 						labelTeachersAtCourse.setVisible(true);
 
@@ -975,30 +1180,12 @@ public class OpenController {
 						comboBoxResponsibleTeacher.setVisible(false);
 						textFieldCourseName.setVisible(false);
 						textFieldCourseCredits.setVisible(false);
+						textFieldTotalCostsForCourse.setVisible(false);
+						labelTotalCostsForCourse.setVisible(false);
 
 					}
 
 				});
-
-		// Select Course in Table view and get information in text fields (and in
-		// listView)
-		tableViewCourses.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-			if (newSelection != null) {
-				Course selectedCourse = tableViewCourses.getSelectionModel().getSelectedItem();
-				textFieldCourseName.setText(selectedCourse.getName());
-				double courseCreditsAsDouble = selectedCourse.getCourseCredits();
-				String courseCreditsAsString = String.valueOf(courseCreditsAsDouble);
-				textFieldCourseCredits.setText(courseCreditsAsString);
-				comboBoxCourseLevel.setValue(newSelection.getLevel());
-				comboBoxResponsibleTeacher.setValue(newSelection.getResponsibleTeacher());
-				labelCourseCodeResponse.setText(newSelection.getCourseCode());
-
-				listViewTeachersAtCourse.setItems(selectedCourse.getTeachersAtCourse());
-				listViewInformationAboutDepartment.refresh();
-				tableViewCourses.refresh();
-
-			}
-		});
 
 		// -----------------------------Tab Teacher-----------------------------
 
@@ -1122,8 +1309,10 @@ public class OpenController {
 				.addListener((obs, oldSelection, newSelection) -> {
 					if (newSelection != null) {
 						Department selectedDepartment = tableViewDepartments.getSelectionModel().getSelectedItem();
-	//					double calculateTotalCostsAsDouble = selectedDepartment.calculateTotalCosts();
-	//					String calculateTotalCostsAsString = String.valueOf(calculateTotalCostsAsDouble);
+						// double calculateTotalCostsAsDouble =
+						// selectedDepartment.calculateTotalCosts();
+						// String calculateTotalCostsAsString =
+						// String.valueOf(calculateTotalCostsAsDouble);
 
 						textFieldDepartmentName.setText(selectedDepartment.getName());
 						textFieldDepartmentAddress.setText(selectedDepartment.getAddress());
@@ -1132,7 +1321,7 @@ public class OpenController {
 						textFieldDepartmentBudget.setText(departmentBudgetAsString);
 
 						listViewInformationAboutDepartment.setItems(newSelection.getEmployedTeachers());
-	//					textAreaEconomicalInformationAboutDepartment.setText(calculateTotalCostsAsString);
+						// textAreaEconomicalInformationAboutDepartment.setText(calculateTotalCostsAsString);
 
 					}
 				});

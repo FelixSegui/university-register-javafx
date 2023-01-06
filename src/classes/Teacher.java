@@ -62,6 +62,7 @@ public class Teacher {
 		this.teachingCourse.put(course, pastHours - hours);
 	}
 
+
 	// calculate cost for a teacher
 	public double calculateTotalSalary(Course course) {
 
@@ -73,6 +74,11 @@ public class Teacher {
 
 	//create employee ID
 		public String createEmployeeID() {
+
+
+
+//create employee ID
+	public String createEmployeeID() {
 
 		if (Teacher.this.getName().contains(" ")) {
 			String[] splitNames = Teacher.this.getName().split("\\ ", 2);

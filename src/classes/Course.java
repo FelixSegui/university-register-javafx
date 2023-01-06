@@ -89,5 +89,17 @@ public class Course {
 		String courseCode = x + " ";
 		return courseCode;
 	}
+	
+	public double calculateTotalCostsForCourse(Course course) {
+		
+		double initialCostsForCourse = 0 ;
+		for(Teacher costsPerTeacher: teachersAtCourse) {
+			initialCostsForCourse += costsPerTeacher.calculateTotalSalary(course);
+		}
+		
+		return initialCostsForCourse;
+		
+		
+	}
 		
 }
