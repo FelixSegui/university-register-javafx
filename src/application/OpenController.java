@@ -376,6 +376,9 @@ public class OpenController {
 		}
 	}
 
+
+
+
 	// Update course button
 	@FXML
 	private void buttonUpdateCourse_Click(ActionEvent actionEvent) {
