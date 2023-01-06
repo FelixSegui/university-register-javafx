@@ -62,7 +62,7 @@ public class Teacher {
 		this.teachingCourse.put(course, pastHours - hours);
 	}
 
-	/*
+	
 	
 	
 	// calculate cost for a teacher
@@ -75,7 +75,7 @@ public class Teacher {
 		return totalSalary;
 	}
 
-*/
+
 
 
 //create employee ID
