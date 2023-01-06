@@ -230,6 +230,9 @@
                               <Font size="10.0" />
                            </font>
                         </Label>
+                        <Label fx:id="labelCourseCostsResponse" layoutX="24.0" layoutY="344.0" text=" " />
+                        <TextField fx:id="textFieldTotalCostsForCourse" editable="false" layoutX="374.0" layoutY="362.0" prefHeight="26.0" prefWidth="89.0" />
+                        <Label fx:id="labelTotalCostsForCourse" layoutX="238.0" layoutY="368.0" text="Total costs for course:" />
                      </children>
                   </AnchorPane>
             </content>

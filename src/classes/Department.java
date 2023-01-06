@@ -25,7 +25,7 @@ public class Department {
 	}
 
 	
-	/*
+/*	
 	
 	
 	public double calculateTotalCosts(Department department) {
@@ -39,7 +39,9 @@ public class Department {
 		
 	}
 	
+
 	*/
+	
 	
 	
 	// Getters and setters
