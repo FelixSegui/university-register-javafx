@@ -476,8 +476,6 @@ public class OpenController {
 			double hourlySalary = Double.parseDouble(hourlySalaryAsString);
 			Department department = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
 
-			//PROBLEM: har lagt till restriktioner i createEmployeeID så att namnet måste vara mist två bokstäver i för och efternamn, alerterna kommer upp men de läggs ändå till i listan som null.. :(
-			
 			if (teacherName.contains(" ")) {
 				String[] splitNames = teacherName.split("\\ ", 2);
 				if (splitNames[0].length() < 2) {
@@ -549,7 +547,7 @@ public class OpenController {
 		} 
 		catch (NumberFormatException e) {
 			Alert alert = new Alert(Alert.AlertType.ERROR);
-			alert.setContentText("Please enter salary as a numbers!");
+			alert.setContentText("Please enter salary in numbers!");
 			alert.showAndWait();
 		}
 	}
