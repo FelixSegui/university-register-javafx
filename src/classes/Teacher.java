@@ -51,6 +51,10 @@ public class Teacher {
 	public void addTeachingCourse(Course teachingCourse) {
 		this.teachingCourse.put(teachingCourse, 0);
 	}
+	
+	public void removeTeachingCourse(Course teachingCourse) {
+		this.teachingCourse.remove(teachingCourse, 0);
+	}
 
 	public void addHours(Course course, int hours) {
 		int pastHours = teachingCourse.get(course);

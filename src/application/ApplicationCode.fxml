@@ -250,7 +250,7 @@
                         <Label fx:id="labelCourseInformation" layoutX="28.0" layoutY="134.0" text="Please select a course." />
                         <Label fx:id="labelTeacherInformation" layoutX="28.0" layoutY="206.0" text="        " />
                         <ComboBox fx:id="comboBoxOptionsManageTeachersAtCourse" layoutX="26.0" layoutY="84.0" prefHeight="26.0" prefWidth="195.0" promptText="What would you like to do?" />
-                        <Button fx:id="buttonAssignTeacherToCourse" layoutX="257.0" layoutY="281.0" mnemonicParsing="false" onAction="#buttonAssignTeacherToCourse_Click" prefHeight="25.0" prefWidth="49.0" text="&lt;- Assign">
+                        <Button fx:id="buttonAssignTeacherToCourse" layoutX="254.0" layoutY="265.0" mnemonicParsing="false" onAction="#buttonAssignTeacherToCourse_Click" prefHeight="24.0" prefWidth="54.0" text="&lt;- Assign">
                            <font>
                               <Font size="9.0" />
                            </font>
@@ -258,6 +258,11 @@
                         <ListView fx:id="listViewTeachersInTabCourse" layoutX="337.0" layoutY="227.0" prefHeight="134.0" prefWidth="194.0" />
                         <Label fx:id="labelAllTeachersInTabTeachersAtCourse" layoutX="339.0" layoutY="206.0" text="        " />
                         <Label fx:id="labelCourseCodeInManageTeachersAtCourse" layoutX="188.0" layoutY="163.0" opacity="0.67" text="      " />
+                        <Button fx:id="buttonRemoveTeacherFromCourse" layoutX="254.0" layoutY="300.0" mnemonicParsing="false" onAction="#buttonRemoveTeacherFromCourse_Click" prefHeight="25.0" prefWidth="55.0" text="Remove -&gt;">
+                           <font>
+                              <Font size="9.0" />
+                           </font>
+                        </Button>
                      </children>
                   </AnchorPane>
               </content>

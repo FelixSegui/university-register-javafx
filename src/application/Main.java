@@ -79,6 +79,7 @@ public class Main extends Application {
 			t3.addTeachingCourse(c1);
 			t4.addTeachingCourse(c4);
 			t4.addTeachingCourse(c2);
+			t3.addTeachingCourse(c3);
 			
 			//Add course to list of courses being taught by teachers
 			c1.getTeachersAtCourse().add(t1);
@@ -87,6 +88,7 @@ public class Main extends Application {
 			c1.getTeachersAtCourse().add(t3);
 			c4.getTeachersAtCourse().add(t4);
 			c2.getTeachersAtCourse().add(t4);
+			c3.getTeachersAtCourse().add(t3);
 
 			//Add courses to list of courses (should be compared to list of courses being taught by teachers)
 			courseRegister.getListOfCourses().add(c1);
@@ -96,7 +98,7 @@ public class Main extends Application {
 			
 			//add responsible teacher to course
 			c1.setResponsibleTeacher(t1);
-			c2.setResponsibleTeacher(t2);
+			c2.setResponsibleTeacher(t4);
 			c3.setResponsibleTeacher(t3);
 			c4.setResponsibleTeacher(t4);
 			
@@ -104,7 +106,7 @@ public class Main extends Application {
 			t1.getResponsibleTeacher().add(c1);
 			t2.getResponsibleTeacher().add(c2);
 			t3.getResponsibleTeacher().add(c3);
-			t4.getResponsibleTeacher().add(c4);
+			t4.getResponsibleTeacher().add(c2);
 
 
 
