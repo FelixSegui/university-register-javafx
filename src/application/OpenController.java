@@ -331,6 +331,15 @@ public class OpenController {
 			alert.showAndWait();
 
 			return;
+			
+		}	
+		
+		else if(responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) {
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(responsibleTeacher.getName() + " can not be responsible for more than 30 credits!");
+				alert.showAndWait();
+				return;
+		
 
 		}
 
@@ -425,25 +434,20 @@ public class OpenController {
 				alert.showAndWait();
 				return;
 
-			}
-
-			/*
-			 * Försöker lösa det med 30 credits
-			 * 
-			 * 
-			 * else if(responsibleTeacher.calculateTotalCredits() > 30) { Alert alert = new
-			 * Alert(Alert.AlertType.INFORMATION);
-			 * alert.setContentText(responsibleTeacher.getName() +
-			 * " is already responsible for " + responsibleTeacher.getResponsibleTeacher() +
-			 * ". A teacher may only be responsible for a maximum of three courses.");
-			 * alert.showAndWait(); return; }
-			 */
+			} else if(responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) { Alert alert = new
+			 Alert(Alert.AlertType.INFORMATION);
+			 alert.setContentText(responsibleTeacher.getName() + " is already responsible for " + responsibleTeacher.getTotalCredits(responsibleTeacher) +". A teacher may only be responsible for a maximum of three courses.");
+			 alert.showAndWait();
+			 
+			} else {
+			
 			courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
 			responsibleTeacher.getResponsibleTeacher().add(courseToBeUpdated);
 			previousResponsibleTeacher.getResponsibleTeacher().remove(courseToBeUpdated);
 
 			tableViewCourses.refresh();
-
+			
+			}
 		}
 
 		catch (NullPointerException e) {

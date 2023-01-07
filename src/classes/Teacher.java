@@ -163,14 +163,9 @@ public class Teacher {
 		
 		double totalCredits = 0;
 	
-		for (Course course: responsibleTeacher) {
-			if (course.getResponsibleTeacher().equals(teacher)) {
-			
-				totalCredits += course.getCourseCredits();
+		for (Course tmpCourse: teacher.getResponsibleTeacher()) {
+				totalCredits += tmpCourse.getCourseCredits();
 			}
-			
-		}
-		
 		return totalCredits;
 	}
 
