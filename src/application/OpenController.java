@@ -70,9 +70,6 @@ public class OpenController {
 	private ListView<Teacher> listViewTeachersAtCourse;
 
 	@FXML
-	private ListView<Teacher> listViewTeachersInTabCourse;
-
-	@FXML
 	private ComboBox<String> comboBoxCourseLevel;
 
 	@FXML
@@ -263,16 +260,19 @@ public class OpenController {
 	private ComboBox<String> comboBoxOptionsManageTeachersAtCourse;
 
 	@FXML
-	private ComboBox<Course> comboBoxCourseManageTeachingHours;
+	private ComboBox<Course> comboBoxManageTeachersAtCourseListOfCourses;
 
 	@FXML
-	private TextArea textAreaManageTeachingHours;
+	private TextArea textAreaManageTeachersAtCourseInformationAboutTeacher;
 
 	@FXML
-	private TextField textFieldManageTeachingHours;
+	private TextField textFieldHoursToAddOrRemove;
 
 	@FXML
-	private ListView<Teacher> listViewTeacherManageTeachingHours;
+	private ListView<Teacher> listViewManageTeachersAtCourseTeachersAtCourse;
+
+	@FXML
+	private ListView<Teacher> listViewManageTeachersAtCourseAllTeachers;
 
 	@FXML
 	private Label labelCourseInformation;
@@ -288,7 +288,7 @@ public class OpenController {
 
 	@FXML
 	private Label labelCourseCodeInManageTeachersAtCourse;
-	
+
 	@FXML
 	private Button buttonAddTeachingHours;
 
@@ -300,7 +300,7 @@ public class OpenController {
 
 	@FXML
 	private Button buttonAssignTeacherToCourse;
-	
+
 	@FXML
 	private Button buttonRemoveTeacherFromCourse;
 
@@ -331,15 +331,14 @@ public class OpenController {
 			alert.showAndWait();
 
 			return;
-			
-		}	
-		
-		else if(responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) {
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText(responsibleTeacher.getName() + " can not be responsible for more than 30 credits!");
-				alert.showAndWait();
-				return;
-		
+
+		}
+
+		else if (responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) {
+			Alert alert = new Alert(Alert.AlertType.INFORMATION);
+			alert.setContentText(responsibleTeacher.getName() + " can not be responsible for more than 30 credits!");
+			alert.showAndWait();
+			return;
 
 		}
 
@@ -385,7 +384,7 @@ public class OpenController {
 			comboBoxResponsibleTeacher.setValue(null);
 			labelCourseCodeResponse.setText(newCourse.getCourseCode());
 
-			listViewTeachersInTabCourse.refresh();
+			listViewManageTeachersAtCourseAllTeachers.refresh();
 			listViewTeachersAtCourse.refresh();
 			tableViewTeachers.refresh();
 			listViewInformationAboutDepartment.refresh();
@@ -434,19 +433,22 @@ public class OpenController {
 				alert.showAndWait();
 				return;
 
-			} else if(responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) { Alert alert = new
-			 Alert(Alert.AlertType.INFORMATION);
-			 alert.setContentText(responsibleTeacher.getName() + " is already responsible for " + responsibleTeacher.getTotalCredits(responsibleTeacher) +". A teacher may only be responsible for a maximum of three courses.");
-			 alert.showAndWait();
-			 
-			} else {
-			
-			courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
-			responsibleTeacher.getResponsibleTeacher().add(courseToBeUpdated);
-			previousResponsibleTeacher.getResponsibleTeacher().remove(courseToBeUpdated);
+			} else if (responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) {
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
+						+ responsibleTeacher.getTotalCredits(responsibleTeacher)
+						+ " credits. A teacher may only be responsible for a maximum of three courses.");
+				alert.showAndWait();
 
-			tableViewCourses.refresh();
-			
+			} else {
+
+				courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel,
+						responsibleTeacher);
+				responsibleTeacher.getResponsibleTeacher().add(courseToBeUpdated);
+				previousResponsibleTeacher.getResponsibleTeacher().remove(courseToBeUpdated);
+
+				tableViewCourses.refresh();
+
 			}
 		}
 
@@ -534,7 +536,7 @@ public class OpenController {
 						comboBoxTeacherTitle.setValue(null);
 						comboBoxTeacherDepartment.setValue(null);
 
-						listViewTeachersInTabCourse.refresh();
+						listViewManageTeachersAtCourseAllTeachers.refresh();
 						listViewTeachersAtCourse.refresh();
 						tableViewTeachers.refresh();
 						listViewInformationAboutDepartment.refresh();
@@ -579,7 +581,7 @@ public class OpenController {
 				teacherHourlySalaryAsDouble);
 
 		tableViewTeachers.refresh();
-		listViewTeachersInTabCourse.refresh();
+		listViewManageTeachersAtCourseAllTeachers.refresh();
 		listViewTeachersAtCourse.refresh();
 
 	}
@@ -590,7 +592,7 @@ public class OpenController {
 		teacherRegister.removeTeacher(teacherToRemove);
 
 		tableViewTeachers.refresh();
-		listViewTeachersInTabCourse.refresh();
+		listViewManageTeachersAtCourseAllTeachers.refresh();
 		listViewTeachersAtCourse.refresh();
 	}
 
@@ -656,11 +658,11 @@ public class OpenController {
 
 	@FXML
 	private void buttonAddTeachingHours_Click(ActionEvent actionEvent) {
-		Course tmpCourse = comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem();
-		Teacher tmpTeacher = listViewTeacherManageTeachingHours.getSelectionModel().getSelectedItem();
+		Course tmpCourse = comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel().getSelectedItem();
+		Teacher tmpTeacher = listViewManageTeachersAtCourseTeachersAtCourse.getSelectionModel().getSelectedItem();
 
 		if (tmpTeacher != null) {
-			String hoursToBeAddedAsString = textFieldManageTeachingHours.getText();
+			String hoursToBeAddedAsString = textFieldHoursToAddOrRemove.getText();
 			int hoursToBeAddedAsInt = Integer.parseInt(hoursToBeAddedAsString);
 
 			if (tmpTeacher.getTeachingCourse().get(tmpCourse) + hoursToBeAddedAsInt > 3600) {
@@ -673,26 +675,29 @@ public class OpenController {
 				alert.showAndWait();
 			} else {
 
-				tmpTeacher.addHours(comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem(),
+				tmpTeacher.addHours(comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel().getSelectedItem(),
 						hoursToBeAddedAsInt);
 
-				textAreaManageTeachingHours.setText("Teacher:\t\t" + tmpTeacher.getName() + "\nCourse:\t\t\t"
-						+ tmpCourse + "\nHours taught:\t" + tmpTeacher.getTeachingCourse().get(tmpCourse).toString()
-						+ "\n\n" + hoursToBeAddedAsInt + " hours were added.");
+				textAreaManageTeachersAtCourseInformationAboutTeacher
+						.setText("Teacher:\t\t" + tmpTeacher.getName() + "\nCourse:\t\t\t" + tmpCourse
+								+ "\nHours taught:\t" + tmpTeacher.getTeachingCourse().get(tmpCourse).toString()
+								+ "\n\n" + hoursToBeAddedAsInt + " hours were added.");
 
 			}
 
 		}
+		textFieldHoursToAddOrRemove.clear();
+
 	}
 
 	@FXML
 	private void buttonRemoveTeachingHours_Click(ActionEvent actionEvent) {
 
-		Course tmpCourse = comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem();
-		Teacher tmpTeacher = listViewTeacherManageTeachingHours.getSelectionModel().getSelectedItem();
+		Course tmpCourse = comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel().getSelectedItem();
+		Teacher tmpTeacher = listViewManageTeachersAtCourseTeachersAtCourse.getSelectionModel().getSelectedItem();
 
 		if (tmpTeacher != null) {
-			String hoursToBeRemovedAsString = textFieldManageTeachingHours.getText();
+			String hoursToBeRemovedAsString = textFieldHoursToAddOrRemove.getText();
 			int hoursToBeRemovedAsInt = Integer.parseInt(hoursToBeRemovedAsString);
 
 			if (tmpTeacher.getTeachingCourse().get(tmpCourse) - hoursToBeRemovedAsInt < 0) {
@@ -705,22 +710,25 @@ public class OpenController {
 				alert.showAndWait();
 			} else {
 
-				tmpTeacher.removeHours(comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem(),
+				tmpTeacher.removeHours(
+						comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel().getSelectedItem(),
 						hoursToBeRemovedAsInt);
 
-				textAreaManageTeachingHours.setText("Teacher:\t\t" + tmpTeacher.getName() + "\nCourse:\t\t\t"
-						+ tmpCourse + "\nHours taught:\t" + tmpTeacher.getTeachingCourse().get(tmpCourse).toString()
-						+ "\n\n" + hoursToBeRemovedAsInt + " hours were removed.");
+				textAreaManageTeachersAtCourseInformationAboutTeacher
+						.setText("Teacher:\t\t" + tmpTeacher.getName() + "\nCourse:\t\t\t" + tmpCourse
+								+ "\nHours taught:\t" + tmpTeacher.getTeachingCourse().get(tmpCourse).toString()
+								+ "\n\n" + hoursToBeRemovedAsInt + " hours were removed.");
 			}
 		}
+		textFieldHoursToAddOrRemove.clear();
 
 	}
 
 	@FXML
 	private void buttonAssignTeacherToCourse_Click(ActionEvent actionEvent) {
 
-		Teacher teacherAtCourse = listViewTeachersInTabCourse.getSelectionModel().getSelectedItem();
-		Course tmpCourse = comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem();
+		Teacher teacherAtCourse = listViewManageTeachersAtCourseAllTeachers.getSelectionModel().getSelectedItem();
+		Course tmpCourse = comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel().getSelectedItem();
 
 		if (teacherAtCourse != null) {
 
@@ -744,26 +752,29 @@ public class OpenController {
 			teacherAtCourse.addTeachingCourse(tmpCourse);
 			tmpCourse.getTeachersAtCourse().add(teacherAtCourse);
 
-			listViewTeachersInTabCourse.refresh();
-			listViewTeacherManageTeachingHours.refresh();
+			listViewManageTeachersAtCourseAllTeachers.refresh();
+			listViewManageTeachersAtCourseTeachersAtCourse.refresh();
 			listViewTeachersAtCourse.refresh();
 
 		}
 
 	}
-	
+
 	@FXML
 	private void buttonRemoveTeacherFromCourse_Click(ActionEvent actionEvent) {
 
-		Teacher teacherAtCourseToBeRemoved = listViewTeacherManageTeachingHours.getSelectionModel().getSelectedItem();
-		Course tmpCourse = comboBoxCourseManageTeachingHours.getSelectionModel().getSelectedItem();
+		Teacher teacherAtCourseToBeRemoved = listViewManageTeachersAtCourseTeachersAtCourse.getSelectionModel()
+				.getSelectedItem();
+		Course tmpCourse = comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel().getSelectedItem();
 
 		if (teacherAtCourseToBeRemoved != null) {
 
 			if (tmpCourse.getResponsibleTeacher().equals(teacherAtCourseToBeRemoved)) {
 
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText(teacherAtCourseToBeRemoved.getName() + " is the responsible teacher for " + tmpCourse.getName() + ". Change responsible teacher for this course before removing the teacher.");
+				alert.setContentText(
+						teacherAtCourseToBeRemoved.getName() + " is the responsible teacher for " + tmpCourse.getName()
+								+ ". Change responsible teacher for this course before removing the teacher.");
 				alert.showAndWait();
 				return;
 
@@ -772,14 +783,12 @@ public class OpenController {
 			teacherAtCourseToBeRemoved.removeTeachingCourse(tmpCourse);
 			tmpCourse.getTeachersAtCourse().remove(teacherAtCourseToBeRemoved);
 
-			listViewTeachersInTabCourse.refresh();
-			listViewTeacherManageTeachingHours.refresh();
+			listViewManageTeachersAtCourseAllTeachers.refresh();
+			listViewManageTeachersAtCourseTeachersAtCourse.refresh();
 			listViewTeachersAtCourse.refresh();
-			
+
 		}
 	}
-	
-	
 
 	public void setTeacherRegister(TeacherRegister teacherRegister) {
 		this.teacherRegister = teacherRegister;
@@ -813,7 +822,6 @@ public class OpenController {
 		comboBoxResponsibleTeacher.setVisible(false);
 		textFieldCourseName.setVisible(false);
 		textFieldCourseCredits.setVisible(false);
-		listViewTeachersInTabCourse.setVisible(false);
 		listViewTeachersAtCourse.setVisible(false);
 		textFieldTotalCostsForCourse.setVisible(false);
 		labelTotalCostsForCourse.setVisible(false);
@@ -865,8 +873,6 @@ public class OpenController {
 		// Create list of teachers in ComboBox in tab Course
 		comboBoxResponsibleTeacher.setItems(teacherRegister.getListOfTeachers());
 
-
-
 		// select option in combobox and make visable/invisable items
 		comboBoxOptionsManageCourse.getSelectionModel().selectedItemProperty()
 				.addListener((obs, oldSelection, newSelection) -> {
@@ -892,7 +898,6 @@ public class OpenController {
 						labelCourseCodeResponse.setVisible(false);
 						buttonAssignTeacherToCourse.setVisible(false);
 						labelTeachersAtCourse.setVisible(false);
-						listViewTeachersInTabCourse.setVisible(false);
 						listViewTeachersAtCourse.setVisible(false);
 						textFieldTotalCostsForCourse.setVisible(false);
 						labelTotalCostsForCourse.setVisible(false);
@@ -926,7 +931,6 @@ public class OpenController {
 
 						buttonAssignTeacherToCourse.setVisible(false);
 						labelTeachersAtCourse.setVisible(false);
-						listViewTeachersInTabCourse.setVisible(false);
 						listViewTeachersAtCourse.setVisible(false);
 						textFieldTotalCostsForCourse.setVisible(false);
 						labelTotalCostsForCourse.setVisible(false);
@@ -952,7 +956,6 @@ public class OpenController {
 						textFieldCourseCredits.setVisible(false);
 						buttonAssignTeacherToCourse.setVisible(false);
 						labelTeachersAtCourse.setVisible(false);
-						listViewTeachersInTabCourse.setVisible(false);
 						listViewTeachersAtCourse.setVisible(false);
 						textFieldTotalCostsForCourse.setVisible(false);
 						labelTotalCostsForCourse.setVisible(false);
@@ -981,7 +984,6 @@ public class OpenController {
 						comboBoxResponsibleTeacher.setVisible(false);
 						textFieldCourseName.setVisible(false);
 						textFieldCourseCredits.setVisible(false);
-						listViewTeachersInTabCourse.setVisible(false);
 						labelCourseCodeResponse.setVisible(false);
 						labelCourseCode.setVisible(false);
 
@@ -1237,43 +1239,57 @@ public class OpenController {
 		// chosen.
 		labelTeacherInformation.setVisible(false);
 		labelEditTeachingHours.setVisible(false);
-		listViewTeacherManageTeachingHours.setVisible(false);
-		textFieldManageTeachingHours.setVisible(false);
+		labelCourseInformation.setVisible(false);
+		labelCourseCodeInManageTeachersAtCourse.setVisible(false);
+		labelAllTeachersInTabTeachersAtCourse.setVisible(false);
 		buttonAddTeachingHours.setVisible(false);
 		buttonRemoveTeachingHours.setVisible(false);
-		textAreaManageTeachingHours.setVisible(false);
-		labelCourseInformation.setVisible(false);
-		comboBoxCourseManageTeachingHours.setVisible(false);
 		buttonAssignTeacherToCourse.setVisible(false);
-		labelCourseCodeInManageTeachersAtCourse.setVisible(false);
 		buttonRemoveTeacherFromCourse.setVisible(false);
-
-		
+		comboBoxManageTeachersAtCourseListOfCourses.setVisible(false);
+		listViewManageTeachersAtCourseTeachersAtCourse.setVisible(false);
+		listViewManageTeachersAtCourseAllTeachers.setVisible(false);
+		textFieldHoursToAddOrRemove.setVisible(false);
+		textAreaManageTeachersAtCourseInformationAboutTeacher.setVisible(false);
 
 		comboBoxOptionsManageTeachersAtCourse.getItems().addAll("Display teachers at course",
 				"Assign or remove teacher at course", "Manage teacing hours");
 
 		// List of teachers in ComboBox in tab manage teachers at course
-		comboBoxCourseManageTeachingHours.setItems(courseRegister.getListOfCourses());
+		comboBoxManageTeachersAtCourseListOfCourses.setItems(courseRegister.getListOfCourses());
 
-		comboBoxOptionsManageTeachersAtCourse.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-				
+		// när display teachers at course väljs som option
+		comboBoxOptionsManageTeachersAtCourse.getSelectionModel().selectedItemProperty()
+				.addListener((obs, oldSelection, newSelection) -> {
+
 					if (newSelection == "Display teachers at course") {
 
+						labelEditTeachingHours.setVisible(false);
+						labelAllTeachersInTabTeachersAtCourse.setVisible(false);
+						buttonAddTeachingHours.setVisible(false);
+						buttonRemoveTeachingHours.setVisible(false);
+						buttonAssignTeacherToCourse.setVisible(false);
+						buttonRemoveTeacherFromCourse.setVisible(false);
+						listViewManageTeachersAtCourseAllTeachers.setVisible(false);
+						textFieldHoursToAddOrRemove.setVisible(false);
+						textAreaManageTeachersAtCourseInformationAboutTeacher.setVisible(false);
+
 						labelCourseInformation.setVisible(true);
-						comboBoxCourseManageTeachingHours.setVisible(true);
-						labelTeacherInformation.setVisible(true);
+						comboBoxManageTeachersAtCourseListOfCourses.setVisible(true);
 						labelCourseCodeInManageTeachersAtCourse.setVisible(true);
+						listViewManageTeachersAtCourseTeachersAtCourse.setVisible(true);
+						labelTeacherInformation.setVisible(true);
+						labelTeacherInformation.setText("Teachers at course");
 
-
-						comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty()
+						comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel().selectedItemProperty()
 								.addListener((obsCourse, oldCourse, newCourse) -> {
 									if (newCourse != null) {
 
-										listViewTeacherManageTeachingHours.setVisible(true);
-										listViewTeacherManageTeachingHours.setItems(newCourse.getTeachersAtCourse());
-										labelTeacherInformation.setText("Teachers at course:");
-										labelCourseCodeInManageTeachersAtCourse.setText("Course code: " + newCourse.getCourseCode());
+										labelCourseCodeInManageTeachersAtCourse
+												.setText("Course code: " + newCourse.getCourseCode());
+
+										listViewManageTeachersAtCourseTeachersAtCourse
+												.setItems(newCourse.getTeachersAtCourse());
 
 									}
 								});
@@ -1283,105 +1299,101 @@ public class OpenController {
 				else if (newSelection == "Assign or remove teacher at course") {
 
 						labelCourseInformation.setVisible(true);
-						comboBoxCourseManageTeachingHours.setVisible(true);
+						comboBoxManageTeachersAtCourseListOfCourses.setVisible(true);
 						labelCourseCodeInManageTeachersAtCourse.setVisible(true);
-						listViewTeachersInTabCourse.setVisible(true);
-						listViewTeacherManageTeachingHours.setVisible(true);
+						listViewManageTeachersAtCourseAllTeachers.setVisible(true);
+						listViewManageTeachersAtCourseTeachersAtCourse.setVisible(true);
 						buttonAssignTeacherToCourse.setVisible(true);
 						buttonRemoveTeacherFromCourse.setVisible(true);
-						listViewTeacherManageTeachingHours.setVisible(true);
-
-
-						labelAllTeachersInTabTeachersAtCourse.setText("All teachers");
+						labelAllTeachersInTabTeachersAtCourse.setVisible(true);
+						labelTeacherInformation.setVisible(true);
 						labelTeacherInformation.setText("Teachers at course");
-						listViewTeachersInTabCourse.setItems(teacherRegister.getListOfTeachers());
 
+						textFieldHoursToAddOrRemove.setVisible(false);
+						buttonRemoveTeachingHours.setVisible(false);
+						buttonAddTeachingHours.setVisible(false);
+						textFieldHoursToAddOrRemove.setVisible(false);
+						labelEditTeachingHours.setVisible(false);
+						textAreaManageTeachersAtCourseInformationAboutTeacher.setVisible(false);
 
+						// Create list of teachers in listView
+						listViewManageTeachersAtCourseAllTeachers.setItems(teacherRegister.getListOfTeachers());
 
-
-						comboBoxCourseManageTeachingHours.getSelectionModel().selectedItemProperty()
+						comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel().selectedItemProperty()
 								.addListener((obsCourse, oldCourse, newCourse) -> {
 									if (newCourse != null) {
-										
-										// Create list of teachers in listView
-									
-										labelTeacherInformation.setVisible(true);
 
-										labelCourseCodeInManageTeachersAtCourse.setText("Course code: " + newCourse.getCourseCode());
+										labelCourseCodeInManageTeachersAtCourse
+												.setText("Course code: " + newCourse.getCourseCode());
 
-
-										listViewTeacherManageTeachingHours.setItems(newCourse.getTeachersAtCourse());
-
-										listViewTeacherManageTeachingHours.getSelectionModel().selectedItemProperty()
-												.addListener((obsTeacher, oldTeacher, newTeacher) -> {
-													if (newTeacher != null) {
-
-														labelEditTeachingHours.setVisible(true);
-														textFieldManageTeachingHours.setVisible(true);
-														buttonAddTeachingHours.setVisible(true);
-														buttonRemoveTeachingHours.setVisible(true);
-														textAreaManageTeachingHours.setVisible(true);
-
-														if (newTeacher.getTeachingCourse().get(newCourse) == null) {
-															textAreaManageTeachingHours.setText("Zero hours");
-
-														} else {
-															textAreaManageTeachingHours.setText("Teacher:\t\t"
-																	+ newTeacher.getName() + "\nCourse:\t\t\t"
-																	+ newCourse + "\nHours taught:\t"
-																	+ newTeacher.getTeachingCourse().get(newCourse)
-																			.toString());
-
-														}
-													}
-
-												});
-
-//			labelCourseResponse.setVisible(true);
-//			labelCourseResponse.setText(
-//					"Please select a course from the table \nabove. \n\nProceed by clicking on a teacher to \nthe right and then proceed by \nclicking assign.");
-
-										/*
-										 * labelAssignTeacherToCourse.setVisible(true);
-										 * labelTeachersAtCourse.setVisible(true);
-										 * buttonAssignTeacherToCourse.setVisible(true);
-										 * listViewTeachersInTabCourse.setVisible(true);
-										 * listViewTeachersAtCourse.setVisible(true);
-										 * 
-										 * buttonAddCourse.setVisible(false); buttonUpdateCourse.setVisible(false);
-										 * buttonRemoveCourse.setVisible(false); labelCourseName.setVisible(false);
-										 * labelCourseCredits.setVisible(false); labelCourseLevel.setVisible(false);
-										 * labelCourseResponsibleTeacher.setVisible(false);
-										 * comboBoxCourseLevel.setVisible(false);
-										 * comboBoxResponsibleTeacher.setVisible(false);
-										 * textFieldCourseName.setVisible(false);
-										 * textFieldCourseCredits.setVisible(false);
-										 * textFieldTotalCostsForCourse.setVisible(false);
-										 * labelTotalCostsForCourse.setVisible(false);
-										 * 
-										 */
+										listViewManageTeachersAtCourseTeachersAtCourse
+												.setItems(newCourse.getTeachersAtCourse());
 
 									}
 
 								});
 
 					} else if (newSelection == "Manage teacing hours") {
-						
+
 						labelTeacherInformation.setVisible(false);
-						labelEditTeachingHours.setVisible(false);
-						listViewTeacherManageTeachingHours.setVisible(false);
-						textFieldManageTeachingHours.setVisible(false);
-						buttonAddTeachingHours.setVisible(false);
-						buttonRemoveTeachingHours.setVisible(false);
-						textAreaManageTeachingHours.setVisible(false);
 						labelCourseInformation.setVisible(false);
-						comboBoxCourseManageTeachingHours.setVisible(false);
-						buttonAssignTeacherToCourse.setVisible(false);
 						labelCourseCodeInManageTeachersAtCourse.setVisible(false);
-						
+						labelAllTeachersInTabTeachersAtCourse.setVisible(false);
+						buttonAssignTeacherToCourse.setVisible(false);
+						buttonRemoveTeacherFromCourse.setVisible(false);
+						comboBoxManageTeachersAtCourseListOfCourses.setVisible(false);
+						listViewManageTeachersAtCourseAllTeachers.setVisible(false);
+
+						buttonAddTeachingHours.setVisible(true);
+						buttonRemoveTeachingHours.setVisible(true);
+						textFieldHoursToAddOrRemove.setVisible(true);
+						labelEditTeachingHours.setVisible(true);
+						labelTeacherInformation.setVisible(true);
+						labelCourseInformation.setVisible(true);
+						comboBoxManageTeachersAtCourseListOfCourses.setVisible(true);
+						listViewManageTeachersAtCourseTeachersAtCourse.setVisible(true);
 						labelCourseCodeInManageTeachersAtCourse.setVisible(true);
+						textAreaManageTeachersAtCourseInformationAboutTeacher.setVisible(true);
+
+						labelTeacherInformation.setText("Please select a teacher:");
+
+						comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel().selectedItemProperty()
+								.addListener((obsCourse, oldCourse, newCourse) -> {
+									if (newCourse != null) {
+
+										labelCourseCodeInManageTeachersAtCourse
+												.setText("Course code: " + newCourse.getCourseCode());
+
+										listViewManageTeachersAtCourseTeachersAtCourse
+												.setItems(newCourse.getTeachersAtCourse());
+
+									}
+								});
 
 					}
+
+					listViewManageTeachersAtCourseTeachersAtCourse.getSelectionModel().selectedItemProperty()
+							.addListener((obsTeacher, oldTeacher, newTeacher) -> {
+								if (newTeacher != null) {
+									Course newCourse = comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel()
+											.getSelectedItem();
+									if (newTeacher.getTeachingCourse().get(newCourse) != null) {
+
+										textFieldHoursToAddOrRemove.clear();
+
+										textAreaManageTeachersAtCourseInformationAboutTeacher
+												.setText("Teacher:\t\t" + newTeacher.getName() + "\nCourse:\t\t\t"
+														+ newCourse + "\nHours taught:\t"
+														+ newTeacher.getTeachingCourse().get(newCourse).toString());
+
+									} else {
+
+										textAreaManageTeachersAtCourseInformationAboutTeacher.setText("Zero hours");
+
+									}
+								}
+
+							});
 
 				});
 
