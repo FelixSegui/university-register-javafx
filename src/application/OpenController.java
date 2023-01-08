@@ -386,10 +386,13 @@ public class OpenController {
 
 			Course newCourse = new Course(courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher,
 					department);
-			responsibleTeacher.addTeachingCourse(newCourse);
 			responsibleTeacher.getResponsibleTeacher().add(newCourse);
-//				newCourse.setResponsibleTeacher(responsibleTeacher);
+			newCourse.setResponsibleTeacher(responsibleTeacher);
+			
 			courseRegister.getListOfCourses().add(newCourse);
+			responsibleTeacher.addTeachingCourse(newCourse);
+			newCourse.getTeachersAtCourse().add(responsibleTeacher);
+
 
 			Alert newAlert = new Alert(Alert.AlertType.INFORMATION);
 			newAlert.setContentText(courseName + " has been added with course code " + newCourse.getCourseCode());
