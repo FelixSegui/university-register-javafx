@@ -501,7 +501,7 @@ public class OpenController {
 			String teacherAddress = textFieldTeacherAddress.getText();
 			String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
 			String hourlySalaryAsString = textFieldTeacherHourlySalary.getText();
-			double hourlySalary = Double.parseDouble(hourlySalaryAsString);
+			int hourlySalary = Integer.parseInt(hourlySalaryAsString);
 			Department department = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
 
 			if (teacherName.contains(" ")) {
@@ -593,10 +593,10 @@ public class OpenController {
 		Department teacherDepartment = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
 
 		String teacherHourlySalaryAsString = textFieldTeacherHourlySalary.getText();
-		double teacherHourlySalaryAsDouble = Double.parseDouble(teacherHourlySalaryAsString);
+		int teacherHourlySalaryAsInt = Integer.parseInt(teacherHourlySalaryAsString);
 
 		teacherRegister.updateTeacher(teacherName, teacherAddress, teacherTitle, employeeID, teacherDepartment,
-				teacherHourlySalaryAsDouble);
+				teacherHourlySalaryAsInt);
 
 		tableViewTeachers.refresh();
 		listViewManageTeachersAtCourseAllTeachers.refresh();
@@ -703,7 +703,6 @@ public class OpenController {
 
 				tmpTeacher.addHours(comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel().getSelectedItem(),
 						hoursToBeAddedAsInt);
-				tmpTeacher.setHoursWorked(tmpTeacher.getHoursWorked() + hoursToBeAddedAsInt);
 
 				textAreaManageTeachersAtCourseInformationAboutTeacher
 						.setText("Teacher:\t\t" + tmpTeacher.getName() + "\nCourse:\t\t\t" + tmpCourse
@@ -1207,6 +1206,7 @@ public class OpenController {
 				"Remove department", "Display economical information");
 
 		// Select teacher in Table view and get information in text fields and text area
+
 		tableViewDepartments.getSelectionModel().selectedItemProperty()
 				.addListener((obs, oldDepartment, newDepartment) -> {
 					if (newDepartment != null) {
@@ -1220,11 +1220,33 @@ public class OpenController {
 						String departmentBudgetAsString = String.valueOf(departmentBudgetAsDouble);
 						textFieldDepartmentBudget.setText(departmentBudgetAsString);
 
-						double totalCostsAtDepartmentAsDouble = newDepartment.calculateTotalCostsForDepartment();
+						double totalCostsAtDepartmentAsDouble = newDepartment
+								.calculateTotalCostsForDepartment(newDepartment);
 						String totalCostsAtDepartmentAsString = String.valueOf(totalCostsAtDepartmentAsDouble);
 
-						textAreaEconomicalInformationAboutDepartment.setText("Department:\t\t" + newDepartment.getName()
-								+ "\nTotal costs for all courses:\t\t" + totalCostsAtDepartmentAsString);
+						double averageCostsForAllDepartments = departmentRegister.calculateTotalCostsForAllDepartments(
+								newDepartment) / departmentRegister.getListOfDepartments().size();
+						String averageCostsForAllDepartmentsAsString = String.valueOf(averageCostsForAllDepartments);
+
+						double firstCycleCoursesCosts = newDepartment
+								.calculateTotalCostsForFirstCycleCoursesAtDepartment(newDepartment);
+						String firstCycleCoursesCostsAsString = String.valueOf(firstCycleCoursesCosts);
+
+						double secondCycleCoursesCosts = newDepartment
+								.calculateTotalCostsForSecondCycleCoursesAtDepartment(newDepartment);
+						String secondCycleCoursesCostsAsString = String.valueOf(secondCycleCoursesCosts);
+
+						double thirdCycleCoursesCosts = newDepartment
+								.calculateTotalCostsForThirdCycleCoursesAtDepartment(newDepartment);
+						String thirdCycleCoursesCostsAsString = String.valueOf(thirdCycleCoursesCosts);
+
+						textAreaEconomicalInformationAboutDepartment.setText("Department:\t" + newDepartment.getName()
+								+ "\n______________________________\n\nTOTAL COSTS FOR:\nfirst cycle courses:\t\t\t"
+								+ firstCycleCoursesCostsAsString + "\nsecond cycle courses:\t\t"
+								+ secondCycleCoursesCostsAsString + "\nthird cycle courses:\t\t\t"
+								+ thirdCycleCoursesCostsAsString + "\n\t\t\t\t\t\t\t_______\nall courses:\t\t\t\t\t" + totalCostsAtDepartmentAsString
+								+ "\n______________________________\n\nAverage cost for department:\t"
+								+ averageCostsForAllDepartmentsAsString);
 
 					}
 				});

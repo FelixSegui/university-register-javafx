@@ -37,34 +37,14 @@ public class Course {
 		return courseCode;
 	}
 
-	public double calculateTotalCostsForCourse(Course course) {
+	public int calculateTotalCostsForCourse(Course course) {
 
-		double costForCourse = 0;
-		for (Teacher costsPerTeacher : teachersAtCourse) {
-			costForCourse += costsPerTeacher.calculateTotalSalary(course);
+		int costForCourse = 0;
+		for (Teacher tmpTeacher : teachersAtCourse) {
+			costForCourse += tmpTeacher.calculateTotalSalary(course);
+
 		}
 		return costForCourse;
-	}
-
-	public int calculateHoursForCourse() {
-		int hoursAtCourse = 0;
-		for (Teacher tmpTeacher : teachersAtCourse) {
-			hoursAtCourse += tmpTeacher.getHoursWorked();
-		}
-		return hoursAtCourse;
-	}
-
-	public int calculateTotalHourlySalaryAtCourse() {
-		int hourlySalary = 0;
-		for (Teacher tmpTeacher : teachersAtCourse) {
-			if(tmpTeacher.getHoursWorked() == 0) {
-				hourlySalary += 0;
-			}
-			else{hourlySalary += tmpTeacher.getHourlySalary();
-
-			}
-		}
-		return hourlySalary;
 	}
 
 	@Override

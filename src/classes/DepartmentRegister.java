@@ -34,6 +34,7 @@ public class DepartmentRegister {
 		return null;
 
 	}
+	
 
 	public void updateDepartment(String name, String address, double budget) {
 		Department department = findDepartmentByDepartmentName(name);
@@ -41,5 +42,16 @@ public class DepartmentRegister {
 		department.setBudget(budget);
 
 	}
+	
+	public int calculateTotalCostsForAllDepartments(Department department) {
+		int costsForDepartment = 0;
+		for (Department tmpDepartment: listOfDepartments) {
+			costsForDepartment += tmpDepartment.calculateTotalCostsForDepartment(department);
+		}
+		return costsForDepartment;
+	}
+	
+
+
 
 }

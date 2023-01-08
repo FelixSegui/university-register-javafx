@@ -24,16 +24,45 @@ public class Department {
 	public String toString() {
 		return this.name;
 	}
-
-	public int calculateTotalCostsForDepartment() {
-
+	
+	public int calculateTotalCostsForDepartment(Department department) {
 		int costsForDepartment = 0;
 		for (Course tmpCourse : coursesAtDepartment) {
-			costsForDepartment += tmpCourse.calculateTotalHourlySalaryAtCourse()
-					* tmpCourse.calculateHoursForCourse();
+			costsForDepartment += tmpCourse.calculateTotalCostsForCourse(tmpCourse);
 		}
 		return costsForDepartment;
 	}
+	
+	public int calculateTotalCostsForFirstCycleCoursesAtDepartment(Department department) {
+		int costsForDepartment = 0;
+		for (Course tmpCourse : coursesAtDepartment) {
+			if(tmpCourse.getLevel() == "First Cycle") {			
+			costsForDepartment += tmpCourse.calculateTotalCostsForCourse(tmpCourse);
+			}
+		}
+		return costsForDepartment;
+	}
+
+	public int calculateTotalCostsForSecondCycleCoursesAtDepartment(Department department) {
+		int costsForDepartment = 0;
+		for (Course tmpCourse : coursesAtDepartment) {
+			if(tmpCourse.getLevel() == "Second Cycle") {			
+			costsForDepartment += tmpCourse.calculateTotalCostsForCourse(tmpCourse);
+			} 
+		}
+		return costsForDepartment;
+	}
+	
+	public int calculateTotalCostsForThirdCycleCoursesAtDepartment(Department department) {
+		int costsForDepartment = 0;
+		for (Course tmpCourse : coursesAtDepartment) {
+			if(tmpCourse.getLevel() == "Third Cycle") {			
+			costsForDepartment += tmpCourse.calculateTotalCostsForCourse(tmpCourse);
+			}
+		}
+		return costsForDepartment;
+	}
+ 
 
 	// Getters and setters
 
@@ -68,5 +97,6 @@ public class Department {
 	public ObservableList<Course> getCoursesAtDepartment() {
 		return coursesAtDepartment;
 	}
+
 
 }

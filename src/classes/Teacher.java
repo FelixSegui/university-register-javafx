@@ -22,15 +22,14 @@ public class Teacher {
 	private String employeeID;
 	private String address;
 	private String title;
-	private double hourlySalary;
+	private int hourlySalary;
 	private Department department;
-	private int hoursWorked;
-
+	
 	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
 	private HashMap<Course, Integer> teachingCourse = new HashMap<Course, Integer>();
 
 	// constructors
-	public Teacher(String name, String address, String title, double hourlySalary, Department department) {
+	public Teacher(String name, String address, String title, int hourlySalary, Department department) {
 		this.name = name;
 		this.employeeID = createEmployeeID();
 		this.address = address;
@@ -55,18 +54,14 @@ public class Teacher {
 
 	public void addHours(Course course, int hours) {
 		int pastHours = teachingCourse.get(course);
-		int newHours = pastHours + hours;
-		this.teachingCourse.put(course, newHours);
+		this.teachingCourse.put(course, pastHours + hours);
 		
-		//varför behöver vi inte ha med denna här:
-		//this.hoursWorked = newHours;
 		
 	}
 
 	public void removeHours(Course course, int hours) {
 		int pastHours = teachingCourse.get(course);
-		int newHours = pastHours - hours;
-		this.teachingCourse.put(course, newHours);
+		this.teachingCourse.put(course, pastHours - hours);
 	}
 
 	// calculate cost for a teacher at a course
@@ -139,7 +134,7 @@ public class Teacher {
 		return hourlySalary;
 	}
 
-	public void setHourlySalary(double hourlySalary) {
+	public void setHourlySalary(int hourlySalary) {
 		this.hourlySalary = hourlySalary;
 	}
 
@@ -149,14 +144,6 @@ public class Teacher {
 
 	public void setDepartment(Department department) {
 		this.department = department;
-	}
-
-	public int getHoursWorked() {
-		return hoursWorked;
-	}
-
-	public void setHoursWorked(int hoursWorked) {
-		this.hoursWorked = hoursWorked;
 	}
 
 	public ObservableList<Course> getResponsibleTeacher() {
@@ -176,6 +163,7 @@ public class Teacher {
 		}
 		return totalCredits;
 	}
+
 
 
 }

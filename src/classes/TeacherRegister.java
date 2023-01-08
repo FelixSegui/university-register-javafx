@@ -39,14 +39,14 @@ public class TeacherRegister {
 		return null;
 	}
 
-	public void updateTeacher(String name, String address, String title, String employeeID, Department department, double teacherHourlySalaryAsDouble) {
+	public void updateTeacher(String name, String address, String title, String employeeID, Department department, int teacherHourlySalaryAsInt) {
 
 		Teacher teacher = findTeacherByEmployeeID(employeeID);
 		teacher.setName(name);
 		teacher.setAddress(address);
 		teacher.setTitle(title);
 		teacher.setDepartment(department);
-		teacher.setHourlySalary(teacherHourlySalaryAsDouble);
+		teacher.setHourlySalary(teacherHourlySalaryAsInt);
 
 	}
 
