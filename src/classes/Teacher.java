@@ -24,10 +24,10 @@ public class Teacher {
 	private String title;
 	private double hourlySalary;
 	private Department department;
-//	private double totalSalary;
+	private int hoursWorked;
 
 	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
-	private HashMap<Course, Integer> teachingCourse;
+	private HashMap<Course, Integer> teachingCourse = new HashMap<Course, Integer>();
 
 	// constructors
 	public Teacher(String name, String address, String title, double hourlySalary, Department department) {
@@ -37,9 +37,6 @@ public class Teacher {
 		this.title = title;
 		this.hourlySalary = hourlySalary;
 		this.department = department;
-//		this.totalSalary=calculateTotalSalary();
-
-		this.teachingCourse = new HashMap<Course, Integer>();
 	}
 
 	@Override
@@ -47,59 +44,62 @@ public class Teacher {
 		return this.getName() + ",  " + this.employeeID;
 	}
 
-	// method add teacher teaching courses 
 	public void addTeachingCourse(Course teachingCourse) {
 		this.teachingCourse.put(teachingCourse, 0);
 	}
-	
+
 	public void removeTeachingCourse(Course teachingCourse) {
 		this.teachingCourse.remove(teachingCourse, 0);
+
 	}
 
 	public void addHours(Course course, int hours) {
 		int pastHours = teachingCourse.get(course);
-		this.teachingCourse.put(course, pastHours + hours);
+		int newHours = pastHours + hours;
+		this.teachingCourse.put(course, newHours);
+		
+		//varför behöver vi inte ha med denna här:
+		//this.hoursWorked = newHours;
+		
 	}
 
 	public void removeHours(Course course, int hours) {
 		int pastHours = teachingCourse.get(course);
-		this.teachingCourse.put(course, pastHours - hours);
+		int newHours = pastHours - hours;
+		this.teachingCourse.put(course, newHours);
 	}
 
-
-	// calculate cost for a teacher
+	// calculate cost for a teacher at a course
 	public double calculateTotalSalary(Course course) {
 
 		int hoursWorked = teachingCourse.get(course);
 		double totalSalary = this.hourlySalary * hoursWorked;
-
+	
 		return totalSalary;
 	}
 
-
-
+	
 //create employee ID
 	public String createEmployeeID() {
 
 		if (Teacher.this.getName().contains(" ")) {
 			String[] splitNames = Teacher.this.getName().split("\\ ", 2);
-		
-				String part1 = splitNames[0];
-				String part2 = splitNames[1];
 
-				part1 = part1.substring(0, 2).toLowerCase();
-				part2 = part2.substring(0, 2).toLowerCase();
-				int min = 1000;
-				int max = 9999;
+			String part1 = splitNames[0];
+			String part2 = splitNames[1];
 
-				int x = (int) (Math.random() * ((max - min) + 1) + min);
-				String teacherEmployeeID = part1 + x + part2;
-				return teacherEmployeeID;
-				}	
-			
-			return employeeID;
+			part1 = part1.substring(0, 2).toLowerCase();
+			part2 = part2.substring(0, 2).toLowerCase();
+			int min = 1000;
+			int max = 9999;
+
+			int x = (int) (Math.random() * ((max - min) + 1) + min);
+			String teacherEmployeeID = part1 + x + part2;
+			return teacherEmployeeID;
 		}
-		
+
+		return employeeID;
+	}
 
 	// Getters and setters
 
@@ -151,6 +151,14 @@ public class Teacher {
 		this.department = department;
 	}
 
+	public int getHoursWorked() {
+		return hoursWorked;
+	}
+
+	public void setHoursWorked(int hoursWorked) {
+		this.hoursWorked = hoursWorked;
+	}
+
 	public ObservableList<Course> getResponsibleTeacher() {
 		return responsibleTeacher;
 	}
@@ -160,13 +168,14 @@ public class Teacher {
 	}
 
 	public double getTotalCredits(Teacher teacher) {
-		
+
 		double totalCredits = 0;
-	
-		for (Course tmpCourse: teacher.getResponsibleTeacher()) {
-				totalCredits += tmpCourse.getCourseCredits();
-			}
+
+		for (Course tmpCourse : teacher.getResponsibleTeacher()) {
+			totalCredits += tmpCourse.getCourseCredits();
+		}
 		return totalCredits;
 	}
+
 
 }

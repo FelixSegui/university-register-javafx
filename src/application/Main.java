@@ -39,12 +39,18 @@ public class Main extends Application {
 			Teacher t4 = new Teacher("Bob William", "Storvägen 99","Assistant Professor", 120, d2);
 
 			// Test Data CourseRegister
-			Course c1 = new Course("Mathematics", 7.5, "First Cycle", t1);
-			Course c2 = new Course("English literature", 30, "Second Cycle", t2);
-			Course c3 = new Course("Sociology", 15, "Third Cycle", t3);
-			Course c4 = new Course("Economic history", 15, "First Cycle", t4);
+			Course c1 = new Course("Mathematics", 7.5, "First Cycle", t1, d1);
+			Course c2 = new Course("English literature", 30, "Second Cycle", t2, d1);
+			Course c3 = new Course("Sociology", 15, "Third Cycle", t3, d3);
+			Course c4 = new Course("Economic history", 15, "First Cycle", t4, d2);
+			Course c5 = new Course("Harry Potter science", 5, "First Cycle", t4, d1);
 			
-			
+			//addCourse to department (should be compared with course register)
+			d1.getCoursesAtDepartment().add(c1);
+			d1.getCoursesAtDepartment().add(c2);
+			d3.getCoursesAtDepartment().add(c3);
+			d2.getCoursesAtDepartment().add(c4);
+			d1.getCoursesAtDepartment().add(c5);
 
 			//add teacher to department (should be compared with teacher register)
 			d1.getEmployedTeachers().add(t1);
@@ -80,6 +86,7 @@ public class Main extends Application {
 			t4.addTeachingCourse(c4);
 			t4.addTeachingCourse(c2);
 			t3.addTeachingCourse(c3);
+			t4.addTeachingCourse(c5);
 			
 			//Add course to list of courses being taught by teachers
 			c1.getTeachersAtCourse().add(t1);
@@ -89,24 +96,29 @@ public class Main extends Application {
 			c4.getTeachersAtCourse().add(t4);
 			c2.getTeachersAtCourse().add(t4);
 			c3.getTeachersAtCourse().add(t3);
+			c5.getTeachersAtCourse().add(t4);
 
 			//Add courses to list of courses (should be compared to list of courses being taught by teachers)
 			courseRegister.getListOfCourses().add(c1);
 			courseRegister.getListOfCourses().add(c2);
 			courseRegister.getListOfCourses().add(c3);
 			courseRegister.getListOfCourses().add(c4);
-			
+			courseRegister.getListOfCourses().add(c5);
+
 			//add responsible teacher to course
 			c1.setResponsibleTeacher(t1);
 			c2.setResponsibleTeacher(t4);
 			c3.setResponsibleTeacher(t3);
 			c4.setResponsibleTeacher(t4);
-			
-			//
+			c5.setResponsibleTeacher(t4);
+
+			//set responsible teacher to course behövs den verkligen, när vi sätter responsible teacher precis ovanför?
 			t1.getResponsibleTeacher().add(c1);
 			t2.getResponsibleTeacher().add(c2);
 			t3.getResponsibleTeacher().add(c3);
 			t4.getResponsibleTeacher().add(c2);
+			t4.getResponsibleTeacher().add(c5);
+
 
 
 

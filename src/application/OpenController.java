@@ -58,6 +58,9 @@ public class OpenController {
 	private TableColumn<Course, Teacher> columnCourseResponsibleTeacher;
 
 	@FXML
+	private TableColumn<Course, Department> columnCourseDepartment;
+
+	@FXML
 	private TextField textFieldCourseName;
 
 	@FXML
@@ -77,6 +80,9 @@ public class OpenController {
 
 	@FXML
 	private ComboBox<String> comboBoxOptionsManageCourse;
+
+	@FXML
+	private ComboBox<Department> comboBoxCourseBelongsToDepartment;
 
 	// Namn
 
@@ -118,6 +124,9 @@ public class OpenController {
 
 	@FXML
 	private Label labelTotalCostsForCourse;
+
+	@FXML
+	private Label labelDepartmentAtCourse;
 
 	// -------------"Manage Teachers Tab" in Scene Builder-------------------
 	@FXML
@@ -213,6 +222,9 @@ public class OpenController {
 	private Label labelDepartmentListOfTeachersAtDepartment;
 
 	@FXML
+	private Label labelDepartmentListOfCoursesAtDepartment;
+
+	@FXML
 	private Button buttonCreateDepartment;
 
 	@FXML
@@ -249,6 +261,9 @@ public class OpenController {
 	 */
 	@FXML
 	private ListView<Teacher> listViewInformationAboutDepartment;
+
+	@FXML
+	private ListView<Course> listViewCoursesAtDepartment;
 
 	@FXML
 	private TextArea textAreaEconomicalInformationAboutDepartment;
@@ -316,6 +331,7 @@ public class OpenController {
 		String courseCreditsAsString = textFieldCourseCredits.getText();
 		double courseCreditsAsDouble = Double.parseDouble(courseCreditsAsString);
 		Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
+		Department department = comboBoxCourseBelongsToDepartment.getSelectionModel().getSelectedItem();
 
 		if (courseCreditsAsDouble < 0) {
 			Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -368,7 +384,8 @@ public class OpenController {
 
 		else {
 
-			Course newCourse = new Course(courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher);
+			Course newCourse = new Course(courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher,
+					department);
 			responsibleTeacher.addTeachingCourse(newCourse);
 			responsibleTeacher.getResponsibleTeacher().add(newCourse);
 //				newCourse.setResponsibleTeacher(responsibleTeacher);
@@ -382,6 +399,7 @@ public class OpenController {
 			textFieldCourseCredits.clear();
 			comboBoxCourseLevel.setValue(null);
 			comboBoxResponsibleTeacher.setValue(null);
+			comboBoxCourseBelongsToDepartment.setValue(null);
 			labelCourseCodeResponse.setText(newCourse.getCourseCode());
 
 			listViewManageTeachersAtCourseAllTeachers.refresh();
@@ -583,6 +601,7 @@ public class OpenController {
 		tableViewTeachers.refresh();
 		listViewManageTeachersAtCourseAllTeachers.refresh();
 		listViewTeachersAtCourse.refresh();
+		listViewInformationAboutDepartment.refresh();
 
 	}
 
@@ -594,6 +613,8 @@ public class OpenController {
 		tableViewTeachers.refresh();
 		listViewManageTeachersAtCourseAllTeachers.refresh();
 		listViewTeachersAtCourse.refresh();
+		listViewInformationAboutDepartment.refresh();
+
 	}
 
 	// --------------------------Tab Department(Buttons)--------------------------
@@ -648,6 +669,11 @@ public class OpenController {
 	}
 
 	@FXML
+	private void buttonCostsAtDepartment_Click(ActionEvent actionEvent) {
+
+	}
+
+	@FXML
 	private void buttonRemoveDepartment_Click(ActionEvent actionEvent) {
 		Department departmentToRemove = tableViewDepartments.getSelectionModel().getSelectedItem();
 		departmentRegister.deleteDepartment(departmentToRemove);
@@ -677,6 +703,7 @@ public class OpenController {
 
 				tmpTeacher.addHours(comboBoxManageTeachersAtCourseListOfCourses.getSelectionModel().getSelectedItem(),
 						hoursToBeAddedAsInt);
+				tmpTeacher.setHoursWorked(tmpTeacher.getHoursWorked() + hoursToBeAddedAsInt);
 
 				textAreaManageTeachersAtCourseInformationAboutTeacher
 						.setText("Teacher:\t\t" + tmpTeacher.getName() + "\nCourse:\t\t\t" + tmpCourse
@@ -687,6 +714,7 @@ public class OpenController {
 
 		}
 		textFieldHoursToAddOrRemove.clear();
+		listViewInformationAboutDepartment.refresh();
 
 	}
 
@@ -721,6 +749,7 @@ public class OpenController {
 			}
 		}
 		textFieldHoursToAddOrRemove.clear();
+		listViewInformationAboutDepartment.refresh();
 
 	}
 
@@ -825,8 +854,9 @@ public class OpenController {
 		listViewTeachersAtCourse.setVisible(false);
 		textFieldTotalCostsForCourse.setVisible(false);
 		labelTotalCostsForCourse.setVisible(false);
-
 		buttonAssignTeacherToCourse.setVisible(false);
+		labelDepartmentAtCourse.setVisible(false);
+		comboBoxCourseBelongsToDepartment.setVisible(false);
 
 		// Set information in courses table view
 		columnCourseName.setCellValueFactory(new PropertyValueFactory<Course, String>("name"));
@@ -835,6 +865,7 @@ public class OpenController {
 		columnCourseLevel.setCellValueFactory(new PropertyValueFactory<Course, String>("level"));
 		columnCourseResponsibleTeacher
 				.setCellValueFactory(new PropertyValueFactory<Course, Teacher>("responsibleTeacher"));
+		columnCourseDepartment.setCellValueFactory(new PropertyValueFactory<Course, Department>("department"));
 		tableViewCourses.setItems(courseRegister.getListOfCourses());
 
 		tableViewCourses.refresh();
@@ -854,6 +885,7 @@ public class OpenController {
 
 				comboBoxCourseLevel.setValue(newSelection.getLevel());
 				comboBoxResponsibleTeacher.setValue(newSelection.getResponsibleTeacher());
+				comboBoxCourseBelongsToDepartment.setValue(newSelection.getDepartment());
 				labelCourseCodeResponse.setText(newSelection.getCourseCode());
 
 				listViewTeachersAtCourse.setItems(selectedCourse.getTeachersAtCourse());
@@ -872,6 +904,9 @@ public class OpenController {
 
 		// Create list of teachers in ComboBox in tab Course
 		comboBoxResponsibleTeacher.setItems(teacherRegister.getListOfTeachers());
+
+		// Create list of department in combo box in tab course.
+		comboBoxCourseBelongsToDepartment.setItems(departmentRegister.getListOfDepartments());
 
 		// select option in combobox and make visable/invisable items
 		comboBoxOptionsManageCourse.getSelectionModel().selectedItemProperty()
@@ -893,6 +928,8 @@ public class OpenController {
 						comboBoxResponsibleTeacher.setVisible(true);
 						textFieldCourseName.setVisible(true);
 						textFieldCourseCredits.setVisible(true);
+						labelDepartmentAtCourse.setVisible(true);
+						comboBoxCourseBelongsToDepartment.setVisible(true);
 
 						labelCourseCode.setVisible(false);
 						labelCourseCodeResponse.setVisible(false);
@@ -928,6 +965,8 @@ public class OpenController {
 						comboBoxResponsibleTeacher.setVisible(true);
 						textFieldCourseName.setVisible(true);
 						textFieldCourseCredits.setVisible(true);
+						labelDepartmentAtCourse.setVisible(true);
+						comboBoxCourseBelongsToDepartment.setVisible(true);
 
 						buttonAssignTeacherToCourse.setVisible(false);
 						labelTeachersAtCourse.setVisible(false);
@@ -961,6 +1000,8 @@ public class OpenController {
 						labelTotalCostsForCourse.setVisible(false);
 						labelCourseCodeResponse.setVisible(false);
 						labelCourseCode.setVisible(false);
+						labelDepartmentAtCourse.setVisible(false);
+						comboBoxCourseBelongsToDepartment.setVisible(false);
 
 					} else if (newSelection == "Display teachers and costs at a course") {
 						labelCourseResponse.setText(
@@ -986,6 +1027,8 @@ public class OpenController {
 						textFieldCourseCredits.setVisible(false);
 						labelCourseCodeResponse.setVisible(false);
 						labelCourseCode.setVisible(false);
+						labelDepartmentAtCourse.setVisible(false);
+						comboBoxCourseBelongsToDepartment.setVisible(false);
 
 					}
 
@@ -1145,6 +1188,12 @@ public class OpenController {
 		textFieldDepartmentName.setVisible(false);
 		textFieldDepartmentAddress.setVisible(false);
 		textFieldDepartmentBudget.setVisible(false);
+		textAreaEconomicalInformationAboutDepartment.setVisible(false);
+
+		labelDepartmentListOfCoursesAtDepartment.setVisible(true);
+		listViewCoursesAtDepartment.setVisible(true);
+		labelDepartmentListOfTeachersAtDepartment.setVisible(true);
+		listViewInformationAboutDepartment.setVisible(true);
 
 		// Department table view
 		columnDepartmentName.setCellValueFactory(new PropertyValueFactory<Department, String>("name"));
@@ -1155,26 +1204,27 @@ public class OpenController {
 		tableViewDepartments.refresh();
 
 		comboBoxOptionsManageDepartment.getItems().addAll("Create new department", "Update existing department",
-				"Remove department");
+				"Remove department", "Display economical information");
 
 		// Select teacher in Table view and get information in text fields and text area
 		tableViewDepartments.getSelectionModel().selectedItemProperty()
-				.addListener((obs, oldSelection, newSelection) -> {
-					if (newSelection != null) {
-						Department selectedDepartment = tableViewDepartments.getSelectionModel().getSelectedItem();
-						// double calculateTotalCostsAsDouble =
-						// selectedDepartment.calculateTotalCosts();
-						// String calculateTotalCostsAsString =
-						// String.valueOf(calculateTotalCostsAsDouble);
+				.addListener((obs, oldDepartment, newDepartment) -> {
+					if (newDepartment != null) {
 
-						textFieldDepartmentName.setText(selectedDepartment.getName());
-						textFieldDepartmentAddress.setText(selectedDepartment.getAddress());
-						double departmentBudgetAsDouble = selectedDepartment.getBudget();
+						listViewInformationAboutDepartment.setItems(newDepartment.getEmployedTeachers());
+						listViewCoursesAtDepartment.setItems(newDepartment.getCoursesAtDepartment());
+
+						textFieldDepartmentName.setText(newDepartment.getName());
+						textFieldDepartmentAddress.setText(newDepartment.getAddress());
+						double departmentBudgetAsDouble = newDepartment.getBudget();
 						String departmentBudgetAsString = String.valueOf(departmentBudgetAsDouble);
 						textFieldDepartmentBudget.setText(departmentBudgetAsString);
 
-						listViewInformationAboutDepartment.setItems(newSelection.getEmployedTeachers());
-						// textAreaEconomicalInformationAboutDepartment.setText(calculateTotalCostsAsString);
+						double totalCostsAtDepartmentAsDouble = newDepartment.calculateTotalCostsForDepartment();
+						String totalCostsAtDepartmentAsString = String.valueOf(totalCostsAtDepartmentAsDouble);
+
+						textAreaEconomicalInformationAboutDepartment.setText("Department:\t\t" + newDepartment.getName()
+								+ "\nTotal costs for all courses:\t\t" + totalCostsAtDepartmentAsString);
 
 					}
 				});
@@ -1183,39 +1233,56 @@ public class OpenController {
 				.addListener((obs, oldSelection, newSelection) -> {
 					if (newSelection == "Create new department") {
 
-						labelDepartmentResponse.setVisible(true);
-						labelDepartmentResponse.setText("Please fill in the boxes below.\nProceed by clicking create.");
-
+						labelDepartmentListOfTeachersAtDepartment.setVisible(true);
+						listViewInformationAboutDepartment.setVisible(true);
+						labelDepartmentListOfCoursesAtDepartment.setVisible(true);
+						listViewCoursesAtDepartment.setVisible(true);
 						labelDepartmentName.setVisible(true);
 						labelDepartmentAddress.setVisible(true);
 						labelDepartmentBudget.setVisible(true);
 						buttonCreateDepartment.setVisible(true);
-						buttonDeleteDepartment.setVisible(false);
-						buttonUpdateDepartment.setVisible(false);
 						textFieldDepartmentName.setVisible(true);
 						textFieldDepartmentAddress.setVisible(true);
 						textFieldDepartmentBudget.setVisible(true);
+						labelDepartmentResponse.setVisible(true);
+						labelDepartmentResponse.setText("Please fill in the boxes below.\nProceed by clicking create.");
+
+						buttonDeleteDepartment.setVisible(false);
+						buttonUpdateDepartment.setVisible(false);
+						textAreaEconomicalInformationAboutDepartment.setVisible(false);
 
 						textFieldDepartmentName.clear();
 						textFieldDepartmentAddress.clear();
 						textFieldDepartmentBudget.clear();
 
 					} else if (newSelection == "Update existing department") {
-						labelDepartmentResponse.setVisible(true);
-						labelDepartmentResponse.setText(
-								"Please select a department in table above\nand make the necessary changes. \nProceed by clicking update.");
 
+						labelDepartmentListOfTeachersAtDepartment.setVisible(true);
+						listViewInformationAboutDepartment.setVisible(true);
+						labelDepartmentListOfCoursesAtDepartment.setVisible(true);
+						listViewCoursesAtDepartment.setVisible(true);
 						labelDepartmentName.setVisible(true);
 						labelDepartmentAddress.setVisible(true);
 						labelDepartmentBudget.setVisible(true);
-						buttonCreateDepartment.setVisible(false);
-						buttonDeleteDepartment.setVisible(false);
 						buttonUpdateDepartment.setVisible(true);
 						textFieldDepartmentName.setVisible(true);
 						textFieldDepartmentAddress.setVisible(true);
 						textFieldDepartmentBudget.setVisible(true);
+						labelDepartmentResponse.setVisible(true);
+						labelDepartmentResponse.setText(
+								"Please select a department in table above\nand make the necessary changes. \nProceed by clicking update.");
+
+						buttonCreateDepartment.setVisible(false);
+						buttonDeleteDepartment.setVisible(false);
+
+						textAreaEconomicalInformationAboutDepartment.setVisible(false);
 
 					} else if (newSelection == "Remove department") {
+
+						labelDepartmentListOfTeachersAtDepartment.setVisible(true);
+						listViewInformationAboutDepartment.setVisible(true);
+						labelDepartmentListOfCoursesAtDepartment.setVisible(true);
+						listViewCoursesAtDepartment.setVisible(true);
 						labelDepartmentResponse.setVisible(true);
 						labelDepartmentResponse.setText(
 								"Please select the department you wish \nto remove in table above.\n\nProceed by clicking remove.");
@@ -1229,6 +1296,27 @@ public class OpenController {
 						textFieldDepartmentName.setVisible(false);
 						textFieldDepartmentAddress.setVisible(false);
 						textFieldDepartmentBudget.setVisible(false);
+						textAreaEconomicalInformationAboutDepartment.setVisible(false);
+
+					} else if (newSelection == "Display economical information") {
+
+						textAreaEconomicalInformationAboutDepartment.setVisible(true);
+						labelDepartmentResponse.setVisible(true);
+						labelDepartmentResponse.setText("Economical information is displayed in the box to the right.");
+
+						labelDepartmentName.setVisible(false);
+						labelDepartmentAddress.setVisible(false);
+						labelDepartmentBudget.setVisible(false);
+						buttonCreateDepartment.setVisible(false);
+						buttonDeleteDepartment.setVisible(false);
+						buttonUpdateDepartment.setVisible(false);
+						textFieldDepartmentName.setVisible(false);
+						textFieldDepartmentAddress.setVisible(false);
+						textFieldDepartmentBudget.setVisible(false);
+						labelDepartmentListOfTeachersAtDepartment.setVisible(false);
+						listViewInformationAboutDepartment.setVisible(false);
+						labelDepartmentListOfCoursesAtDepartment.setVisible(false);
+						listViewCoursesAtDepartment.setVisible(false);
 
 					}
 				});

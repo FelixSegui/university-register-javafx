@@ -11,6 +11,7 @@ public class Department {
 	private double budget;
 
 	private ObservableList<Teacher> employedTeachers = FXCollections.observableArrayList();
+	private ObservableList<Course> coursesAtDepartment = FXCollections.observableArrayList();
 
 	// Constructor
 	public Department(String name, String address, double budget) {
@@ -18,32 +19,22 @@ public class Department {
 		this.address = address;
 		this.budget = budget;
 	}
-	
+
 	@Override
 	public String toString() {
 		return this.name;
 	}
 
-	
-/*	
-	
-	
-	public double calculateTotalCosts(Department department) {
-		
-		double totalCostsForDepartment = 0.0;
-		for(Teacher tmpCosts: employedTeachers) {
-			totalCostsForDepartment += tmpCosts.calculateTotalSalary();
-		}
-		
-		return totalCostsForDepartment;
-		
-	}
-	
+	public int calculateTotalCostsForDepartment() {
 
-	*/
-	
-	
-	
+		int costsForDepartment = 0;
+		for (Course tmpCourse : coursesAtDepartment) {
+			costsForDepartment += tmpCourse.calculateTotalHourlySalaryAtCourse()
+					* tmpCourse.calculateHoursForCourse();
+		}
+		return costsForDepartment;
+	}
+
 	// Getters and setters
 
 	public String getName() {
@@ -72,6 +63,10 @@ public class Department {
 
 	public ObservableList<Teacher> getEmployedTeachers() {
 		return employedTeachers;
+	}
+
+	public ObservableList<Course> getCoursesAtDepartment() {
+		return coursesAtDepartment;
 	}
 
 }

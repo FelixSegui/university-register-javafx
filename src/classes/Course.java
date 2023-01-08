@@ -1,5 +1,7 @@
 package classes;
 
+import java.util.HashMap;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -10,17 +12,59 @@ public class Course {
 	private double courseCredits;
 	private String level;
 	private Teacher responsibleTeacher;
+	private Department department;
 
 	private ObservableList<Teacher> teachersAtCourse = FXCollections.observableArrayList();
 
-	
-	public Course(String name, double courseCredits, String level, Teacher responsibleTeacher) {
+	public Course(String name, double courseCredits, String level, Teacher responsibleTeacher, Department department) {
 		this.courseCode = createCourseCode();
 		this.name = name;
 		this.courseCredits = courseCredits;
 		this.level = level;
 		this.responsibleTeacher = responsibleTeacher;
+		this.department = department;
 
+	}
+
+	// Methods
+	public String createCourseCode() {
+
+		int min = 1000;
+		int max = 9999;
+
+		int x = (int) (Math.random() * ((max - min) + 1) + min);
+		String courseCode = x + " ";
+		return courseCode;
+	}
+
+	public double calculateTotalCostsForCourse(Course course) {
+
+		double costForCourse = 0;
+		for (Teacher costsPerTeacher : teachersAtCourse) {
+			costForCourse += costsPerTeacher.calculateTotalSalary(course);
+		}
+		return costForCourse;
+	}
+
+	public int calculateHoursForCourse() {
+		int hoursAtCourse = 0;
+		for (Teacher tmpTeacher : teachersAtCourse) {
+			hoursAtCourse += tmpTeacher.getHoursWorked();
+		}
+		return hoursAtCourse;
+	}
+
+	public int calculateTotalHourlySalaryAtCourse() {
+		int hourlySalary = 0;
+		for (Teacher tmpTeacher : teachersAtCourse) {
+			if(tmpTeacher.getHoursWorked() == 0) {
+				hourlySalary += 0;
+			}
+			else{hourlySalary += tmpTeacher.getHourlySalary();
+
+			}
+		}
+		return hourlySalary;
 	}
 
 	@Override
@@ -74,32 +118,21 @@ public class Course {
 	public ObservableList<Teacher> getTeachersAtCourse() {
 		return teachersAtCourse;
 	}
-	
+
 	public void setTeachersAtCourse(ObservableList<Teacher> teachersAtCourse) {
 		this.teachersAtCourse = teachersAtCourse;
 	}
 
-	//Methods
-	public String createCourseCode() {
-		
-		int min = 1000;
-		int max = 9999;
-		
-		int x = (int) (Math.random() * ((max - min) + 1) + min);
-		String courseCode = x + " ";
-		return courseCode;
+
+	public Department getDepartment() {
+		return department;
 	}
-	
-	public double calculateTotalCostsForCourse(Course course) {
-		
-		double initialCostsForCourse = 0 ;
-		for(Teacher costsPerTeacher: teachersAtCourse) {
-			initialCostsForCourse += costsPerTeacher.calculateTotalSalary(course);
-		}
-		
-		return initialCostsForCourse;
-		
-		
+
+	public void setDepartment(Teacher teacher) {
+		this.department = teacher.getDepartment();
+
 	}
-		
+
+
+
 }
