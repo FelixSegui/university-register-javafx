@@ -91,15 +91,6 @@ public class Teacher {
 		return employeeID;
 	}
 	
-	public double getTotalCredits(Teacher teacher) {
-
-		double totalCredits = 0;
-
-		for (Course tmpCourse : teacher.getResponsibleTeacher()) {
-			totalCredits += tmpCourse.getCourseCredits();
-		}
-		return totalCredits;
-	}
 
 	// Getters and setters
 	public String getName() {
@@ -163,10 +154,11 @@ public class Teacher {
 
 		double totalCredits = 0;
 
-		for (Course tmpCourse : teacher.getResponsibleTeacher()) {
+		for (Course tmpCourse : teacher.responsibleTeacher) {
 			totalCredits += tmpCourse.getCourseCredits();
 		}
 		return totalCredits;
 	}
+	
 
 }

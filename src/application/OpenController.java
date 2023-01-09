@@ -410,7 +410,7 @@ public class OpenController {
 			Course courseToBeUpdated = tableViewCourses.getSelectionModel().getSelectedItem();
 			String courseName = textFieldCourseName.getText();
 			String courseCreditsAsString = textFieldCourseCredits.getText();
-			double courseCreditsAsInt = Integer.parseInt(courseCreditsAsString);
+			double courseCreditsAsDouble = Double.parseDouble(courseCreditsAsString);
 			String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
 			Teacher previousResponsibleTeacher = courseToBeUpdated.getResponsibleTeacher();
 			Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
@@ -443,26 +443,22 @@ public class OpenController {
 				alert.showAndWait();
 				return;
 
-<<<<<<< Updated upstream
-			} else if (responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsInt > 30) {
+			} else if (responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) {
 				Alert alert = new Alert(Alert.AlertType.WARNING);
 				alert.setContentText(
 						responsibleTeacher.getName() + " can not be responsible for more than 30 credits!");
 				alert.showAndWait();
 
-=======
-			} else if(responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) { 
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText(responsibleTeacher.getName() + " is already responsible for " + responsibleTeacher.getTotalCredits(responsibleTeacher) +". A teacher may only be responsible for a maximum of three courses.");
-				alert.showAndWait();
-			 
->>>>>>> Stashed changes
-			} else {
-
-				courseRegister.updateCourse(courseCode, courseName, courseCreditsAsInt, courseLevel, responsibleTeacher,
+			}  else {
+	
+				courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher,
 						department);
+			
 				responsibleTeacher.getResponsibleTeacher().add(courseToBeUpdated);
+				courseToBeUpdated.setResponsibleTeacher(responsibleTeacher);
 				previousResponsibleTeacher.getResponsibleTeacher().remove(courseToBeUpdated);
+				responsibleTeacher.addTeachingCourse(courseToBeUpdated);
+				courseToBeUpdated.getTeachersAtCourse().add(responsibleTeacher);
 
 				tableViewCourses.refresh();
 				textAreaEconomicalInformationAboutDepartment.clear();
