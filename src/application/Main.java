@@ -33,31 +33,38 @@ public class Main extends Application {
 			Department d3 = new Department("English department", "Skolgatan 54", 80000);
 
 			// Test Data teacher register
-			Teacher t1 = new Teacher("Felix Segui", "Ullis 12a", "Associate Professor", 100, d1);		
-			Teacher t2 = new Teacher("Rosie Smith", "VGs 12", "Professor", 160, d2);
+			
+			//Felix = technological department
+			Teacher t1 = new Teacher("Felix Segui", "Ullis 12a", "Associate Professor", 100, d2);		
+			
+			//Rosie = economical department
+			Teacher t2 = new Teacher("Rosie Smith", "VGs 12", "Professor", 160, d1);
+			
+			//Wednesday = English department
 			Teacher t3 = new Teacher("Wednesday Addams", "Finagatan 232", "Professor", 180, d3);
-			Teacher t4 = new Teacher("Bob William", "Storvägen 99","Assistant Professor", 120, d2);
+			
+			//Bob william = English department
+			Teacher t4 = new Teacher("Bob William", "Storvägen 99","Assistant Professor", 120, d1);
 
 			// Test Data CourseRegister
-			Course c1 = new Course("Mathematics", 7.5, "First Cycle", t1, d1);
-			Course c2 = new Course("English literature", 4, "Second Cycle", t2, d1);
-			Course c3 = new Course("Sociology", 6, "Third Cycle", t3, d3);
-			Course c4 = new Course("Economic history", 7.5, "First Cycle", t4, d2);
-			Course c5 = new Course("Harry Potter science", 5, "First Cycle", t4, d1);
+			Course c1 = new Course("Mathematics", 7.5, "First Cycle", t1, d2);
+			Course c2 = new Course("English literature", 4, "Second Cycle", t3, d3);
+			Course c3 = new Course("Harry Potter science", 6, "Third Cycle", t3, d3);
+			Course c4 = new Course("Economic history", 7.5, "First Cycle", t2, d1);
+			Course c5 = new Course("Java programming", 5, "First Cycle", t1, d2);
 			
-			//addCourse to department (should be compared with course register)
-			d1.getCoursesAtDepartment().add(c1);
-			d1.getCoursesAtDepartment().add(c2);
+			//addCourse to department
+			d2.getCoursesAtDepartment().add(c1);
+			d3.getCoursesAtDepartment().add(c2);
 			d3.getCoursesAtDepartment().add(c3);
-			d2.getCoursesAtDepartment().add(c4);
+			d3.getCoursesAtDepartment().add(c4);
 			d1.getCoursesAtDepartment().add(c5);
 
-			//add teacher to department (should be compared with teacher register)
-			d1.getEmployedTeachers().add(t1);
-			d2.getEmployedTeachers().add(t2);
+			//add teacher to department
+			d2.getEmployedTeachers().add(t1);
+			d1.getEmployedTeachers().add(t2);
 			d3.getEmployedTeachers().add(t3);
-			d3.getEmployedTeachers().add(t4);
-			
+			d1.getEmployedTeachers().add(t4);
 			
 			// create employee ID for teachers
 			t1.createEmployeeID();
@@ -71,14 +78,14 @@ public class Main extends Application {
 			departmentRegister.getListOfDepartments().add(d2);
 			departmentRegister.getListOfDepartments().add(d3);
 			
-
+			
 			// Add teacher to list of teachers
 			teacherRegister.getListOfTeachers().add(t1);
 			teacherRegister.getListOfTeachers().add(t2);
 			teacherRegister.getListOfTeachers().add(t3);
 			teacherRegister.getListOfTeachers().add(t4);
 
-			//Add teacher to list of teachers teaching courses. Blir det konstigt om man lägger till både här och i nästa 
+			//Add teacher to list of teachers teaching courses.
 			t1.addTeachingCourse(c1);
 			t2.addTeachingCourse(c1);
 			t1.addTeachingCourse(c3);
@@ -86,7 +93,7 @@ public class Main extends Application {
 			t4.addTeachingCourse(c4);
 			t4.addTeachingCourse(c2);
 			t3.addTeachingCourse(c3);
-			t4.addTeachingCourse(c5);
+			t1.addTeachingCourse(c5);
 			
 			//Add course to list of courses being taught by teachers
 			c1.getTeachersAtCourse().add(t1);
@@ -96,9 +103,9 @@ public class Main extends Application {
 			c4.getTeachersAtCourse().add(t4);
 			c2.getTeachersAtCourse().add(t4);
 			c3.getTeachersAtCourse().add(t3);
-			c5.getTeachersAtCourse().add(t4);
+			c5.getTeachersAtCourse().add(t1);
 
-			//Add courses to list of courses (should be compared to list of courses being taught by teachers)
+			//Add courses to list of courses
 			courseRegister.getListOfCourses().add(c1);
 			courseRegister.getListOfCourses().add(c2);
 			courseRegister.getListOfCourses().add(c3);
@@ -107,12 +114,12 @@ public class Main extends Application {
 
 			//add responsible teacher to course
 			c1.setResponsibleTeacher(t1);
-			c2.setResponsibleTeacher(t4);
+			c2.setResponsibleTeacher(t2);
 			c3.setResponsibleTeacher(t3);
-			c4.setResponsibleTeacher(t4);
-			c5.setResponsibleTeacher(t4);
+			c4.setResponsibleTeacher(t2);
+			c5.setResponsibleTeacher(t1);
 
-			//set responsible teacher to course behövs den verkligen, när vi sätter responsible teacher precis ovanför?
+			//set responsible teacher to course
 			t1.getResponsibleTeacher().add(c1);
 			t2.getResponsibleTeacher().add(c2);
 			t3.getResponsibleTeacher().add(c3);
