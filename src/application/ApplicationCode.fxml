@@ -254,43 +254,43 @@
                               <Font name="Arial Bold" size="22.0" />
                            </font>
                         </Label>
-                        <TextArea fx:id="textAreaManageTeachersAtCourseInformationAboutTeacher" layoutX="293.0" layoutY="227.0" prefHeight="134.0" prefWidth="361.0" />
-                        <ComboBox fx:id="comboBoxManageTeachersAtCourseListOfCourses" layoutX="26.0" layoutY="158.0" prefWidth="150.0" promptText="Select course" />
-                        <Label fx:id="labelEditTeachingHours" layoutX="28.0" layoutY="378.0" text="Edit teaching  hours">
+                        <TextArea fx:id="textAreaManageTeachersAtCourseInformationAboutTeacher" layoutX="339.0" layoutY="187.0" prefHeight="134.0" prefWidth="361.0" />
+                        <ComboBox fx:id="comboBoxManageTeachersAtCourseListOfCourses" layoutX="26.0" layoutY="88.0" prefWidth="150.0" promptText="Select course" />
+                        <Label fx:id="labelEditTeachingHours" layoutX="28.0" layoutY="338.0" text="Edit teaching  hours">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <Button fx:id="buttonAddTeachingHours" layoutX="28.0" layoutY="445.0" mnemonicParsing="false" onAction="#buttonAddTeachingHours_Click" text="Add" />
-                        <Button fx:id="buttonRemoveTeachingHours" layoutX="82.0" layoutY="445.0" mnemonicParsing="false" onAction="#buttonRemoveTeachingHours_Click" text="Remove" />
-                        <TextField fx:id="textFieldHoursToAddOrRemove" layoutX="28.0" layoutY="404.0" promptText="Hours to add or remove " />
+                        <Button fx:id="buttonAddTeachingHours" layoutX="28.0" layoutY="405.0" mnemonicParsing="false" onAction="#buttonAddTeachingHours_Click" text="Add" />
+                        <Button fx:id="buttonRemoveTeachingHours" layoutX="82.0" layoutY="405.0" mnemonicParsing="false" onAction="#buttonRemoveTeachingHours_Click" text="Remove" />
+                        <TextField fx:id="textFieldHoursToAddOrRemove" layoutX="28.0" layoutY="364.0" promptText="Hours to add or remove " />
                         <ImageView fitHeight="161.0" fitWidth="200.0" layoutX="611.0" layoutY="384.0">
                            <image>
                               <Image url="@../../../../Documents/contoso2.png" />
                            </image>
                         </ImageView>
-                        <ListView fx:id="listViewManageTeachersAtCourseTeachersAtCourse" layoutX="26.0" layoutY="227.0" prefHeight="134.0" prefWidth="241.0" />
-                        <Label fx:id="labelCourseInformation" layoutX="28.0" layoutY="133.0" text="Please select a course.">
+                        <ListView fx:id="listViewManageTeachersAtCourseTeachersAtCourse" layoutX="26.0" layoutY="187.0" prefHeight="134.0" prefWidth="273.0" />
+                        <Label fx:id="labelCourseInformation" layoutX="28.0" layoutY="63.0" text="Please select a course">
                            <font>
                               <Font size="16.0" />
                            </font></Label>
-                        <Label fx:id="labelTeacherInformation" layoutX="28.0" layoutY="203.0" text="Teachers at course">
+                        <Label fx:id="labelTeacherInformation" layoutX="28.0" layoutY="163.0" text="Teachers at course">
                            <font>
                               <Font size="16.0" />
                            </font></Label>
-                        <ComboBox fx:id="comboBoxOptionsManageTeachersAtCourse" layoutX="26.0" layoutY="84.0" prefHeight="26.0" prefWidth="195.0" promptText="What would you like to do?" />
-                        <ListView fx:id="listViewManageTeachersAtCourseAllTeachers" layoutX="292.0" layoutY="227.0" prefHeight="134.0" prefWidth="239.0" />
-                        <Label fx:id="labelAllTeachersInTabTeachersAtCourse" layoutX="339.0" layoutY="200.0" text="All teachers">
+                        <ComboBox fx:id="comboBoxOptionsManageTeachersAtCourse" layoutX="212.0" layoutY="88.0" prefHeight="26.0" prefWidth="195.0" promptText="What would you like to do?" />
+                        <ListView fx:id="listViewManageTeachersAtCourseAllTeachers" layoutX="338.0" layoutY="187.0" prefHeight="134.0" prefWidth="239.0" />
+                        <Label fx:id="labelAllTeachersInTabTeachersAtCourse" layoutX="339.0" layoutY="160.0" text="All teachers">
                            <font>
                               <Font size="16.0" />
                            </font></Label>
                         <Label fx:id="labelCourseCodeInManageTeachersAtCourse" layoutX="188.0" layoutY="163.0" opacity="0.67" text="      " />
-                        <Button fx:id="buttonRemoveTeacherFromCourse" layoutX="26.0" layoutY="359.0" mnemonicParsing="false" onAction="#buttonRemoveTeacherFromCourse_Click" prefHeight="26.0" prefWidth="241.0" text="Remove teacher from course" wrapText="true">
+                        <Button fx:id="buttonRemoveTeacherFromCourse" layoutX="26.0" layoutY="319.0" mnemonicParsing="false" onAction="#buttonRemoveTeacherFromCourse_Click" prefHeight="26.0" prefWidth="273.0" text="Remove teacher from course" wrapText="true">
                            <font>
                               <Font size="12.0" />
                            </font>
                         </Button>
-                        <Button fx:id="buttonAssignTeacherToCourse" layoutX="292.0" layoutY="359.0" mnemonicParsing="false" onAction="#buttonAssignTeacherToCourse_Click" prefHeight="26.0" prefWidth="239.0" text="Assign teacher to course">
+                        <Button fx:id="buttonAssignTeacherToCourse" layoutX="338.0" layoutY="319.0" mnemonicParsing="false" onAction="#buttonAssignTeacherToCourse_Click" prefHeight="26.0" prefWidth="239.0" text="Assign teacher to course">
                            <font>
                               <Font size="12.0" />
                            </font>

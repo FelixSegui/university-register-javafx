@@ -17,7 +17,6 @@ public class Department {
 
 	private ObservableList<Teacher> employedTeachers = FXCollections.observableArrayList();
 	private ObservableList<Course> coursesAtDepartment = FXCollections.observableArrayList();
-	ObservableList<Integer> teacherHourlySalary = FXCollections.observableArrayList();
 
 	// Constructor
 	public Department(String name, String address, double budget) {
@@ -30,7 +29,7 @@ public class Department {
 	public String toString() {
 		return this.name;
 	}
-	
+
 	public int calculateTotalCostsForDepartment(Department department) {
 		int costsForDepartment = 0;
 		for (Course tmpCourse : coursesAtDepartment) {
@@ -38,12 +37,12 @@ public class Department {
 		}
 		return costsForDepartment;
 	}
-	
+
 	public int calculateTotalCostsForFirstCycleCoursesAtDepartment(Department department) {
 		int costsForDepartment = 0;
 		for (Course tmpCourse : coursesAtDepartment) {
-			if(tmpCourse.getLevel() == "First Cycle") {			
-			costsForDepartment += tmpCourse.calculateTotalCostsForCourse(tmpCourse);
+			if (tmpCourse.getLevel() == "First Cycle") {
+				costsForDepartment += tmpCourse.calculateTotalCostsForCourse(tmpCourse);
 			}
 		}
 		return costsForDepartment;
@@ -52,58 +51,51 @@ public class Department {
 	public int calculateTotalCostsForSecondCycleCoursesAtDepartment(Department department) {
 		int costsForDepartment = 0;
 		for (Course tmpCourse : coursesAtDepartment) {
-			if(tmpCourse.getLevel() == "Second Cycle") {			
-			costsForDepartment += tmpCourse.calculateTotalCostsForCourse(tmpCourse);
-			} 
-		}
-		return costsForDepartment;
-	}
-	
-	public int calculateTotalCostsForThirdCycleCoursesAtDepartment(Department department) {
-		int costsForDepartment = 0;
-		for (Course tmpCourse : coursesAtDepartment) {
-			if(tmpCourse.getLevel() == "Third Cycle") {			
-			costsForDepartment += tmpCourse.calculateTotalCostsForCourse(tmpCourse);
+			if (tmpCourse.getLevel() == "Second Cycle") {
+				costsForDepartment += tmpCourse.calculateTotalCostsForCourse(tmpCourse);
 			}
 		}
 		return costsForDepartment;
 	}
-	
-	public int calculateMedianSalary(Department department) {
-	
-		List<Integer> ints = new ArrayList<>();
 
-		for (Teacher tmpTeacher : employedTeachers) {
-		    int value = tmpTeacher.getHourlySalary();
-		    ints.add(value);
+	public int calculateTotalCostsForThirdCycleCoursesAtDepartment(Department department) {
+		int costsForDepartment = 0;
+		for (Course tmpCourse : coursesAtDepartment) {
+			if (tmpCourse.getLevel() == "Third Cycle") {
+				costsForDepartment += tmpCourse.calculateTotalCostsForCourse(tmpCourse);
+			}
 		}
-		Collections.sort(ints);
-		
-		int median;
-		int n = ints.size();
-        if (n % 2 == 1) {
-            // Odd number of elements
-            median = ints.get((n + 1) / 2);
-        } else {
-            // Even number of elements
-            median = (ints.get(n / 2) + ints.get((n / 2) + 1)) / 2;
-        }
-
-       return median;
-   
+		return costsForDepartment;
 	}
 
+	public int calculateMedianSalary(Department department) {
 
-	
+		List<Integer> ints = new ArrayList<Integer>();
+
+		for (Teacher tmpTeacher : employedTeachers) {
+			int value = tmpTeacher.getHourlySalary();
+			ints.add(value);
+		}
+		Collections.sort(ints);
+
+		int median;
+		int n = ints.size();
+		if (n % 2 == 1) {
+			// Odd number of elements
+			median = (ints.get(n / 2));
+		} else if(ints.isEmpty()) {
+			return 0;
 			
-			
+		} else {
+			// Even number of elements
+			median = (ints.get((n + 1)/ 2));
+		}
+
+		return median;
+
 		
-		  
-	
-	
-	
-
- 
+		
+	}
 
 	// Getters and setters
 
@@ -138,6 +130,5 @@ public class Department {
 	public ObservableList<Course> getCoursesAtDepartment() {
 		return coursesAtDepartment;
 	}
-
 
 }
