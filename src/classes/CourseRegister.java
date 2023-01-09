@@ -32,13 +32,14 @@ public class CourseRegister {
 		return null;
 	}
 
-	public void updateCourse(String courseCode, String name, double credits, String level, Teacher responsibility) {
+	public void updateCourse(String courseCode, String name, double credits, String level, Teacher responsibility, Department department) {
 
 		Course course = findCourseByCourseCode(courseCode);
 		course.setName(name);
 		course.setCredits(credits);
 		course.setLevel(level);
 		course.setResponsibleTeacher(responsibility);
+		course.setDepartment(department);
 	
 	}
 }

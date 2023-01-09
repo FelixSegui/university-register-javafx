@@ -40,9 +40,9 @@ public class Main extends Application {
 
 			// Test Data CourseRegister
 			Course c1 = new Course("Mathematics", 7.5, "First Cycle", t1, d1);
-			Course c2 = new Course("English literature", 30, "Second Cycle", t2, d1);
-			Course c3 = new Course("Sociology", 15, "Third Cycle", t3, d3);
-			Course c4 = new Course("Economic history", 15, "First Cycle", t4, d2);
+			Course c2 = new Course("English literature", 4, "Second Cycle", t2, d1);
+			Course c3 = new Course("Sociology", 6, "Third Cycle", t3, d3);
+			Course c4 = new Course("Economic history", 7.5, "First Cycle", t4, d2);
 			Course c5 = new Course("Harry Potter science", 5, "First Cycle", t4, d1);
 			
 			//addCourse to department (should be compared with course register)

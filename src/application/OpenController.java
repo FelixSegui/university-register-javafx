@@ -426,6 +426,7 @@ public class OpenController {
 			Teacher previousResponsibleTeacher = courseToBeUpdated.getResponsibleTeacher();
 			Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
 			String courseCode = labelCourseCodeResponse.getText();
+			Department department = comboBoxCourseBelongsToDepartment.getValue();
 
 			if (courseLevel == "Third Cycle") {
 
@@ -464,7 +465,7 @@ public class OpenController {
 			} else {
 
 				courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel,
-						responsibleTeacher);
+						responsibleTeacher, department);
 				responsibleTeacher.getResponsibleTeacher().add(courseToBeUpdated);
 				previousResponsibleTeacher.getResponsibleTeacher().remove(courseToBeUpdated);
 
@@ -1247,7 +1248,7 @@ public class OpenController {
 								+ "\n______________________________\n\nTOTAL COSTS FOR:\nfirst cycle courses:\t\t\t"
 								+ firstCycleCoursesCostsAsString + "\nsecond cycle courses:\t\t"
 								+ secondCycleCoursesCostsAsString + "\nthird cycle courses:\t\t\t"
-								+ thirdCycleCoursesCostsAsString + "\n\t\t\t\t\t\t\t_______\nall courses:\t\t\t\t\t" + totalCostsAtDepartmentAsString
+								+ thirdCycleCoursesCostsAsString + "\n\nall courses:\t\t\t\t\t" + totalCostsAtDepartmentAsString
 								+ "\n______________________________\n\nAverage cost for department:\t"
 								+ averageCostsForAllDepartmentsAsString);
 

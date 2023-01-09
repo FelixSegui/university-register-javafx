@@ -66,9 +66,18 @@
                         <Label fx:id="labelDepartmentName" layoutX="16.0" layoutY="312.0" text="Name" />
                         <Label fx:id="labelDepartmentAddress" layoutX="16.0" layoutY="348.0" text="Adress" />
                         <Label fx:id="labelDepartmentBudget" layoutX="16.0" layoutY="384.0" text="Budget" />
-                        <TextField fx:id="textFieldDepartmentName" layoutX="112.0" layoutY="308.0" />
-                        <TextField fx:id="textFieldDepartmentAddress" layoutX="112.0" layoutY="344.0" />
-                        <TextField fx:id="textFieldDepartmentBudget" layoutX="112.0" layoutY="380.0" />
+                        <TextField fx:id="textFieldDepartmentName" alignment="CENTER_RIGHT" layoutX="79.0" layoutY="311.0" prefHeight="23.0" prefWidth="156.0" promptText="Name">
+                           <font>
+                              <Font size="10.0" />
+                           </font></TextField>
+                        <TextField fx:id="textFieldDepartmentAddress" alignment="CENTER_RIGHT" layoutX="80.0" layoutY="344.0" prefHeight="25.0" prefWidth="155.0" promptText="Address">
+                           <font>
+                              <Font size="10.0" />
+                           </font></TextField>
+                        <TextField fx:id="textFieldDepartmentBudget" alignment="CENTER_RIGHT" layoutX="80.0" layoutY="380.0" prefHeight="25.0" prefWidth="155.0" promptText="Budget">
+                           <font>
+                              <Font size="10.0" />
+                           </font></TextField>
                         <Button fx:id="buttonCreateDepartment" layoutX="16.0" layoutY="426.0" mnemonicParsing="false" onAction="#buttonAddDepartment_Click" text="Create" />
                         <Button fx:id="buttonUpdateDepartment" layoutX="218.0" layoutY="426.0" mnemonicParsing="false" onAction="#buttonUpdateDepartment_Click" text="Update" />
                         <Button fx:id="buttonDeleteDepartment" layoutX="231.0" layoutY="211.0" mnemonicParsing="false" onAction="#buttonRemoveDepartment_Click" text="Remove" />
@@ -116,7 +125,7 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                         </TableView>
-                        <ComboBox fx:id="comboBoxTeacherTitle" layoutX="377.0" layoutY="350.0" prefHeight="26.0" prefWidth="140.0" />
+                        <ComboBox fx:id="comboBoxTeacherTitle" layoutX="377.0" layoutY="350.0" prefHeight="26.0" prefWidth="155.0" promptText="Choose title" />
                         <TextField fx:id="textFieldTeacherAddress" alignment="TOP_LEFT" layoutX="377.0" layoutY="249.0" prefHeight="51.0" prefWidth="177.0" promptText="Street, house nr, post code and city">
                            <font>
                               <Font size="10.0" />
@@ -127,20 +136,20 @@
                            </font></TextField>
                         <Label fx:id="labelTeacherFullName" layoutX="298.0" layoutY="217.0" text="Full name" />
                         <Label fx:id="labelTeacherAddress" layoutX="297.0" layoutY="253.0" text="Address" />
-                        <Label fx:id="labelTeacherHourlySalary" layoutX="296.0" layoutY="318.0" text="Salary" />
+                        <Label fx:id="labelTeacherHourlySalary" layoutX="290.0" layoutY="318.0" prefHeight="17.0" prefWidth="40.0" text="Salary" />
                         <TextField fx:id="textFieldTeacherHourlySalary" alignment="TOP_LEFT" layoutX="378.0" layoutY="313.0" prefHeight="26.0" prefWidth="84.0" promptText="Hourly salary">
                            <font>
                               <Font size="10.0" />
                            </font></TextField>
-                        <Label fx:id="labelTeacherTitle" layoutX="298.0" layoutY="355.0" text="Title" />
-                        <Button fx:id="buttonAddTeacher" layoutX="304.0" layoutY="436.0" mnemonicParsing="false" onAction="#buttonAddTeacher_Click" text="Add">
+                        <Label fx:id="labelTeacherTitle" layoutX="290.0" layoutY="355.0" prefHeight="17.0" prefWidth="31.0" text="Title" />
+                        <Button fx:id="buttonAddTeacher" layoutX="290.0" layoutY="436.0" mnemonicParsing="false" onAction="#buttonAddTeacher_Click" prefHeight="26.0" prefWidth="48.0" text="Add">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor>
                            <effect>
                               <Blend />
                            </effect></Button>
-                        <Button fx:id="buttonUpdateTeacher" layoutX="362.0" layoutY="437.0" mnemonicParsing="false" onAction="#buttonUpdateTeacher_Click" text="Update">
+                        <Button fx:id="buttonUpdateTeacher" layoutX="290.0" layoutY="436.0" mnemonicParsing="false" onAction="#buttonUpdateTeacher_Click" prefHeight="26.0" prefWidth="62.0" text="Update">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor></Button>
@@ -148,12 +157,12 @@
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor></Button>
-                        <ComboBox fx:id="comboBoxTeacherDepartment" layoutX="378.0" layoutY="387.0" prefHeight="26.0" prefWidth="139.0" />
-                        <Label fx:id="labelTeacherDepartment" layoutX="299.0" layoutY="391.0" text="Department" />
+                        <ComboBox fx:id="comboBoxTeacherDepartment" layoutX="378.0" layoutY="387.0" prefHeight="26.0" prefWidth="154.0" promptText="Choose department" />
+                        <Label fx:id="labelTeacherDepartment" layoutX="290.0" layoutY="392.0" prefHeight="17.0" prefWidth="73.0" text="Department" />
                         <AmbientLight color="CHARTREUSE" layoutX="225.0" layoutY="274.0" lightOn="true" />
                         <ComboBox fx:id="comboBoxOptionsManageTeacher" layoutX="40.0" layoutY="214.0" prefHeight="26.0" prefWidth="192.0" promptText="What would you like to do?" />
-                        <TextField fx:id="textFieldEmployeeID" editable="false" layoutX="304.0" layoutY="478.0" opacity="0.39" prefHeight="26.0" prefWidth="108.0" />
-                        <Label fx:id="labelTeacherIDCannotBeChanged" layoutX="421.0" layoutY="485.0" opacity="0.51" text="Teacher ID number can not be changed upon update">
+                        <TextField fx:id="textFieldEmployeeID" editable="false" layoutX="378.0" layoutY="438.0" opacity="0.39" prefHeight="26.0" prefWidth="108.0" />
+                        <Label fx:id="labelTeacherIDCannotBeChanged" layoutX="495.0" layoutY="443.0" opacity="0.51" text="ID number can not be changed manually">
                            <font>
                               <Font size="10.0" />
                            </font></Label>
@@ -190,8 +199,14 @@
                         <Label fx:id="labelCourseCredits" layoutX="239.0" layoutY="309.0" text="Credits" />
                         <Label fx:id="labelCourseLevel" layoutX="239.0" layoutY="346.0" text="Level" />
                         <Label fx:id="labelCourseResponsibleTeacher" layoutX="239.0" layoutY="383.0" text="Responsible teacher" />
-                        <TextField fx:id="textFieldCourseName" layoutX="365.0" layoutY="269.0" />
-                        <TextField fx:id="textFieldCourseCredits" layoutX="365.0" layoutY="304.0" />
+                        <TextField fx:id="textFieldCourseName" alignment="CENTER_RIGHT" layoutX="365.0" layoutY="269.0" prefHeight="26.0" prefWidth="160.0" promptText="Course name">
+                           <font>
+                              <Font size="10.0" />
+                           </font></TextField>
+                        <TextField fx:id="textFieldCourseCredits" alignment="CENTER_RIGHT" layoutX="365.0" layoutY="304.0" prefHeight="26.0" prefWidth="160.0" promptText="Course credits">
+                           <font>
+                              <Font size="10.0" />
+                           </font></TextField>
                         <ComboBox fx:id="comboBoxCourseLevel" layoutX="364.0" layoutY="342.0" prefHeight="26.0" prefWidth="161.0" promptText="Choose level" />
                         <ComboBox fx:id="comboBoxResponsibleTeacher" layoutX="363.0" layoutY="379.0" prefHeight="26.0" prefWidth="161.0" promptText="Choose teacher" />
                         <Button fx:id="buttonAddCourse" layoutX="242.0" layoutY="457.0" mnemonicParsing="false" onAction="#buttonAddCourse_Click" text="Create">
@@ -248,7 +263,7 @@
                         </Label>
                         <Button fx:id="buttonAddTeachingHours" layoutX="28.0" layoutY="445.0" mnemonicParsing="false" onAction="#buttonAddTeachingHours_Click" text="Add" />
                         <Button fx:id="buttonRemoveTeachingHours" layoutX="82.0" layoutY="445.0" mnemonicParsing="false" onAction="#buttonRemoveTeachingHours_Click" text="Remove" />
-                        <TextField fx:id="textFieldHoursToAddOrRemove" layoutX="28.0" layoutY="404.0" />
+                        <TextField fx:id="textFieldHoursToAddOrRemove" layoutX="28.0" layoutY="404.0" promptText="Hours to add or remove " />
                         <ImageView fitHeight="161.0" fitWidth="200.0" layoutX="611.0" layoutY="384.0">
                            <image>
                               <Image url="@../../../../Documents/contoso2.png" />

@@ -108,8 +108,8 @@ public class Course {
 		return department;
 	}
 
-	public void setDepartment(Teacher teacher) {
-		this.department = teacher.getDepartment();
+	public void setDepartment(Department department) {
+		this.department = department;
 
 	}
 
