@@ -424,29 +424,28 @@ public class OpenController {
 							+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
 					alert.showAndWait();
 
-				} else if (courseLevel == "Third Cycle" && responsibleTeacher.getTitle() == "Assistant Professor") {
+			} else if (courseLevel == "Third Cycle" && responsibleTeacher.getTitle() == "Assistant Professor") {
 
 					Alert alert = new Alert(Alert.AlertType.INFORMATION);
 					alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
 							+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
 					alert.showAndWait();
-				}
-
-			 else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
+	
+			} else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
 
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
 						+ responsibleTeacher.getResponsibleTeacher()
 						+ ". A teacher may only be responsible for a maximum of three courses.");
 				alert.showAndWait();
-				return;
+				
 
 			} else if (responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) {
 				Alert alert = new Alert(Alert.AlertType.WARNING);
 				alert.setContentText(
 						responsibleTeacher.getName() + " can not be responsible for more than 30 credits!");
 				alert.showAndWait();
-
+	
 			}  else {
 	
 				courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher,
@@ -463,17 +462,12 @@ public class OpenController {
 			}
 		}
 
-	catch(
-
-	NullPointerException e)
-	{
+	catch (NullPointerException e){
 		Alert alert = new Alert(Alert.AlertType.ERROR);
 		alert.setContentText(
 				"Please first select a teacher to update from table, or choose another option for managing courses.");
 		alert.showAndWait();
-	}catch(
-	NumberFormatException e)
-	{
+	}catch (NumberFormatException e) {
 		Alert alert = new Alert(Alert.AlertType.ERROR);
 		alert.setContentText("Please enter course credit as a numbers!");
 		alert.showAndWait();

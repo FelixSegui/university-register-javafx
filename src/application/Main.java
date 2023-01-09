@@ -123,7 +123,8 @@ public class Main extends Application {
 			t1.getResponsibleTeacher().add(c1);
 			t4.getResponsibleTeacher().add(c2);
 			t3.getResponsibleTeacher().add(c3);
-			t4.getResponsibleTeacher().add(c2);
+		//han har råkat läggas till två gånger på samma kurs som responsible
+//			t4.getResponsibleTeacher().add(c2);
 			t4.getResponsibleTeacher().add(c5);
 
 			FXMLLoader contosoLoader = new FXMLLoader(getClass().getResource("ApplicationCode.fxml"));
