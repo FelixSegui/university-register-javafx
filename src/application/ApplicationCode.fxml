@@ -83,12 +83,12 @@
                         <Button fx:id="buttonDeleteDepartment" layoutX="231.0" layoutY="211.0" mnemonicParsing="false" onAction="#buttonRemoveDepartment_Click" text="Remove" />
                         <Label fx:id="labelDepartmentDepartments" layoutX="16.0" layoutY="14.0" text="Departments">
                            <font>
-                              <Font size="21.0" />
+                              <Font name="Arial Bold" size="21.0" />
                            </font>
                         </Label>
-                        <Label fx:id="labelDepartmentListOfTeachersAtDepartment" layoutX="564.0" layoutY="22.0" text="Teachers at  Course">
+                        <Label fx:id="labelDepartmentListOfTeachersAtDepartment" layoutX="565.0" layoutY="21.0" text="Teachers at  Course">
                            <font>
-                              <Font size="15.0" />
+                              <Font name="Arial Bold" size="15.0" />
                            </font>
                         </Label>
                         <ListView fx:id="listViewInformationAboutDepartment" layoutX="564.0" layoutY="46.0" prefHeight="164.0" prefWidth="200.0" />
@@ -101,9 +101,9 @@
                         <Label fx:id="labelDepartmentResponse" layoutX="16.0" layoutY="249.0" text="Response" />
                         <TextArea fx:id="textAreaEconomicalInformationAboutDepartment" editable="false" layoutX="365.0" layoutY="46.0" prefHeight="253.0" prefWidth="399.0" />
                         <ListView fx:id="listViewCoursesAtDepartment" layoutX="365.0" layoutY="46.0" prefHeight="164.0" prefWidth="200.0" />
-                        <Label fx:id="labelDepartmentListOfCoursesAtDepartment" layoutX="365.0" layoutY="21.0" text="Courses at  department">
+                        <Label fx:id="labelDepartmentListOfCoursesAtDepartment" layoutX="365.0" layoutY="21.0" text="Courses at department">
                            <font>
-                              <Font size="15.0" />
+                              <Font name="Arial Bold" size="15.0" />
                            </font></Label>
                      </children></AnchorPane>
               </content>
@@ -168,7 +168,7 @@
                            </font></Label>
                         <Label layoutX="40.0" layoutY="33.0" text="Teachers">
                            <font>
-                              <Font size="26.0" />
+                              <Font name="Arial Bold" size="26.0" />
                            </font>
                         </Label>
                         <Label fx:id="labelTeacherResponse" layoutX="40.0" layoutY="262.0" text="Response" />
@@ -191,7 +191,7 @@
                         </TableView>
                         <Label layoutX="22.0" layoutY="14.0" text="Courses">
                            <font>
-                              <Font size="21.0" />
+                              <Font name="Arial Bold" size="21.0" />
                            </font>
                         </Label>
                         <Label fx:id="labelCourseName" layoutX="237.0" layoutY="273.0" text="Course name" />
@@ -251,7 +251,7 @@
                      <children>
                         <Label layoutX="27.0" layoutY="31.0" text="Manage teachers at course">
                            <font>
-                              <Font size="22.0" />
+                              <Font name="Arial Bold" size="22.0" />
                            </font>
                         </Label>
                         <TextArea fx:id="textAreaManageTeachersAtCourseInformationAboutTeacher" layoutX="293.0" layoutY="227.0" prefHeight="134.0" prefWidth="361.0" />

@@ -145,7 +145,7 @@ public class OpenController {
 	private TableColumn<Teacher, String> columnTeacherAddress;
 
 	@FXML
-	private TableColumn<Teacher, Double> columnTeacherHourlySalary;
+	private TableColumn<Teacher, Integer> columnTeacherHourlySalary;
 
 	@FXML
 	private TableColumn<Teacher, Department> columnTeacherDepartment;
@@ -325,15 +325,16 @@ public class OpenController {
 	@FXML
 	private void buttonAddCourse_Click(ActionEvent actionEvent) {
 
+	try {
 		String courseName = textFieldCourseName.getText();
 		String courseCode = labelCourseCodeResponse.getText();
 		String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
 		String courseCreditsAsString = textFieldCourseCredits.getText();
-		double courseCreditsAsDouble = Double.parseDouble(courseCreditsAsString);
+		int courseCreditsAsInt = Integer.parseInt(courseCreditsAsString);
 		Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
 		Department department = comboBoxCourseBelongsToDepartment.getSelectionModel().getSelectedItem();
 
-		if (courseCreditsAsDouble < 0) {
+		if (courseCreditsAsInt < 0) {
 			Alert alert = new Alert(Alert.AlertType.INFORMATION);
 			alert.setContentText("Course credits can not be a negative value!");
 			alert.showAndWait();
@@ -345,20 +346,9 @@ public class OpenController {
 					+ responsibleTeacher.getResponsibleTeacher()
 					+ ". A teacher may only be responsible for a maximum of three courses.");
 			alert.showAndWait();
-
 			return;
 
-		}
-
-		else if (responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) {
-			Alert alert = new Alert(Alert.AlertType.INFORMATION);
-			alert.setContentText(responsibleTeacher.getName() + " can not be responsible for more than 30 credits!");
-			alert.showAndWait();
-			return;
-
-		}
-
-		else if (responsibleTeacher.getTotalCredits(responsibleTeacher) > 30) {
+		} else if (responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsInt > 30) {
 			Alert alert = new Alert(Alert.AlertType.INFORMATION);
 			alert.setContentText(responsibleTeacher.getName() + " can not be responsible for more than 30 credits!");
 			alert.showAndWait();
@@ -371,21 +361,16 @@ public class OpenController {
 					+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
 			alert.showAndWait();
 
-		}
-
-		else if (courseLevel == "Third Cycle" && responsibleTeacher.getTitle() == "Assistant Professor") {
+		} else if (courseLevel == "Third Cycle" && responsibleTeacher.getTitle() == "Assistant Professor") {
 
 			Alert alert = new Alert(Alert.AlertType.INFORMATION);
 			alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
 					+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
 			alert.showAndWait();
 
-		}
+		} else {
 
-		else {
-
-			Course newCourse = new Course(courseName, courseCreditsAsDouble, courseLevel, responsibleTeacher,
-					department);
+			Course newCourse = new Course(courseName, courseCreditsAsInt, courseLevel, responsibleTeacher, department);
 			responsibleTeacher.getResponsibleTeacher().add(newCourse);
 			newCourse.setResponsibleTeacher(responsibleTeacher);
 			
@@ -412,7 +397,14 @@ public class OpenController {
 
 			tableViewCourses.refresh();
 		}
-	}
+		
+	} catch (NumberFormatException e) {
+		Alert alert = new Alert(AlertType.ERROR);
+		alert.setContentText("Please enter numbers correctly!");
+		alert.showAndWait();
+	
+		}
+	} 
 
 	// Update course button
 	@FXML
@@ -421,7 +413,7 @@ public class OpenController {
 			Course courseToBeUpdated = tableViewCourses.getSelectionModel().getSelectedItem();
 			String courseName = textFieldCourseName.getText();
 			String courseCreditsAsString = textFieldCourseCredits.getText();
-			double courseCreditsAsDouble = Double.parseDouble(courseCreditsAsString);
+			double courseCreditsAsInt = Integer.parseInt(courseCreditsAsString);
 			String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
 			Teacher previousResponsibleTeacher = courseToBeUpdated.getResponsibleTeacher();
 			Teacher responsibleTeacher = comboBoxResponsibleTeacher.getSelectionModel().getSelectedItem();
@@ -455,16 +447,14 @@ public class OpenController {
 				alert.showAndWait();
 				return;
 
-			} else if (responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) {
-				Alert alert = new Alert(Alert.AlertType.INFORMATION);
-				alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
-						+ responsibleTeacher.getTotalCredits(responsibleTeacher)
-						+ " credits. A teacher may only be responsible for a maximum of three courses.");
+			} else if (responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsInt > 30) {
+				Alert alert = new Alert(Alert.AlertType.WARNING);
+				alert.setContentText(responsibleTeacher.getName() + " can not be responsible for more than 30 credits!");
 				alert.showAndWait();
 
 			} else {
 
-				courseRegister.updateCourse(courseCode, courseName, courseCreditsAsDouble, courseLevel,
+				courseRegister.updateCourse(courseCode, courseName, courseCreditsAsInt, courseLevel,
 						responsibleTeacher, department);
 				responsibleTeacher.getResponsibleTeacher().add(courseToBeUpdated);
 				previousResponsibleTeacher.getResponsibleTeacher().remove(courseToBeUpdated);
@@ -476,8 +466,7 @@ public class OpenController {
 
 		catch (NullPointerException e) {
 			Alert alert = new Alert(Alert.AlertType.ERROR);
-			alert.setContentText(
-					"Please first select a teacher to update from table, or choose another option for managing courses.");
+			alert.setContentText("Please first select a teacher to update from table, or choose another option for managing courses.");
 			alert.showAndWait();
 		} catch (NumberFormatException e) {
 			Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -564,14 +553,11 @@ public class OpenController {
 						listViewInformationAboutDepartment.refresh();
 
 						Alert alert = new Alert(Alert.AlertType.INFORMATION);
-						alert.setContentText(teacherName + " with ID number " + newTeacher.getEmployeeID()
-								+ " has been successfully created");
+						alert.setContentText(teacherName + " with ID number " + newTeacher.getEmployeeID() + " has been successfully created");
 						alert.showAndWait();
 					}
 				}
-			}
-
-			else {
+			} else {
 				Alert alert = new Alert(AlertType.ERROR);
 				alert.setContentText("Please write first and last name correctly.");
 				alert.showAndWait();
@@ -586,27 +572,78 @@ public class OpenController {
 	}
 
 	// Update Teacher button
-	// lägga till samma restriktioner här
 
 	@FXML
 	private void buttonUpdateTeacher_Click(ActionEvent actionEvent) {
+		try {
 		String teacherName = textFieldTeacherName.getText();
 		String teacherAddress = textFieldTeacherAddress.getText();
 		String employeeID = textFieldEmployeeID.getText();
 		String teacherTitle = comboBoxTeacherTitle.getSelectionModel().getSelectedItem();
 		Department teacherDepartment = comboBoxTeacherDepartment.getSelectionModel().getSelectedItem();
-
 		String teacherHourlySalaryAsString = textFieldTeacherHourlySalary.getText();
 		int teacherHourlySalaryAsInt = Integer.parseInt(teacherHourlySalaryAsString);
+		
+		if (teacherName.contains(" ")) {
+			String[] splitNames = teacherName.split(" ", 2);
+			if (splitNames[0].length() < 2) {
+				Alert alert = new Alert(AlertType.ERROR);
+				alert.setContentText("First name is too short!");
+				alert.showAndWait();
+			} else if (splitNames[1].length() < 2) {
+				Alert alert = new Alert(AlertType.ERROR);
+				alert.setContentText("Last name is too short!");
+				alert.showAndWait();
+			} else {
+				if (teacherHourlySalaryAsInt < 0) {
+					Alert alert = new Alert(Alert.AlertType.INFORMATION);
+					alert.setContentText("Hourly salary can not be negative!");
+					alert.showAndWait();
 
-		teacherRegister.updateTeacher(teacherName, teacherAddress, teacherTitle, employeeID, teacherDepartment,
-				teacherHourlySalaryAsInt);
+				} else if (textFieldTeacherAddress.getText().trim().isEmpty()) {
+					Alert alert = new Alert(Alert.AlertType.INFORMATION);
+					alert.setContentText("Address can not be left blank, please fill it in.");
+					alert.showAndWait();
 
-		tableViewTeachers.refresh();
-		listViewManageTeachersAtCourseAllTeachers.refresh();
-		listViewTeachersAtCourse.refresh();
-		listViewInformationAboutDepartment.refresh();
+				} else if (textFieldTeacherHourlySalary.getText().trim().isEmpty()) {
+					Alert alert = new Alert(Alert.AlertType.INFORMATION);
+					alert.setContentText("Hourly salary can not be left blank, please fill it in.");
+					alert.showAndWait();
 
+				} else if (comboBoxTeacherTitle.getSelectionModel().isEmpty()) {
+					Alert alert = new Alert(Alert.AlertType.INFORMATION);
+					alert.setContentText("Title can not be left blank, please choose a title.");
+					alert.showAndWait();
+
+				} else if (comboBoxTeacherDepartment.getSelectionModel().isEmpty()) {
+					Alert alert = new Alert(Alert.AlertType.INFORMATION);
+					alert.setContentText("Department can not be left blank, please choose a department.");
+					alert.showAndWait();
+
+				} else {
+					
+						teacherRegister.updateTeacher(teacherName, teacherAddress, teacherTitle, employeeID, teacherDepartment, teacherHourlySalaryAsInt);
+							tableViewTeachers.refresh();
+							listViewManageTeachersAtCourseAllTeachers.refresh();
+							listViewTeachersAtCourse.refresh();
+							listViewInformationAboutDepartment.refresh();
+							
+							Alert alert = new Alert(Alert.AlertType.INFORMATION);
+							alert.setContentText(teacherName + " has been updated.");
+							alert.showAndWait();
+					}
+				}
+			} else {
+				Alert alert = new Alert(AlertType.ERROR);
+				alert.setContentText("Please write first and last name correctly.");
+				alert.showAndWait();
+			}
+		} catch (NumberFormatException e) {
+
+			Alert alert = new Alert(Alert.AlertType.ERROR);
+			alert.setContentText("Please enter salary in numbers!");
+			alert.showAndWait();
+		}
 	}
 
 	@FXML
@@ -662,6 +699,22 @@ public class OpenController {
 		String departmentBudgetAsString = textFieldDepartmentBudget.getText();
 		double departmentBudgetAsInt = Double.parseDouble(departmentBudgetAsString);
 
+		for (int i = 0; i < departmentRegister.getListOfDepartments().size(); i++) {
+			if (departmentRegister.getListOfDepartments().get(i).getName().equals(departmentName)) {
+				Alert alert = new Alert(AlertType.ERROR);
+				alert.setContentText("That name already exists, please choose another name.");
+				alert.showAndWait();
+				return;
+			}
+		}
+		
+		if (departmentBudgetAsInt < 0) {
+			Alert alert = new Alert(AlertType.ERROR);
+			alert.setContentText("Budget can not be a negative value!");
+			alert.showAndWait();
+		
+			//
+		}else {
 		Department departmentToUpdate = tableViewDepartments.getSelectionModel().getSelectedItem();
 
 		departmentToUpdate.setName(departmentName);
@@ -669,6 +722,7 @@ public class OpenController {
 		departmentToUpdate.setBudget(departmentBudgetAsInt);
 
 		tableViewDepartments.refresh();
+		}
 
 	}
 
@@ -1062,7 +1116,7 @@ public class OpenController {
 		columnTeacherID.setCellValueFactory(new PropertyValueFactory<Teacher, String>("employeeID"));
 		columnTeacherTitle.setCellValueFactory(new PropertyValueFactory<Teacher, String>("title"));
 		columnTeacherAddress.setCellValueFactory(new PropertyValueFactory<Teacher, String>("address"));
-		columnTeacherHourlySalary.setCellValueFactory(new PropertyValueFactory<Teacher, Double>("hourlySalary"));
+		columnTeacherHourlySalary.setCellValueFactory(new PropertyValueFactory<Teacher, Integer>("hourlySalary"));
 		columnTeacherDepartment.setCellValueFactory(new PropertyValueFactory<Teacher, Department>("department"));
 		tableViewTeachers.setItems(teacherRegister.getListOfTeachers());
 
@@ -1168,8 +1222,8 @@ public class OpenController {
 				textFieldTeacherAddress.setText(selectedTeacher.getAddress());
 				textFieldEmployeeID.setText(selectedTeacher.getEmployeeID());
 
-				double teacherSalaryAsDouble = selectedTeacher.getHourlySalary();
-				String teacherSalaryAsString = String.valueOf(teacherSalaryAsDouble);
+				int teacherSalaryAsInt = selectedTeacher.getHourlySalary();
+				String teacherSalaryAsString = String.valueOf(teacherSalaryAsInt);
 
 				textFieldTeacherHourlySalary.setText(teacherSalaryAsString);
 				comboBoxTeacherTitle.setValue(selectedTeacher.getTitle());

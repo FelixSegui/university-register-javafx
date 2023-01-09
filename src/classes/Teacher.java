@@ -130,7 +130,7 @@ public class Teacher {
 		this.title = title;
 	}
 
-	public double getHourlySalary() {
+	public int getHourlySalary() {
 		return hourlySalary;
 	}
 
