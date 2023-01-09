@@ -55,8 +55,7 @@ public class Teacher {
 
 	public void addHours(Course course, int hours) {
 		int pastHours = teachingCourse.get(course);
-		this.teachingCourse.put(course, pastHours + hours);
-		
+		this.teachingCourse.put(course, pastHours + hours);	
 		
 	}
 
@@ -74,9 +73,7 @@ public class Teacher {
 		return totalSalary;
 	}
 	
-
-	
-//create employee ID
+	//create employee ID
 	public String createEmployeeID() {
 
 		if (Teacher.this.getName().contains(" ")) {
@@ -94,8 +91,18 @@ public class Teacher {
 			String teacherEmployeeID = part1 + x + part2;
 			return teacherEmployeeID;
 		}
-
+		
 		return employeeID;
+	}
+	
+	public double getTotalCredits(Teacher teacher) {
+
+		double totalCredits = 0;
+
+		for (Course tmpCourse : teacher.getResponsibleTeacher()) {
+			totalCredits += tmpCourse.getCourseCredits();
+		}
+		return totalCredits;
 	}
 
 	// Getters and setters
@@ -155,17 +162,5 @@ public class Teacher {
 	public HashMap<Course, Integer> getTeachingCourse() {
 		return teachingCourse;
 	}
-
-	public double getTotalCredits(Teacher teacher) {
-
-		double totalCredits = 0;
-
-		for (Course tmpCourse : teacher.getResponsibleTeacher()) {
-			totalCredits += tmpCourse.getCourseCredits();
-		}
-		return totalCredits;
-	}
-
-
-
+	
 }
