@@ -119,9 +119,6 @@ public class Main extends Application {
 			t4.getResponsibleTeacher().add(c2);
 			t4.getResponsibleTeacher().add(c5);
 
-
-
-
 			FXMLLoader contosoLoader = new FXMLLoader(getClass().getResource("ApplicationCode.fxml"));
 			AnchorPane root = new AnchorPane();
 			root.getChildren().add(contosoLoader.load());
@@ -135,6 +132,8 @@ public class Main extends Application {
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 			primaryStage.setScene(scene);
 			primaryStage.show();
+			
+			
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

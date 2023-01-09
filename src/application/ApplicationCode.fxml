@@ -99,7 +99,7 @@
                         </ImageView>
                         <ComboBox fx:id="comboBoxOptionsManageDepartment" layoutX="16.0" layoutY="211.0" prefHeight="26.0" prefWidth="195.0" promptText="What would you like to do?" />
                         <Label fx:id="labelDepartmentResponse" layoutX="16.0" layoutY="249.0" text="Response" />
-                        <TextArea fx:id="textAreaEconomicalInformationAboutDepartment" editable="false" layoutX="365.0" layoutY="46.0" prefHeight="422.0" prefWidth="399.0" />
+                        <TextArea fx:id="textAreaEconomicalInformationAboutDepartment" editable="false" layoutX="365.0" layoutY="46.0" prefHeight="253.0" prefWidth="399.0" />
                         <ListView fx:id="listViewCoursesAtDepartment" layoutX="365.0" layoutY="46.0" prefHeight="164.0" prefWidth="200.0" />
                         <Label fx:id="labelDepartmentListOfCoursesAtDepartment" layoutX="365.0" layoutY="21.0" text="Courses at  department">
                            <font>
