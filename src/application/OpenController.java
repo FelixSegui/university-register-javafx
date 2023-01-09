@@ -1245,6 +1245,9 @@ public class OpenController {
 						double thirdCycleCoursesCosts = newDepartment
 								.calculateTotalCostsForThirdCycleCoursesAtDepartment(newDepartment);
 						String thirdCycleCoursesCostsAsString = String.valueOf(thirdCycleCoursesCosts);
+						
+						int medianHourlySalary = newDepartment.calculateMedianSalary(newDepartment);
+						String medianHourlySalaryAsString = String.valueOf(medianHourlySalary);
 
 						textAreaEconomicalInformationAboutDepartment.setText("Department:\t" + newDepartment.getName()
 								+ "\n______________________________\n\nTOTAL COSTS FOR:\nfirst cycle courses:\t\t\t"
@@ -1252,7 +1255,8 @@ public class OpenController {
 								+ secondCycleCoursesCostsAsString + "\nthird cycle courses:\t\t\t"
 								+ thirdCycleCoursesCostsAsString + "\n\nall courses:\t\t\t\t\t" + totalCostsAtDepartmentAsString
 								+ "\n______________________________\n\nAverage cost for department:\t"
-								+ averageCostsForAllDepartmentsAsString);
+								+ averageCostsForAllDepartmentsAsString + "\naverage hourly salary for department:\t" 
+								+ medianHourlySalaryAsString);
 
 					}
 				});

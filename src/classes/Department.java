@@ -2,7 +2,10 @@ package classes;
 
 import javafx.collections.ObservableList;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 
 import javafx.collections.FXCollections;
 
@@ -14,6 +17,7 @@ public class Department {
 
 	private ObservableList<Teacher> employedTeachers = FXCollections.observableArrayList();
 	private ObservableList<Course> coursesAtDepartment = FXCollections.observableArrayList();
+	ObservableList<Integer> teacherHourlySalary = FXCollections.observableArrayList();
 
 	// Constructor
 	public Department(String name, String address, double budget) {
@@ -64,6 +68,39 @@ public class Department {
 		}
 		return costsForDepartment;
 	}
+	
+	public int calculateMedianSalary(Department department) {
+	
+		List<Integer> ints = new ArrayList<>();
+
+		for (Teacher tmpTeacher : employedTeachers) {
+		    int value = tmpTeacher.getHourlySalary();
+		    ints.add(value);
+		}
+		Collections.sort(ints);
+		
+		int median;
+		int n = ints.size();
+        if (n % 2 == 1) {
+            // Odd number of elements
+            median = ints.get((n + 1) / 2);
+        } else {
+            // Even number of elements
+            median = (ints.get(n / 2) + ints.get((n / 2) + 1)) / 2;
+        }
+
+       return median;
+   
+	}
+
+
+	
+			
+			
+		
+		  
+	
+	
 	
 
  

@@ -1,5 +1,8 @@
 package classes;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -14,6 +17,9 @@ public class TeacherRegister {
 
 	// Methods
 
+
+
+	
 	//Denna under behövs kanske inte?
 
 //Add teacher with employeeID
