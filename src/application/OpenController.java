@@ -470,6 +470,7 @@ public class OpenController {
 				previousResponsibleTeacher.getResponsibleTeacher().remove(courseToBeUpdated);
 
 				tableViewCourses.refresh();
+				textAreaEconomicalInformationAboutDepartment.clear();
 
 			}
 		}
@@ -885,6 +886,7 @@ public class OpenController {
 				double totalCostsAsDouble = selectedCourse.calculateTotalCostsForCourse(selectedCourse);
 				String totalCostsAsString = String.valueOf(totalCostsAsDouble);
 				textFieldTotalCostsForCourse.setText(totalCostsAsString);
+				labelCourseCode.setText(selectedCourse.getCourseCode());
 
 				comboBoxCourseLevel.setValue(newSelection.getLevel());
 				comboBoxResponsibleTeacher.setValue(newSelection.getResponsibleTeacher());

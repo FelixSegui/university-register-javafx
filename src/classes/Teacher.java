@@ -72,6 +72,7 @@ public class Teacher {
 	
 		return totalSalary;
 	}
+	
 
 	
 //create employee ID

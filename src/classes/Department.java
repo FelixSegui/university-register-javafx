@@ -2,6 +2,8 @@ package classes;
 
 import javafx.collections.ObservableList;
 
+import java.util.Collections;
+
 import javafx.collections.FXCollections;
 
 public class Department {
@@ -62,6 +64,8 @@ public class Department {
 		}
 		return costsForDepartment;
 	}
+	
+
  
 
 	// Getters and setters
