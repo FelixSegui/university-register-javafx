@@ -326,7 +326,6 @@ public class OpenController {
 
 		try {
 			String courseName = textFieldCourseName.getText();
-			String courseCode = labelCourseCodeResponse.getText();
 			String courseLevel = comboBoxCourseLevel.getSelectionModel().getSelectedItem();
 			String courseCreditsAsString = textFieldCourseCredits.getText();
 			int courseCreditsAsInt = Integer.parseInt(courseCreditsAsString);
@@ -372,6 +371,7 @@ public class OpenController {
 
 				Course newCourse = new Course(courseName, courseCreditsAsInt, courseLevel, responsibleTeacher,
 						department);
+
 				responsibleTeacher.getResponsibleTeacher().add(newCourse);
 				newCourse.setResponsibleTeacher(responsibleTeacher);
 
@@ -394,7 +394,6 @@ public class OpenController {
 				listViewTeachersAtCourse.refresh();
 				tableViewTeachers.refresh();
 				listViewInformationAboutDepartment.refresh();
-
 				tableViewCourses.refresh();
 			}
 
@@ -402,7 +401,6 @@ public class OpenController {
 			Alert alert = new Alert(AlertType.ERROR);
 			alert.setContentText("Please enter numbers correctly!");
 			alert.showAndWait();
-
 		}
 	}
 
@@ -435,7 +433,6 @@ public class OpenController {
 					alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
 							+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
 					alert.showAndWait();
-
 				}
 
 			} else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
@@ -462,7 +459,6 @@ public class OpenController {
 
 				tableViewCourses.refresh();
 				textAreaEconomicalInformationAboutDepartment.clear();
-
 			}
 		}
 
@@ -660,7 +656,6 @@ public class OpenController {
 		listViewManageTeachersAtCourseAllTeachers.refresh();
 		listViewTeachersAtCourse.refresh();
 		listViewInformationAboutDepartment.refresh();
-
 	}
 
 	// --------------------------Tab Department(Buttons)--------------------------
@@ -728,12 +723,6 @@ public class OpenController {
 
 			tableViewDepartments.refresh();
 		}
-
-	}
-
-	@FXML
-	private void buttonCostsAtDepartment_Click(ActionEvent actionEvent) {
-
 	}
 
 	@FXML
@@ -785,15 +774,11 @@ public class OpenController {
 
 					textAreaManageTeachersAtCourseInformationAboutTeacher.setText("Teacher:\t\t" + tmpTeacher.getName()
 							+ "\nCourse:\t\t\t" + tmpCourse + "\nHours taught:\t" + "Zero");
-
 				}
-
 			}
-
 		}
 		textFieldHoursToAddOrRemove.clear();
 		listViewInformationAboutDepartment.refresh();
-
 	}
 
 	@FXML
@@ -838,14 +823,11 @@ public class OpenController {
 
 					textAreaManageTeachersAtCourseInformationAboutTeacher.setText("Teacher:\t\t" + tmpTeacher.getName()
 							+ "\nCourse:\t\t\t" + tmpCourse + "\nHours taught:\t" + "Zero");
-
 				}
-
 			}
 		}
 		textFieldHoursToAddOrRemove.clear();
 		listViewInformationAboutDepartment.refresh();
-
 	}
 
 	@FXML
@@ -869,7 +851,6 @@ public class OpenController {
 				alert.setContentText(teacherAtCourse.getName() + " is a " + teacherAtCourse.getTitle()
 						+ ". Third cycle courses can only be taught by a Professor or Associate Professor");
 				alert.showAndWait();
-
 				return;
 			}
 
@@ -879,9 +860,7 @@ public class OpenController {
 			listViewManageTeachersAtCourseAllTeachers.refresh();
 			listViewManageTeachersAtCourseTeachersAtCourse.refresh();
 			listViewTeachersAtCourse.refresh();
-
 		}
-
 	}
 
 	@FXML
@@ -901,7 +880,6 @@ public class OpenController {
 								+ ". Change responsible teacher for this course before removing the teacher.");
 				alert.showAndWait();
 				return;
-
 			}
 
 			teacherAtCourseToBeRemoved.removeTeachingCourse(tmpCourse);
@@ -910,7 +888,6 @@ public class OpenController {
 			listViewManageTeachersAtCourseAllTeachers.refresh();
 			listViewManageTeachersAtCourseTeachersAtCourse.refresh();
 			listViewTeachersAtCourse.refresh();
-
 		}
 	}
 
@@ -987,7 +964,6 @@ public class OpenController {
 				listViewTeachersAtCourse.setItems(selectedCourse.getTeachersAtCourse());
 				listViewInformationAboutDepartment.refresh();
 				tableViewCourses.refresh();
-
 			}
 		});
 
@@ -1125,9 +1101,7 @@ public class OpenController {
 						labelCourseCode.setVisible(false);
 						labelDepartmentAtCourse.setVisible(false);
 						comboBoxCourseBelongsToDepartment.setVisible(false);
-
 					}
-
 				});
 
 		// -----------------------------Tab Teacher-----------------------------
@@ -1247,7 +1221,6 @@ public class OpenController {
 						textFieldTeacherHourlySalary.setVisible(false);
 						buttonAddTeacher.setVisible(false);
 						buttonUpdateTeacher.setVisible(false);
-
 					}
 				});
 
@@ -1267,7 +1240,6 @@ public class OpenController {
 				textFieldTeacherHourlySalary.setText(teacherSalaryAsString);
 				comboBoxTeacherTitle.setValue(selectedTeacher.getTitle());
 				comboBoxTeacherDepartment.setValue(selectedTeacher.getDepartment());
-
 			}
 		});
 
@@ -1303,7 +1275,6 @@ public class OpenController {
 				"Remove department", "Display economical information");
 
 		// Select teacher in Table view and get information in text fields and text area
-
 		tableViewDepartments.getSelectionModel().selectedItemProperty()
 				.addListener((obs, oldDepartment, newDepartment) -> {
 					if (newDepartment != null) {
@@ -1346,7 +1317,6 @@ public class OpenController {
 								+ "\n______________________________\n\naverage cost for department:\t"
 								+ averageCostsForAllDepartmentsAsString + "\nmedian hourly salary for department:\t"
 								+ newDepartment.calculateMedianSalary(newDepartment));
-
 					}
 				});
 
@@ -1438,7 +1408,6 @@ public class OpenController {
 						listViewInformationAboutDepartment.setVisible(false);
 						labelDepartmentListOfCoursesAtDepartment.setVisible(false);
 						listViewCoursesAtDepartment.setVisible(false);
-
 					}
 				});
 
@@ -1477,6 +1446,33 @@ public class OpenController {
 
 						comboBoxOptionsManageTeachersAtCourse.setVisible(true);
 
+						listViewManageTeachersAtCourseTeachersAtCourse.getSelectionModel().selectedItemProperty()
+								.addListener((obsTeacher, oldTeacher, newTeacher) -> {
+									if (newTeacher != null) {
+
+										int hoursTaught = newTeacher.getTeachingCourse().get(newCourse);
+										String hoursTaughtAsString = String.valueOf(hoursTaught);
+										int totalSalary = hoursTaught * newTeacher.getHourlySalary();
+										String totalSalaryAsString = String.valueOf(totalSalary);
+
+										if (newTeacher.getTeachingCourse().get(newCourse) != 0) {
+
+											textFieldHoursToAddOrRemove.clear();
+
+											textAreaManageTeachersAtCourseInformationAboutTeacher
+													.setText("Teacher:\t\t" + newTeacher.getName() + "\nCourse:\t\t\t"
+															+ newCourse + "\nHours taught:\t" + hoursTaughtAsString
+															+ "\nHourly salary:\t" + newTeacher.getHourlySalary()
+															+ "\nTotal salary:\t" + totalSalaryAsString);
+
+										} else {
+
+											textAreaManageTeachersAtCourseInformationAboutTeacher
+													.setText("Teacher:\t\t" + newTeacher.getName() + "\nCourse:\t\t\t"
+															+ newCourse + "\nHours taught:\t" + "Zero");
+										}
+									}
+								});
 					}
 					// när display teachers at course väljs som option
 					comboBoxOptionsManageTeachersAtCourse.getSelectionModel().selectedItemProperty()
@@ -1529,43 +1525,9 @@ public class OpenController {
 									textAreaManageTeachersAtCourseInformationAboutTeacher.setVisible(true);
 
 									labelTeacherInformation.setText("Please select a teacher:");
-
 								}
 
-								listViewManageTeachersAtCourseTeachersAtCourse.getSelectionModel()
-										.selectedItemProperty().addListener((obsTeacher, oldTeacher, newTeacher) -> {
-											if (newTeacher != null) {
-
-												int hoursTaught = newTeacher.getTeachingCourse().get(newCourse);
-												String hoursTaughtAsString = String.valueOf(hoursTaught);
-												int totalSalary = hoursTaught * newTeacher.getHourlySalary();
-												String totalSalaryAsString = String.valueOf(totalSalary);
-
-												if (newTeacher.getTeachingCourse().get(newCourse) != 0) {
-
-													textFieldHoursToAddOrRemove.clear();
-
-													textAreaManageTeachersAtCourseInformationAboutTeacher.setText(
-															"Teacher:\t\t" + newTeacher.getName() + "\nCourse:\t\t\t"
-																	+ newCourse + "\nHours taught:\t"
-																	+ hoursTaughtAsString + "\nHourly salary:\t"
-																	+ newTeacher.getHourlySalary() + "\nTotal salary:\t"
-																	+ totalSalaryAsString);
-
-												} else {
-
-													textAreaManageTeachersAtCourseInformationAboutTeacher.setText(
-															"Teacher:\t\t" + newTeacher.getName() + "\nCourse:\t\t\t"
-																	+ newCourse + "\nHours taught:\t" + "Zero");
-
-												}
-											}
-
-										});
-
 							});
-
 				});
-
 	}
 }

@@ -7,14 +7,8 @@ public class CourseRegister {
 
 	private ObservableList<Course> listOfCourses = FXCollections.observableArrayList();
 
-	// Getters
-	public ObservableList<Course> getListOfCourses() {
-		return listOfCourses;
-	}
-
 	// Methods
 	public void addCourse(Course course) {
-
 		this.listOfCourses.add(course);
 	}
 
@@ -26,13 +20,13 @@ public class CourseRegister {
 		for (Course tmpCourse : listOfCourses) {
 			if (tmpCourse.getCourseCode().equals(courseCode)) {
 				return tmpCourse;
-
 			}
 		}
 		return null;
 	}
 
-	public void updateCourse(String courseCode, String name, double credits, String level, Teacher responsibility, Department department) {
+	public void updateCourse(String courseCode, String name, double credits, String level, Teacher responsibility,
+			Department department) {
 
 		Course course = findCourseByCourseCode(courseCode);
 		course.setName(name);
@@ -40,6 +34,10 @@ public class CourseRegister {
 		course.setLevel(level);
 		course.setResponsibleTeacher(responsibility);
 		course.setDepartment(department);
-	
+	}
+
+	// Getters
+	public ObservableList<Course> getListOfCourses() {
+		return listOfCourses;
 	}
 }
