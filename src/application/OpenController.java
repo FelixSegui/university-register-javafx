@@ -446,12 +446,20 @@ public class OpenController {
 				alert.showAndWait();
 				return;
 
+<<<<<<< Updated upstream
 			} else if (responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsInt > 30) {
 				Alert alert = new Alert(Alert.AlertType.WARNING);
 				alert.setContentText(
 						responsibleTeacher.getName() + " can not be responsible for more than 30 credits!");
 				alert.showAndWait();
 
+=======
+			} else if(responsibleTeacher.getTotalCredits(responsibleTeacher) + courseCreditsAsDouble > 30) { 
+				Alert alert = new Alert(Alert.AlertType.INFORMATION);
+				alert.setContentText(responsibleTeacher.getName() + " is already responsible for " + responsibleTeacher.getTotalCredits(responsibleTeacher) +". A teacher may only be responsible for a maximum of three courses.");
+				alert.showAndWait();
+			 
+>>>>>>> Stashed changes
 			} else {
 
 				courseRegister.updateCourse(courseCode, courseName, courseCreditsAsInt, courseLevel, responsibleTeacher,
