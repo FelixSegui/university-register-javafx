@@ -14,7 +14,6 @@ public class Department {
 	private String name;
 	private String address;
 	private double budget;
-
 	private ObservableList<Teacher> employedTeachers = FXCollections.observableArrayList();
 	private ObservableList<Course> coursesAtDepartment = FXCollections.observableArrayList();
 
@@ -90,15 +89,10 @@ public class Department {
 			// Even number of elements
 			median = (ints.get((n + 1)/ 2));
 		}
-
 		return median;
-
-		
-		
 	}
 
 	// Getters and setters
-
 	public String getName() {
 		return name;
 	}
@@ -130,5 +124,4 @@ public class Department {
 	public ObservableList<Course> getCoursesAtDepartment() {
 		return coursesAtDepartment;
 	}
-
 }

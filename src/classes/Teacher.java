@@ -25,7 +25,6 @@ public class Teacher {
 	private String title;
 	private int hourlySalary;
 	private Department department;
-	
 	private ObservableList<Course> responsibleTeacher = FXCollections.observableArrayList();
 	private HashMap<Course, Integer> teachingCourse = new HashMap<Course, Integer>();
 
@@ -50,13 +49,11 @@ public class Teacher {
 
 	public void removeTeachingCourse(Course teachingCourse) {
 		this.teachingCourse.remove(teachingCourse, 0);
-
 	}
 
 	public void addHours(Course course, int hours) {
 		int pastHours = teachingCourse.get(course);
 		this.teachingCourse.put(course, pastHours + hours);	
-		
 	}
 
 	public void removeHours(Course course, int hours) {
@@ -65,11 +62,11 @@ public class Teacher {
 	}
 
 	// calculate cost for a teacher at a course
-	public double calculateTotalSalary(Course course) {
+	public int calculateTotalSalary(Course course) {
 
 		int hoursWorked = teachingCourse.get(course);
-		double totalSalary = this.hourlySalary * hoursWorked;
-	
+		int totalSalary = this.hourlySalary * hoursWorked;
+
 		return totalSalary;
 	}
 	
@@ -91,7 +88,6 @@ public class Teacher {
 			String teacherEmployeeID = part1 + x + part2;
 			return teacherEmployeeID;
 		}
-		
 		return employeeID;
 	}
 	
@@ -106,7 +102,6 @@ public class Teacher {
 	}
 
 	// Getters and setters
-
 	public String getName() {
 		return name;
 	}
@@ -162,5 +157,16 @@ public class Teacher {
 	public HashMap<Course, Integer> getTeachingCourse() {
 		return teachingCourse;
 	}
-	
+
+
+	public double getTotalCredits(Teacher teacher) {
+
+		double totalCredits = 0;
+
+		for (Course tmpCourse : teacher.getResponsibleTeacher()) {
+			totalCredits += tmpCourse.getCourseCredits();
+		}
+		return totalCredits;
+	}
+
 }

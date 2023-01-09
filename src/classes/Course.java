@@ -23,7 +23,6 @@ public class Course {
 		this.level = level;
 		this.responsibleTeacher = responsibleTeacher;
 		this.department = department;
-
 	}
 
 	// Methods
@@ -31,7 +30,6 @@ public class Course {
 
 		int min = 1000;
 		int max = 9999;
-
 		int x = (int) (Math.random() * ((max - min) + 1) + min);
 		String courseCode = x + " ";
 		return courseCode;
@@ -42,7 +40,6 @@ public class Course {
 		int costForCourse = 0;
 		for (Teacher tmpTeacher : teachersAtCourse) {
 			costForCourse += tmpTeacher.calculateTotalSalary(course);
-
 		}
 		return costForCourse;
 	}
@@ -53,7 +50,6 @@ public class Course {
 	}
 
 	// getters and setters
-
 	public String getCourseCode() {
 		return courseCode;
 	}
@@ -92,7 +88,6 @@ public class Course {
 
 	public void setResponsibleTeacher(Teacher responsibleTeacher) {
 		this.responsibleTeacher = responsibleTeacher;
-
 	}
 
 	public ObservableList<Teacher> getTeachersAtCourse() {
@@ -103,16 +98,11 @@ public class Course {
 		this.teachersAtCourse = teachersAtCourse;
 	}
 
-
 	public Department getDepartment() {
 		return department;
 	}
 
 	public void setDepartment(Department department) {
 		this.department = department;
-
 	}
-
-
-
 }

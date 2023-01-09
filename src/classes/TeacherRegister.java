@@ -9,18 +9,8 @@ import javafx.collections.ObservableList;
 public class TeacherRegister {
 	private ObservableList<Teacher> listOfTeachers = FXCollections.observableArrayList();
 
-	// Getters
-
-	public ObservableList<Teacher> getListOfTeachers() {
-		return listOfTeachers;
-	}
-
-
-//Add teacher with employeeID
-	public void addTeacher(Teacher teacher) throws IllegalArgumentException {
-		if(listOfTeachers.contains(teacher.getEmployeeID())) {
-			throw new IllegalArgumentException("employeeID already exists");
-		}
+// Methods
+	public void addTeacher(Teacher teacher) {
 		listOfTeachers.add(teacher);
 	}
 
@@ -38,7 +28,8 @@ public class TeacherRegister {
 		return null;
 	}
 
-	public void updateTeacher(String name, String address, String title, String employeeID, Department department, int teacherHourlySalaryAsInt) {
+	public void updateTeacher(String name, String address, String title, String employeeID, Department department,
+			int teacherHourlySalaryAsInt) {
 
 		Teacher teacher = findTeacherByEmployeeID(employeeID);
 		teacher.setName(name);
@@ -47,6 +38,11 @@ public class TeacherRegister {
 		teacher.setDepartment(department);
 		teacher.setHourlySalary(teacherHourlySalaryAsInt);
 
+	}
+
+	// Getters
+	public ObservableList<Teacher> getListOfTeachers() {
+		return listOfTeachers;
 	}
 
 }

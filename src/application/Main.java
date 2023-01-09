@@ -114,14 +114,14 @@ public class Main extends Application {
 
 			//add responsible teacher to course
 			c1.setResponsibleTeacher(t1);
-			c2.setResponsibleTeacher(t2);
+			c2.setResponsibleTeacher(t4);
 			c3.setResponsibleTeacher(t3);
 			c4.setResponsibleTeacher(t2);
 			c5.setResponsibleTeacher(t1);
 
 			//set responsible teacher to course
 			t1.getResponsibleTeacher().add(c1);
-			t2.getResponsibleTeacher().add(c2);
+			t4.getResponsibleTeacher().add(c2);
 			t3.getResponsibleTeacher().add(c3);
 			t4.getResponsibleTeacher().add(c2);
 			t4.getResponsibleTeacher().add(c5);
