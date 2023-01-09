@@ -417,16 +417,14 @@ public class OpenController {
 			String courseCode = labelCourseCodeResponse.getText();
 			Department department = comboBoxCourseBelongsToDepartment.getValue();
 
-			if (courseLevel == "Third Cycle") {
-
-				if (responsibleTeacher.getTitle() == "Lecturer") {
+			if (courseLevel == "Third Cycle" && responsibleTeacher.getTitle() == "Lecturer") {
 
 					Alert alert = new Alert(Alert.AlertType.INFORMATION);
 					alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
 							+ ". Third cycle courses can only have a Professor or Associate Professor as responsible teacher.");
 					alert.showAndWait();
 
-				} else if (responsibleTeacher.getTitle() == "Assistant Professor") {
+				} else if (courseLevel == "Third Cycle" && responsibleTeacher.getTitle() == "Assistant Professor") {
 
 					Alert alert = new Alert(Alert.AlertType.INFORMATION);
 					alert.setContentText(responsibleTeacher.getName() + " is a " + responsibleTeacher.getTitle()
@@ -434,7 +432,7 @@ public class OpenController {
 					alert.showAndWait();
 				}
 
-			} else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
+			 else if (responsibleTeacher.getResponsibleTeacher().size() > 2) {
 
 				Alert alert = new Alert(Alert.AlertType.INFORMATION);
 				alert.setContentText(responsibleTeacher.getName() + " is already responsible for "
@@ -465,16 +463,21 @@ public class OpenController {
 			}
 		}
 
-		catch (NullPointerException e) {
-			Alert alert = new Alert(Alert.AlertType.ERROR);
-			alert.setContentText(
-					"Please first select a teacher to update from table, or choose another option for managing courses.");
-			alert.showAndWait();
-		} catch (NumberFormatException e) {
-			Alert alert = new Alert(Alert.AlertType.ERROR);
-			alert.setContentText("Please enter course credit as a numbers!");
-			alert.showAndWait();
-		}
+	catch(
+
+	NullPointerException e)
+	{
+		Alert alert = new Alert(Alert.AlertType.ERROR);
+		alert.setContentText(
+				"Please first select a teacher to update from table, or choose another option for managing courses.");
+		alert.showAndWait();
+	}catch(
+	NumberFormatException e)
+	{
+		Alert alert = new Alert(Alert.AlertType.ERROR);
+		alert.setContentText("Please enter course credit as a numbers!");
+		alert.showAndWait();
+	}
 
 	}
 
